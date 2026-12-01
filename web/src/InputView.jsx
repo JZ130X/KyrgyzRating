@@ -1,6 +1,6 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { cfg, fieldVisible, parseNum, gardenPhase, isNum, fmtPct, MARKET_SRC } from './engine.js';
-import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip } from './ui.jsx';
+import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText } from './ui.jsx';
 import { periodChecks } from './engine.js';
 import { periodText, groupPeriod } from './period.js';
 import { isoRu } from './process.js';
@@ -8,6 +8,7 @@ import { num, isN, catTone, ratingTone } from './format.js';
 import { SF, IND, FIELDS, subName, fmtVal, mlnSom, indValue, sfValue, indicatorGroups, POINT_LABELS, DEBT_MODE, TAX_SRC, RESTR_TYPE, adjText, blockStats, STATUS_TEXT, ratingMeaning } from './labels.js';
 import { BlockBars } from './charts.jsx';
 import { SubsectorProfile } from './SubsectorView.jsx';
+import { indRanges } from './RulesView.jsx';
 
 const sfOfGroup = (g) => { const m = /^(\d\.\d)/.exec(g || ''); return m ? m[1] : null; };
 const groupsOf = (card) => {
@@ -20,18 +21,61 @@ const groupsOf = (card) => {
   }
   return out;
 };
-const matches = (f, q) => q && (f.label.toLowerCase().includes(q) || (f.hint || '').toLowerCase().includes(q) || (f.doc || '').toLowerCase().includes(q));
+const matches = (f, q) => q && (f.label.toLowerCase().includes(q) || (f.hint || '').toLowerCase().includes(q) || (f.doc || '').toLowerCase().includes(q) || (f.syn || []).some((x) => x.toLowerCase().includes(q)));
 
-function FieldList({ fields, form, set, search, wide }) {
-  return (
-    <div className={'fgrid' + (wide ? ' wide' : '')}>
-      {fields.map((f) => {
-        const indOk = f.type === 'source' && f.ind ? null : null;
-        return <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} warn={indOk}
-          className={f.type === 'bool' ? 'span-all' : f.type === 'source' ? 'src-field' : ''} />;
-      })}
-    </div>
-  );
+// Номера полей в порядке ввода: 1, 2, 3…; подпункты «из них» — 3.1, 3.2; источник — «к п. …» для полей над ним
+export function numberFields(fields, start = 1) {
+  const out = {};
+  let n = start - 1;
+  const kids = {};
+  let since = [];
+  for (const f of fields) {
+    if (f.parent && out[f.parent]) {
+      kids[f.parent] = (kids[f.parent] || 0) + 1;
+      out[f.key] = { num: out[f.parent].num + '.' + kids[f.parent] };
+    } else {
+      n += 1;
+      out[f.key] = { num: String(n) };
+    }
+    if (f.type === 'source') {
+      const tops = since.filter((k) => !out[k].num.includes('.')).map((k) => Number(out[k].num));
+      if (tops.length) out[f.key].ref = 'к п. ' + (tops.length > 1 ? tops[0] + '–' + tops[tops.length - 1] : tops[0]);
+      since = [];
+    } else since.push(f.key);
+  }
+  return { map: out, next: n + 1 };
+}
+
+export // Шкала категорий индикатора для подсказки поля (кроме 2.2.В: её шкала зависит от подсектора)
+const scaleOf = (f) => {
+  const ind = f.ind && IND[f.ind];
+  if (!ind || f.type !== 'num' || ind.code === '2.2.В' || !ind.rules) return null;
+  const rs = indRanges(ind);
+  const items = cfg.categories.map((c, i) => [c, rs[i]]).filter(([, r]) => r && r !== '—');
+  return { title: `Шкала индикатора ${ind.code}${ind.unit ? ', ' + ind.unit : ''}`, items };
+};
+
+export function FieldList({ fields, form, set, search, wide, start = 1 }) {
+  const { map } = numberFields(fields, start);
+  const items = [];
+  let sub = '';
+  let bools = null;
+  const flush = () => { if (bools) { items.push(<div key={'b_' + bools[0].key} className="bool-list span-all">{bools.map(render)}</div>); bools = null; } };
+  function render(f) {
+    const m = map[f.key] || {};
+    return <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} num={m.num} refNote={m.ref} scale={scaleOf(f)}
+      className={[f.type === 'source' ? 'src-field' : '', f.role ? 'role-' + f.role : '', f.type === 'bool' && f.parent ? 'bool-solo' : ''].join(' ').trim()} />;
+  }
+  const keys = new Set(fields.map((x) => x.key));
+  for (const f of fields) {
+    if (f.sub && f.sub !== sub) { flush(); sub = f.sub; items.push(<div key={'s_' + f.key} className="fsub span-all">{f.sub}</div>); }
+    // подпункт («из них», подтверждение) стоит рядом со своим полем, а не в общем списке переключателей
+    if (f.type === 'bool' && !(f.parent && keys.has(f.parent))) { (bools = bools || []).push(f); continue; }
+    flush();
+    items.push(render(f));
+  }
+  flush();
+  return <div className={'fgrid' + (wide ? ' wide' : '')}>{items}</div>;
 }
 
 // «Один источник для всех»: копирует первый заполненный источник (и его документы) в пустые поля группы
@@ -90,6 +134,23 @@ function CapList({ caps }) {
   );
 }
 
+// Название подфактора: при наведении — формула расчёта и коротко, что он показывает
+export function SfTitle({ d }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <span className="sf-name" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} tabIndex={0} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+      <b>{d.name}</b>{d.formula && <span className="fx-mark" aria-hidden="true">ƒ</span>}
+      {hover && d.formula && (
+        <span className="sf-pop" role="tooltip">
+          <span className="sf-pop-t">{d.code} {d.name}</span>
+          <span className="sf-pop-f"><em>Формула</em>{d.formula}</span>
+          <span className="sf-pop-a">{d.about}</span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 function SfBox({ code, result, children, extra, tools }) {
   const s = result.sf[code];
   const d = SF[code];
@@ -98,7 +159,7 @@ function SfBox({ code, result, children, extra, tools }) {
     <section className="sfbox" id={'sf-' + code}>
       <div className="sfbox-h">
         <span className="sf-code">{code}</span>
-        <div className="sf-title"><b>{d.name}</b><span className="muted small"> · вес {num(s.weight, 0)}% · {d.type === 'quant' ? 'количественный' : d.type === 'decision' ? 'таблица решений' : 'метрический'}</span></div>
+        <div className="sf-title"><SfTitle d={d} /><span className="muted small"> · вес {num(s.weight, 0)}% · {d.type === 'quant' ? 'количественный' : d.type === 'decision' ? 'таблица решений' : 'метрический'}</span></div>
         <div className="sf-score">
           {s.all_default && <span className="tag t-none" title="Нет данных — балл по умолчанию">нет данных</span>}
           <span className={'score-pill t-' + catTone(s.cat_score)}>{num(s.score, 2)} · {s.cat_score}</span>
@@ -137,7 +198,7 @@ function YearTable({ form, set, ctx, result }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.key}>
-              <td title={r.hint}><b>{r.label}</b><div className="small muted">{r.doc}</div></td>
+              <RowLabel r={r} n={rows.indexOf(r) + 1} />
               {[0, 1, 2, 3, 4].map((y) => (
                 <td key={y}>{y < r.years ? <Field bare def={FIELDS[r.key + '_' + y]} value={form[r.key + '_' + y]} onChange={(v) => set(r.key + '_' + y, v)} noUnit placeholder="" /> : <span className="muted small">—</span>}</td>
               ))}
@@ -155,6 +216,15 @@ function YearTable({ form, set, ctx, result }) {
       </table>
       {ctx.annualized && <div className="small muted" style={{ marginTop: 6 }}>Суммы последнего периода умножаются на {num(ctx.ann, 2)} (пересчёт промежуточной отчётности в годовую). Вводите фактические суммы за период.</div>}
     </div>
+  );
+}
+
+function RowLabel({ r, n }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <td className="yt-lbl" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="field"><span className="lbl"><LabelText def={r} num={String(n)} /></span>{hover && <HintBox def={r} />}</div>
+    </td>
   );
 }
 
@@ -207,7 +277,7 @@ function TableEditor({ name, form, set, ctx, rowExtra }) {
       <div className="small muted" style={{ marginBottom: 6 }}>{t.hint}</div>
       <div className="tbl-wrap">
         <table className="tbl te">
-          <thead><tr><th>№</th>{t.cols.map((c) => <th key={c.key} className={c.type === 'bool' ? 'c' : ''}>{c.label}</th>)}{rowExtra && <th>Расчёт программы</th>}<th /></tr></thead>
+          <thead><tr><th>№</th>{t.cols.map((c) => <th key={c.key} className={c.type === 'bool' ? 'c' : ''}>{c.label}{c.imp && <span className="imp-mark" title={'Важно для итога: ' + c.imp}>!</span>}</th>)}{rowExtra && <th>Расчёт программы</th>}<th /></tr></thead>
           <tbody>
             {rows.length === 0 && <tr><td colSpan={t.cols.length + 3} className="muted small">Строк нет — нажмите «Добавить строку».</td></tr>}
             {rows.map((r, i) => (
@@ -385,9 +455,10 @@ function Block5({ form, set, setMany, result, ctx, search }) {
         {groups.filter((g) => sfOfGroup(g) === '5.1').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.1 Финансовая политика и собственность: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
       </SfBox>
       <SfBox code="5.2" result={result} extra={
-        <div className="calcline">Категория по таблице решений: <b>{s52.cat || 'нет данных'}</b>{s52.why ? ` — ${s52.why}` : ''}. Тесты целостности: {s52.tests.map((t) => <span key={t.id} className={'chip ' + (t.result === 'pass' ? 'green' : t.result === 'fail' ? 'red' : '')}>№{t.id} {cfg.integrity_tests[t.id - 1].name}: {t.result === 'pass' ? 'пройден' : t.result === 'fail' ? 'не пройден' : t.result === 'explain' ? 'требует пояснений' : 'не проверен'}{t.auto ? ' (авто)' : ''}</span>)}</div>}>
+        <div className="calcline">Категория по таблице решений: <b>{s52.cat || 'нет данных'}</b>{s52.why ? ` — ${s52.why}` : ''}. Тесты целостности: {s52.tests.map((t) => <span key={t.id} title={cfg.integrity_tests[t.id - 1].criterion + '. Допуск: ' + cfg.integrity_tests[t.id - 1].tol + '.'} className={'chip ' + (t.result === 'pass' ? 'green' : t.result === 'fail' ? 'red' : '')}>№{t.id} {cfg.integrity_tests[t.id - 1].name}: {t.result === 'pass' ? 'пройден' : t.result === 'fail' ? 'не пройден' : t.result === 'explain' ? 'требует пояснений' : 'не проверен'}{t.auto ? ` (авто${isN(t.diff) ? `: расхождение ${num(t.diff, 2)}%` : ''}; допуск ${t.id === 1 ? '0,5% активов' : '1%'})` : ''}</span>)}
+          <div className="small">Допустимо: 0–1 проваленный тест — без последствий; 2 провала — 5.2 не лучше B (15); 3 и более — не лучше Caa (18); провал тестов 1 и 2 одновременно — оценка не присваивается.</div></div>}>
         {groups.filter((g) => sfOfGroup(g) === '5.2').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.2 Качество и прозрачность отчётности', 'Отчётность и аудит').replace('Отчётность и аудит: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
-        <div className="small muted">Тесты 1 (баланс) и 2 (движение денег) программа проверяет сама по строкам баланса и ОДДС из раздела «Финансовая отчётность».</div>
+        <div className="small muted">Тесты 1 (баланс сходится: расхождение активов и пассивов до 0,5% активов) и 2 (движение денег совпадает с балансом: расхождение до 1%) программа проверяет сама по данным раздела «Финансовая отчётность».</div>
       </SfBox>
       <SfBox code="5.3" result={result} extra={<div className="calcline small">Баллы проверки: {(s53.points_list || []).map((p) => <span key={p.key} className={'chip ' + (p.ok ? 'green' : '')}>{POINT_LABELS[p.key]}</span>)}</div>}>
         {groups.filter((g) => sfOfGroup(g) === '5.3').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.3 ПОД/ФТ и санкции: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
@@ -433,8 +504,8 @@ function PeriodGroup({ form, set, ctx, search, onNextYear }) {
   return (
     <div id="period-group">
       <div className="fgrid">
-        {fs.map((f) => <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)}
-          placeholder={ph[f.key]} className={f.type === 'bool' ? 'span-all' : ''} />)}
+        {fs.map((f, i) => <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} num={String(i + 1)}
+          placeholder={ph[f.key]} className={f.type === 'bool' ? 'span-all bool-solo' : ''} />)}
       </div>
       <div className="period-box" id="period-summary">
         <div className="period-h"><Icon name="calendar" size={15} /><b>Программа сама ставит годы и даты</b>
@@ -515,7 +586,7 @@ function AdjPreview({ result }) {
     <div className="calcline">
       {result.adj.items.length === 0 ? 'Корректировки не применяются.' : result.adj.items.map((it, i) => {
         const t = adjText(it);
-        return <div key={i}><span className={'chip ' + (it.notches < 0 ? 'red' : it.notches > 0 ? 'green' : '')}>{it.notches > 0 ? '+' : ''}{it.notches} ступ.</span> <b>{t.name}</b>: {t.value}</div>;
+        return <div key={i}><span className={'chip ' + (it.notches < 0 ? 'red' : it.notches > 0 ? 'green' : '')}>{it.notches > 0 ? '+' : ''}{it.notches} ступ.{it.notches > 0 ? ' — лучше' : it.notches < 0 ? ' — хуже' : ' — без изменения'}</span> <b>{t.name}</b>: {t.value}</div>;
       })}
     </div>
   );
@@ -559,7 +630,7 @@ export function ResultPanel({ result, onGo }) {
           {cfg.subfactors.map((s) => {
             const x = result.sf[s.code];
             return (
-              <button key={s.code} className="sf-row" onClick={() => onGo(s.code)} title={s.name}>
+              <button key={s.code} className="sf-row" onClick={() => onGo(s.code)} title={s.code + ' ' + s.name + (s.formula ? '\nФормула: ' + s.formula + '\n' + s.about : '')}>
                 <span className="mono">{s.code}</span><span className="nm">{s.name}</span>
                 {x.all_default && <span className="dot warn" title="нет данных" />}
                 {x.caps.some((c) => !c.inactive) && <span className="dot bad" title="действует ограничение" />}
@@ -604,7 +675,8 @@ export default function InputView({ form, set, setMany, result, ctx, settings, o
       case 'b4': return <Block4 {...props} />;
       case 'b5': return <Block5 {...props} />;
       case 'b6': return <Block6 {...props} />;
-      case 'adj': return <><PlainCard card="adj" {...props} /><div className="group"><div className="group-t">Корректировки итоговой оценки (считаются автоматически)</div><AdjPreview result={result} /></div></>;
+      case 'adj': return <><div className="callout small adj-note"><b>Что такое «ступень».</b> Один шаг шкалы оценки: … kgBBB → kgBBB− → kgBB+ → kgBB → kgBB− … <b>«+1 ступень» — итоговая оценка на шаг лучше</b> (например, kgBB → kgBB+), <b>«−1 ступень» — на шаг хуже</b> (kgBB → kgBB−). Корректировки применяются к оценке по баллу скоркарда. Наведите курсор на поле — там написано, при каком значении и в какую сторону меняется оценка.</div>
+        <PlainCard card="adj" {...props} /><div className="group"><div className="group-t">Корректировки итоговой оценки (считаются автоматически)</div><AdjPreview result={result} /></div></>;
       default: return null;
     }
   };

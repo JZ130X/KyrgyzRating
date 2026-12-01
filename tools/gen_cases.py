@@ -139,6 +139,20 @@ for i in range(n):
         elif random.random() < 0.3:
             base["report_year"] = random.choice([2023, 2024, 2026])
             base["bal_date"] = "31.12.%s" % base["report_year"]
+    # пустой долг ≠ нулевой долг; пустые погашения
+    rd = random.random()
+    if rd < 0.06:
+        for k in ("debt_st", "debt_ltb", "debt_lto", "debt_lease"):
+            if random.random() < 0.5:
+                base.pop(k, None)
+            else:
+                base[k] = random.choice(["", None, "  "])
+        if random.random() < 0.3:
+            base["debt_" + random.choice(["st", "ltb", "lease"])] = random.choice([0, "0", 5e7])
+    elif rd < 0.12:
+        base.pop("repay12", None)
+        if random.random() < 0.5:
+            base.pop("repay6", None)
     cases.append({"id": "r%04d" % i, "inputs": base, "settings": st})
 json.dump(cases, open("cases.json", "w", encoding="utf-8"), ensure_ascii=False)
 print("cases", len(cases))

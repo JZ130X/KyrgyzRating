@@ -1,18 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { cfg, fieldVisible } from './engine.js';
 import { Field, Icon, PeriodChip } from './ui.jsx';
 import { groupPeriod } from './period.js';
 import { num, isN, ratingTone } from './format.js';
-import { mlnSom, fmtVal, subName } from './labels.js';
+import { mlnSom, fmtVal, subName, FIELDS } from './labels.js';
+import { FieldList } from './InputView.jsx';
+
+const ROLE_TEXT = {
+  base: ['Влияет на базовый прогноз', 'прогноз 4.1–4.4 и прогнозная оценка'],
+  stress: ['Влияет на стресс-сценарии', 'стрессовая оценка С1–С4'],
+  outlook: ['Влияет на прогноз по оценке', '«Стабильный», «Развивающийся», «На пересмотре»'],
+};
 
 function Fields({ group, form, set, ctx }) {
   const fs = cfg.fields.filter((f) => f.card === 'fc' && f.group === group && fieldVisible(ctx, f));
   if (!fs.length) return null;
+  const role = fs[0].role;
+  const filled = fs.filter((f) => f.type !== 'bool' && form[f.key] !== null && form[f.key] !== undefined && form[f.key] !== '').length;
+  const total = fs.filter((f) => f.type !== 'bool').length;
   return (
-    <div className="group">
+    <div className={'group fc-group role-' + role}>
       <div className="group-t">{group}{groupPeriod(group) && <PeriodChip code={groupPeriod(group)} />}</div>
-      <div className="fgrid">{fs.map((f) => <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} className={f.type === 'bool' ? 'span-all' : ''} />)}</div>
+      {ROLE_TEXT[role] && <div className={'role-note role-' + role}><span className="role-sw" /><span><b>{ROLE_TEXT[role][0]}:</b> {ROLE_TEXT[role][1]}.</span>
+        {total > 0 && <span className="role-cnt">заполнено {filled} из {total}</span>}</div>}
+      <FieldList fields={fs} form={form} set={set} search="" />
     </div>
+  );
+}
+
+// Название стресс-сценария: при наведении — что происходит простыми словами, от каких полей зависит и что будет, если они пустые
+function StressName({ sc, form }) {
+  const [pos, setPos] = useState(null);
+  const open = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const w = Math.min(520, window.innerWidth - 24);
+    setPos({ left: Math.max(12, Math.min(r.left, window.innerWidth - w - 12)), top: r.bottom + 8, up: r.bottom > window.innerHeight * 0.55, bottom: window.innerHeight - r.top + 8, w });
+  };
+  const hover = !!pos;
+  const show = (k) => {
+    const f = FIELDS[k];
+    if (!f) return null;
+    const v = form[k];
+    const empty = v === null || v === undefined || v === '';
+    const val = f.type === 'bool' ? (v ? 'да' : 'нет') : empty ? 'пусто' : (f.money || f.unit === 'сом') ? mlnSom(Number(v)) : num(Number(v), 2) + (f.unit ? ' ' + f.unit : '');
+    return <li key={k} className={empty ? 'empty' : ''}>{f.label}: <b>{val}</b></li>;
+  };
+  return (
+    <span className="sf-name" onMouseEnter={open} onMouseLeave={() => setPos(null)} tabIndex={0} onFocus={open} onBlur={() => setPos(null)}>
+      <b>{sc.id}. {sc.name}</b><span className="fx-mark" aria-hidden="true">?</span>
+      {hover && createPortal(
+        <span className="sf-pop wide fixed" role="tooltip" style={pos.up ? { left: pos.left, top: 'auto', bottom: pos.bottom, width: pos.w } : { left: pos.left, top: pos.top, bottom: 'auto', width: pos.w }}>
+          <span className="sf-pop-t">{sc.id}. {sc.name}</span>
+          <span className="sf-pop-a">{sc.plain}</span>
+          {sc.inputs && <span className="sf-pop-f"><em>Зависит от полей</em><ul>{sc.inputs.map(show)}</ul></span>}
+          {sc.empty && <span className="sf-pop-a muted-t">{sc.empty}</span>}
+          <span className="sf-pop-f"><em>Формула</em>{sc.text}</span>
+        </span>, document.body,
+      )}
+    </span>
   );
 }
 
@@ -43,7 +89,8 @@ export default function ForecastView({ form, set, result, ctx }) {
     <div className="work">
       <div className="work-main">
         <div className="callout small">Прогноз строится по правилам методологии, а не по мнению аналитика: рост выручки не больше инфляции + 5 п.п., маржа не выше средней за 3 года, новые мощности — с месяца ввода и не больше 50% проектной выручки, долг — только по подписанным договорам. Баллы 4.1–4.3 = 0,5 × факт + 0,5 × прогноз; прогнозная оценка считает их полностью по прогнозу; стрессовая — худший из четырёх сценариев.</div>
-        <div className="card"><div className="card-h"><Icon name="trend" /><h3>Данные для прогноза</h3></div>
+        <div className="card incard open fc-card"><div className="card-h incard-h static"><Icon name="trend" /><h3>Данные для прогноза и стресс-сценариев</h3></div>
+          <div className="block-desc">Цветом выделены поля, которые меняют прогноз: <span className="role-chip role-base">базовый прогноз</span> <span className="role-chip role-stress">стресс-сценарии</span> <span className="role-chip role-outlook">прогноз по оценке</span>. Пустое поле не ломает расчёт: программа берёт допущение методологии (рост 0, маржа — средняя за 3 года, затраты и сырьё — по группе подсектора), но с данными компании прогноз точнее. <b>Суммы планов</b> (новые кредиты, погашения, дивиденды за 6 месяцев, капзатраты) пустыми считаются равными 0: если у компании они есть — введите, иначе ликвидность выйдет лучше реальной.</div>
           <div className="card-b">
             <Fields group="Базовый сценарий на 12 месяцев" form={form} set={set} ctx={ctx} />
             <Fields group="Данные для стресс-сценариев" form={form} set={set} ctx={ctx} />
@@ -51,7 +98,7 @@ export default function ForecastView({ form, set, result, ctx }) {
           </div>
         </div>
         {ok && (
-          <div className="card"><div className="card-h"><Icon name="table" /><h3>Факт и базовый сценарий</h3></div>
+          <div className="card incard open"><div className="card-h incard-h static"><Icon name="table" /><h3>Факт и базовый сценарий</h3></div>
             <div className="card-b">
               <div className="tbl-wrap"><table className="tbl">
                 <thead><tr><th>Показатель</th><th className="r">Последний год</th><th className="r">Прогноз 12 мес.</th><th>Как получено</th></tr></thead>
@@ -61,7 +108,8 @@ export default function ForecastView({ form, set, result, ctx }) {
           </div>
         )}
         {ok && b4.stress.length > 0 && (
-          <div className="card"><div className="card-h"><Icon name="warn" /><h3>Стресс-сценарии</h3></div>
+          <div className="card incard open"><div className="card-h incard-h static"><Icon name="warn" /><h3>Стресс-сценарии</h3></div>
+            <div className="block-desc">Наведите курсор на название сценария: что происходит простыми словами, от каких полей он зависит и что будет, если они пустые. Выделена строка худшего сценария — по нему считается стрессовая оценка.</div>
             <div className="card-b">
               <div className="tbl-wrap"><table className="tbl">
                 <thead><tr><th>Сценарий</th><th className="r">Изменение EBITDA</th><th className="r">EBITDA</th><th className="r">4.1</th><th className="r">4.2</th><th className="r">4.3</th><th className="r">4.4</th><th className="r">Балл</th><th>Оценка</th></tr></thead>
@@ -69,7 +117,7 @@ export default function ForecastView({ form, set, result, ctx }) {
                   const it = result.stress.items[i];
                   return (
                     <tr key={s.id} className={result.stress.worst && result.stress.worst.id === s.id ? 'hl' : ''}>
-                      <td><b>{s.id}. {cfg.stress_scenarios[i].name}</b><div className="small muted">{detail(s)}</div></td>
+                      <td><StressName sc={cfg.stress_scenarios[i]} form={form} /><div className="small muted">{detail(s)}</div></td>
                       <td className="r nowrap">{mlnSom(-s.dE)}</td><td className="r nowrap">{mlnSom(s.E)}</td>
                       <td className="r">{sc(it.s41)}</td><td className="r">{sc(it.s42)}</td><td className="r">{sc(it.s43)}</td><td className="r">{sc(it.s44)}</td>
                       <td className="r">{num(it.agg, 2)}</td><td><span className={'tag t-' + ratingTone(it.index)}>{it.rating.national}</span>{it.notches !== result.adj.notches ? <span className="small muted"> (корр. {it.notches})</span> : ''}</td>

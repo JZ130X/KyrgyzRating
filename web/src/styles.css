@@ -788,3 +788,118 @@ svg text { font-family: var(--font); }
 .period-grid b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .choice-list { margin: 8px 0 10px; padding-left: 18px; }
 .choice-list li { margin: 5px 0; }
+
+/* ═════════════ Понятность ввода: блоки, группы, выравнивание полей, номера, «важно», подсказки ═════════════ */
+:root { --block-h: #1d3566; --block-h-2: #24407a; --block-soft: #eef2fa; --fc-base: #2a78d6; --fc-base-bg: #eaf2fd; --fc-stress: #d9692a; --fc-stress-bg: #fdf0e6; --fc-outlook: #7a4fd0; --fc-outlook-bg: #f2ecfc; }
+:root[data-theme='dark'] { --block-h: #13284d; --block-h-2: #1a3462; --block-soft: #141c29; --fc-base: #58a6ff; --fc-base-bg: rgba(88, 166, 255, .12); --fc-stress: #f0883e; --fc-stress-bg: rgba(240, 136, 62, .12); --fc-outlook: #b392f0; --fc-outlook-bg: rgba(179, 146, 240, .12); }
+.work-main { gap: 26px; }
+/* блок: тёмно-синий заголовок, толще рамка — видно, где блок закончился */
+.incard { border: 2px solid var(--block-h); border-radius: var(--radius); }
+:root[data-theme='dark'] .incard { border-color: var(--border-strong); }
+.incard-h { background: var(--block-h); color: #fff; padding: 15px 20px; border-radius: calc(var(--radius) - 2px); }
+.incard.open .incard-h { border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0; }
+.incard-h:hover { background: var(--block-h-2); }
+.incard-h.static { cursor: default; }
+.incard-h.static:hover { background: var(--block-h); }
+.incard-h h3 { font-size: 16px; font-weight: 600; letter-spacing: .1px; }
+.incard-h svg, .incard .incard-h .chev { color: #fff; }
+.incard-h .muted { color: rgba(255, 255, 255, .78); }
+.incard-h .tag.t-none { background: rgba(255, 255, 255, .16); color: #fff; }
+.incard .block-desc { max-width: none; background: var(--block-soft); border-bottom: 1px solid var(--border); padding: 10px 20px 11px; margin: 0; font-size: 12.5px; color: var(--text-2); }
+.incard.open > .card-b { padding: 4px 22px 26px; }
+/* группы внутри блока: больше воздуха и линия толще */
+.group { margin-top: 30px; }
+.card-b > .group:first-child, .card-b > div > .group:first-child { margin-top: 18px; }
+.group-t { font-size: 12px; color: var(--text-2); letter-spacing: .7px; margin-bottom: 12px; }
+.group-t::after { height: 2px; background: var(--border-strong); }
+/* подфакторы */
+.sfbox { margin-top: 22px; border: 1.5px solid var(--border-strong); }
+.sfbox-h { padding: 12px 16px; background: var(--surface-3); border-bottom: 1.5px solid var(--border-strong); }
+.sf-code { font-size: 14px; }
+.sfbox-b { padding: 14px 16px 18px; gap: 14px; }
+.sfbox-b .group { margin-top: 18px; }
+.sfbox-b > .group:first-child { margin-top: 0; }
+/* сетка полей: подписи сверху, поля ввода по одной линии в каждом ряду */
+.fgrid { gap: 18px 18px; align-items: stretch; }
+.fgrid > .field:not(.field-bool) { justify-content: flex-end; }
+.fgrid > .field:not(.field-bool) > .lbl { flex: 1 1 auto; align-items: flex-start; }
+.field .lbl { font-size: 12.5px; }
+.lbl-t { display: flex; align-items: flex-start; gap: 7px; width: 100%; min-width: 0; }
+.lbl-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lbl-main { color: var(--text); font-weight: 600; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.lbl-note { color: var(--muted); font-weight: 400; font-size: 11.5px; line-height: 1.35; }
+.fnum { flex: none; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); font: 700 11px/20px var(--mono); text-align: center; margin-top: 0; }
+.fnum.sub { background: transparent; border: 1px dashed var(--primary); line-height: 18px; }
+.lbl-t .info { margin-top: 2px; }
+.imp-mark { flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--danger); color: #fff; display: inline-grid; place-items: center; font: 800 11px/1 var(--font); cursor: help; margin-top: 1px; margin-left: 4px; }
+th .imp-mark { vertical-align: 1px; }
+.field.child { padding-left: 12px; border-left: 3px solid var(--primary-soft); }
+.fsub { grid-column: 1 / -1; font-size: 12.5px; font-weight: 600; color: var(--primary); padding: 2px 0 6px; border-bottom: 1px dashed var(--border-strong); margin-top: 6px; }
+.fsub:first-child { margin-top: 0; }
+/* тумблеры отдельно от полей: список с разделителями */
+.bool-list { grid-column: 1 / -1; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface-2); }
+.bool-list > .field-bool { padding: 9px 14px; border-top: 1px solid var(--border); }
+.bool-list > .field-bool:first-child { border-top: 0; }
+.bool-list > .field-bool.child { padding-left: 30px; border-left: 0; }
+.field-bool .toggle { padding: 2px 0; align-items: flex-start; }
+.field-bool .toggle .sw { margin-top: 1px; }
+.field-bool .toggle .t { flex: 1; min-width: 0; font-size: 12.5px; }
+.field-bool.bool-solo { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface-2); padding: 9px 14px; }
+/* подсказка: синонимы, «важно», где искать */
+.hint { min-width: 300px; max-width: 460px; }
+.hint-imp { display: flex; gap: 8px; align-items: flex-start; background: rgba(214, 69, 69, .2); border: 1px solid rgba(255, 130, 130, .45); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; color: #ffe1e1; }
+.hint-imp b { color: #fff; }
+.hint-imp .imp-mark { margin: 1px 0 0; }
+.hint-syn { margin-bottom: 6px; }
+.hint-syn > span { color: #b9c2d3; }
+.hint-syn i { font-style: normal; display: inline-block; background: rgba(255, 255, 255, .1); border-radius: 6px; padding: 1px 7px; margin: 4px 4px 0 0; color: #fff; }
+.hint-txt { margin-top: 2px; }
+/* таблица «по годам»: номер и подпись строки, подсказка при наведении */
+.yt-wrap .yt td.yt-lbl { min-width: 250px; position: relative; }
+.yt-lbl .field { gap: 0; }
+.yt-lbl .hint { top: calc(100% + 2px); }
+/* формула подфактора при наведении */
+.sf-name { position: relative; cursor: help; outline: none; }
+.fx-mark { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; background: var(--primary-soft); color: var(--primary); font: italic 700 12px/1 Georgia, serif; margin-left: 6px; vertical-align: 1px; }
+.sf-pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 60; width: 460px; max-width: 70vw; display: flex; flex-direction: column; gap: 6px; background: var(--sidebar); color: #e8ecf3; border-radius: 10px; padding: 11px 13px; font-size: 12px; line-height: 1.5; font-weight: 400; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); white-space: normal; text-align: left; }
+.sf-pop.wide { width: 520px; }
+.sf-pop::before { content: ''; position: absolute; top: -6px; left: 18px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--sidebar); }
+.sf-pop-t { font-weight: 600; color: #fff; }
+.sf-pop-f { background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 6px 8px; font-family: var(--font); }
+.sf-pop-f em { display: block; font-style: normal; font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--yellow); margin-bottom: 2px; }
+.sf-pop-f ul { margin: 2px 0 0 16px; padding: 0; }
+.sf-pop-f li.empty b { color: #ffb4a8; }
+.sf-pop-a.muted-t { color: #b9c2d3; }
+/* прогноз: цвет полей, которые меняют прогноз */
+.role-note { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; border-radius: 10px; padding: 8px 12px; margin: -2px 0 14px; }
+.role-note.role-base { background: var(--fc-base-bg); } .role-note.role-stress { background: var(--fc-stress-bg); } .role-note.role-outlook { background: var(--fc-outlook-bg); }
+.role-sw { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.role-note.role-base .role-sw { background: var(--fc-base); } .role-note.role-stress .role-sw { background: var(--fc-stress); } .role-note.role-outlook .role-sw { background: var(--fc-outlook); }
+.role-cnt { margin-left: auto; font-size: 11.5px; color: var(--text-2); }
+.field.role-base .inp { border-color: var(--fc-base); background: var(--fc-base-bg); }
+.field.role-stress .inp { border-color: var(--fc-stress); background: var(--fc-stress-bg); }
+.field.role-base .inp.filled, .field.role-stress .inp.filled { background: var(--surface); }
+.fc-group.role-base .fnum { background: var(--fc-base-bg); color: var(--fc-base); }
+.fc-group.role-stress .fnum { background: var(--fc-stress-bg); color: var(--fc-stress); }
+.fc-group.role-outlook .bool-list { border-color: var(--fc-outlook); background: var(--fc-outlook-bg); }
+.fc-group.role-base .bool-list { border-color: var(--fc-base); background: var(--fc-base-bg); }
+.fc-group.role-stress .bool-list { border-color: var(--fc-stress); background: var(--fc-stress-bg); }
+.role-chip { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+.role-chip.role-base { background: var(--fc-base-bg); color: var(--fc-base); border: 1px solid var(--fc-base); }
+.role-chip.role-stress { background: var(--fc-stress-bg); color: var(--fc-stress); border: 1px solid var(--fc-stress); }
+.role-chip.role-outlook { background: var(--fc-outlook-bg); color: var(--fc-outlook); border: 1px solid var(--fc-outlook); }
+@media print { .incard-h { background: none !important; color: #000 !important; } }
+.incard.open > .card-b > .tbl-wrap:first-child, .incard.open > .card-b > .group-first { margin-top: 18px; }
+.sf-pop.fixed { position: fixed; z-index: 120; max-width: none; }
+.sf-pop.fixed::before { display: none; }
+/* порог/лимит под названием поля, формула и шкала в подсказке */
+.lbl-lim { display: inline-block; align-self: flex-start; margin-top: 3px; font-size: 11px; font-weight: 500; line-height: 1.35; color: #8a5a00; background: var(--yellow-soft); border-radius: 6px; padding: 1px 7px; }
+:root[data-theme='dark'] .lbl-lim { color: var(--yellow); }
+.hint-calc { margin-top: 7px; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 6px 8px; }
+.hint-calc em { display: block; font-style: normal; font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--yellow); margin-bottom: 2px; }
+.hint-calc.lim { background: rgba(246, 180, 14, .12); }
+.hint-scale { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.hint-scale span { white-space: nowrap; }
+.hint-scale b { color: #fff; font-family: var(--mono); font-size: 11px; }
+.fgrid > .field-bool.child.bool-solo { grid-column: auto; align-self: end; }
+.adj-note { margin-top: 18px; line-height: 1.55; }

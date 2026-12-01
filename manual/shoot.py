@@ -86,6 +86,11 @@ ANN_JS = r"""
 """
 
 
+MARK_EXT_JS = """() => { const L = document.getElementById('ann-layer'); if (!L || !L.children.length) return null;
+  let y0 = 1e9, y1 = -1e9; for (const c of L.children) { const r = c.getBoundingClientRect(); y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); }
+  return {y0, y1}; }"""
+
+
 async def mark(pg, specs):
     items = []
     for s in specs:
@@ -114,12 +119,32 @@ async def shot(pg, name, locs, pad=16, pad_top=None, extra_h=0, extra_w=0):
     x1 = max(b['x'] + b['width'] for b in bbs); y1 = max(b['y'] + b['height'] for b in bbs)
     pt = pad if pad_top is None else pad_top
     vp = pg.viewport_size
+    grown = None
+    # метки, которые не помещаются в окно, — временно увеличиваем высоту окна, чтобы попали в кадр
+    ext = await pg.evaluate(MARK_EXT_JS)
+    if ext and ext['y1'] + 12 > vp['height']:
+        newh = int(min(y1 + pad + extra_h, ext['y1'] + 70)) + 2
+        if newh > vp['height']:
+            grown = dict(vp)
+            await pg.set_viewport_size({'width': vp['width'], 'height': min(newh, 2600)})
+            await pg.wait_for_timeout(300)
+            vp = pg.viewport_size
+            bbs = [await l.first.bounding_box() for l in locs if await l.count()]
+            bbs = [b for b in bbs if b]
+            x0 = min(b['x'] for b in bbs); y0 = min(b['y'] for b in bbs)
+            x1 = max(b['x'] + b['width'] for b in bbs); y1 = max(b['y'] + b['height'] for b in bbs)
     clip = {'x': max(0, x0 - pad), 'y': max(0, y0 - pt)}
     clip['width'] = min(vp['width'], x1 + pad + extra_w) - clip['x']
     clip['height'] = min(vp['height'], y1 + pad + extra_h) - clip['y']
     path = os.path.join(OUT, name + '.png')
     await pg.screenshot(path=path, clip=clip)
-    print('  ✓', name, int(clip['width']), '×', int(clip['height']))
+    ext = await pg.evaluate(MARK_EXT_JS)
+    if ext and (ext['y1'] > clip['y'] + clip['height'] + 4):
+        print('  ! метки за краем кадра:', name)
+    if grown:
+        await pg.set_viewport_size(grown)
+        await pg.wait_for_timeout(250)
+    print('  ✓', name, int(clip['width']), '×', int(clip['height']), '(окно увеличено)' if grown else '')
 
 
 async def tab(pg, text):
@@ -360,14 +385,35 @@ async def main():
                 {'loc': L(pg, '#sf-1\\.4 .sfbox-h .sf-title'), 'n': 1}, {'loc': L(pg, '#sf-1\\.4 .score-pill'), 'n': 2},
                 {'loc': L(pg, '#f_i14A'), 'n': 3}, {'loc': L(pg, '#f_s14A'), 'n': 4}, {'loc': L(pg, '#sf-1\\.4 .sfbox-tools button'), 'n': 5, 'at': 'l'},
                 {'loc': L(pg, '#sf-1\\.4 .ind-tbl tbody tr').nth(1), 'n': 6, 'at': 'l'}, {'loc': L(pg, '#sf-1\\.4 .ind-tbl tbody tr').nth(3), 'n': 7, 'at': 'l'},
+                {'loc': L(pg, '.field:has(#f_s14A) .imp-mark'), 'n': 8, 'at': 'l', 'box': False}, {'loc': L(pg, '.field:has(#f_i14G_top) .fnum'), 'n': 9, 'at': 'l', 'box': False},
             ])
             await shot(pg, 'sfbox', L(pg, '#sf-1\\.4'), pad=14)
             await unmark(pg)
             await pg.click('#sf-1\\.4 .sfbox-tools button'); await pg.wait_for_timeout(200)
         if want('hint'):
-            await top(pg, L(pg, '#sf-1\\.4'), 200)
-            await L(pg, '#f_i14A').hover(); await pg.wait_for_timeout(250)
-            await shot(pg, 'hint', [L(pg, '#f_i14A'), L(pg, '.hint')], pad=14, extra_w=40)
+            fd = L(pg, '.field:has(#f_debt_st)')
+            await top(pg, fd, 200)
+            await L(pg, '#f_debt_st').hover(); await pg.wait_for_timeout(250)
+            await shot(pg, 'hint', [fd, L(pg, '.hint')], pad=14, extra_w=40)
+            await pg.mouse.move(5, 5)
+        if want('fields_read'):
+            g = L(pg, '#sf-2\\.1 .sfbox-b .group').first
+            await top(pg, g, 150)
+            await mark(pg, [{'loc': L(pg, '.field:has(#f_r21_need_DAI) .fnum'), 'n': 1, 'at': 'r', 'box': False},
+                            {'loc': L(pg, '.field:has(#f_r21_own_DAI) .fnum'), 'n': 2, 'at': 'l', 'box': False},
+                            {'loc': L(pg, '.field:has(#f_s21A_DAI) .lbl-note'), 'n': 3, 'at': 'r'},
+                            {'loc': L(pg, '.field:has(#f_s21A_DAI) .imp-mark'), 'n': 4, 'at': 'r', 'box': False}])
+            await shot(pg, 'fields_read', g, pad=14, extra_h=-170)
+            await unmark(pg)
+            bl = L(pg, '#sf-2\\.2 .bool-list').first
+            await top(pg, bl, 150)
+            await L(pg, '.field:has(#f_s22A) .imp-mark').hover(); await pg.wait_for_timeout(250)
+            await shot(pg, 'fields_imp', [bl, L(pg, '.field:has(#f_s22A)'), L(pg, '.hint')], pad=14)
+            await pg.mouse.move(5, 5)
+        if want('sf_formula'):
+            await top(pg, L(pg, '#sf-4\\.3'), 160)
+            await L(pg, '#sf-4\\.3 .sf-name').hover(); await pg.wait_for_timeout(250)
+            await shot(pg, 'sf_formula', [L(pg, '#sf-4\\.3 .sfbox-h'), L(pg, '.sf-pop')], pad=14)
             await pg.mouse.move(5, 5)
         if want('docs_src'):
             await pg.fill('#f_s14V', ''); await pg.fill('#f_s14G', ''); await pg.locator('#f_s14G').blur(); await pg.mouse.move(5, 5); await pg.wait_for_timeout(150)
@@ -512,6 +558,10 @@ async def main():
             await mark(pg, [{'loc': c.locator('tbody tr').nth(0), 'n': 1, 'at': 'l'}, {'loc': c.locator('tbody tr.hl'), 'n': 2, 'at': 'r'}])
             await shot(pg, 'fc_stress', c, pad=12)
             await unmark(pg)
+            nm = c.locator('.sf-name').nth(1)
+            await nm.hover(); await pg.wait_for_timeout(300)
+            await shot(pg, 'fc_stress_tip', [nm, L(pg, '.sf-pop')], pad=14)
+            await pg.mouse.move(5, 5)
             await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(200)
             await mark(pg, [{'loc': L(pg, '.work-side .big-rating'), 'n': 1}, {'loc': L(pg, '.work-side .kv').nth(1), 'n': 2, 'at': 'l'}, {'loc': L(pg, '.work-side .kv').nth(2), 'n': 3, 'at': 'l'}])
             await shot(pg, 'outlook', L(pg, '.work-side .result-col'), pad=12)

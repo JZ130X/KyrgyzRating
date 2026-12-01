@@ -64,6 +64,12 @@ export function runChecks() {
   chk('Несогласованные даты → предупреждение, расчёт не меняется', dw.warnings.some((w) => w.includes('не совпадает с концом')) && dw.result_hash === compute(dm).result_hash);
   const ny = nextYearInputs(dm, '2027-11-20').inputs;
   chk('Следующий год: 2026, баланс 31.12.2026; выручка 2025 переходит в прошлый год', ny.report_year === 2026 && ny.bal_date === '31.12.2026' && ny.rev_1 === dm.rev_0 && ny.rev_0 === undefined && ny.s12 === undefined && ny.company === dm.company);
+  const nd = { ...dm };
+  ['debt_st', 'debt_ltb', 'debt_lto', 'debt_lease', 'debt_begin'].forEach((k) => { delete nd[k]; });
+  const rnd = compute(nd), rz = compute({ ...nd, debt_st: 0 });
+  chk('Долг не введён → 4.1–4.4 без данных и предупреждение; долг 0 → 4.1 = 0,5', ['4.1', '4.2', '4.3', '4.4'].every((c) => rnd.sf[c].all_default) && rnd.warnings.some((w) => w.startsWith('Долг не введён')) && rz.sf['4.1'].score === 0.5 && !rz.warnings.some((w) => w.startsWith('Долг не введён')));
+  const nr = { ...dm }; delete nr.repay12; delete nr.repay6;
+  chk('Краткосрочный долг без погашений на 12 месяцев → предупреждение', compute(nr).warnings.some((w) => w.startsWith('Краткосрочный долг есть')) && !compute(dm).warnings.some((w) => w.startsWith('Краткосрочный долг есть')));
   const pz = { ...cfg.demos.find((d) => d.key === 'problem').inputs, fin_int: 0 };
   const ra = compute({ ...pz, mkt_rate: 14, s_mkt_rate: 'НБКР, 2025' });
   chk('Нормализация процентов по ставке аналитика для отрасли (14%, с источником)', ra.b4.int.recompute && ra.b4.int.market_src === 'input' && Math.abs(ra.b4.int.used - 18.9e6) < 1);

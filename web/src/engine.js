@@ -1616,12 +1616,18 @@ function taxRateForecast(ctx, tax) {
   if (p !== null && p > 0) return Math.max(0, Math.min(0.1, tax / p));
   return 0.1;
 }
+const DEBT_KEYS = ['debt_st', 'debt_ltb', 'debt_lto', 'debt_lease'];
+const NO_DEBT_NOTE = "Долг не введён";
+const NO_DEBT_MSG = "Долг не введён: поля «Краткосрочные кредиты и займы», «Долгосрочные банковские кредиты», «Долгосрочные прочие кредиты и займы» и «Финансовая аренда (лизинг)» пусты — подфакторы 4.1–4.4 (факт, прогноз и стресс) считаются без данных, валютное несоответствие не считается. Если у компании нет долга, поставьте 0 в поле «Краткосрочные кредиты и займы».";
+const NO_REPAY12_MSG = "Краткосрочный долг есть, а «Погашение основного долга по графикам (на 12 месяцев вперёд)» не введено — программа считает, что погашений не будет: долг в прогнозе не уменьшается, кризисная ликвидность считается без погашений. Введите погашения по графикам платежей (раздел «Прогноз и стресс»).";
+const NO_REPAY6_MSG = "Погашение на 12 месяцев введено, а «Из них: в ближайшие 6 месяцев» — нет: кризисная ликвидность считается без погашений за 6 месяцев. Введите погашения первых 6 месяцев (раздел «Прогноз и стресс»).";
 function debtData(ctx) {
+  const none = DEBT_KEYS.every((key) => gnum(ctx, key) === null);
   const st = nz(gnum(ctx, 'debt_st'));
   const bal = st + nz(gnum(ctx, 'debt_ltb')) + nz(gnum(ctx, 'debt_lto')) + nz(gnum(ctx, 'debt_lease'));
   let begin = gnum(ctx, 'debt_begin');
   if (begin === null) begin = bal;
-  const d = { bal, st, begin, cash: nz(gnum(ctx, 'cash_end')), undrawn: nz(gnum(ctx, 'undrawn')), oth_st: nz(gnum(ctx, 'oth_st')), adv: nz(gnum(ctx, 'adv_refund')), mode: 'bal', ded: 0 };
+  const d = { bal, st, begin, cash: nz(gnum(ctx, 'cash_end')), undrawn: nz(gnum(ctx, 'undrawn')), oth_st: nz(gnum(ctx, 'oth_st')), adv: nz(gnum(ctx, 'adv_refund')), mode: 'bal', ded: 0, none };
   const qd = [1, 2, 3].map((k) => gnum(ctx, 'q_debt_' + k));
   const qs = [1, 2, 3].map((k) => gnum(ctx, 'q_st_' + k));
   const qi = [0, 1, 2, 3].map((k) => gnum(ctx, 'q_inv_' + k));
@@ -1900,6 +1906,14 @@ function subMarket(st, ctx, c) {
   }
   return [st.market_rate, 'all', null];
 }
+function noDebtScores(o) {
+  for (const k of ['41', '42', '43']) { o['v' + k] = null; o['s' + k] = DEFAULT; o['n' + k] = NO_DEBT_NOTE; }
+  o.missing = true;
+  return o;
+}
+function noDebtLiq() {
+  return { num: null, den: null, value: null, score: DEFAULT, missing: true, note: NO_DEBT_NOTE };
+}
 function levScores(ctx, E, intr, tax, div, d41, d43, cash, zero) {
   const b = ctx.settings.bounds;
   const out = { ebitda: E, interest: intr, tax, div, d41, d43, cash, v41: null, v42: null, v43: null, s41: null, s42: null, s43: null, ffo: null, rcf: null, nd: null,
@@ -2090,7 +2104,7 @@ function adjustments(ctx, A, ev) {
     items.push({ id: 'undisclosed', notches: r > 20 ? -2 : r > 10 ? -1 : 0, value: r, unit: '%' });
   }
   const fxd = A.fx_debt, fxr = A.fx_rev;
-  if (fxd > 0 || fxr > 0) {
+  if ((fxd > 0 || fxr > 0) && !A.debt_none) {
     const ds = A.debt > 0 ? (fxd / A.debt) * 100 : 0;
     const rs = A.rev > 0 ? (fxr / A.rev) * 100 : 0;
     const gap = ds - rs;
@@ -2173,12 +2187,17 @@ function aggregate(ctx, scores) {
 
 function block4(ctx, series, m3) {
   const D = debtData(ctx);
+  const rp12 = gnum(ctx, 'repay12');
+  if (D.none) warnOnce(ctx, NO_DEBT_MSG);
+  else if (D.st > 0 && rp12 === null) warnOnce(ctx, NO_REPAY12_MSG);
+  if (rp12 !== null && rp12 > 0 && gnum(ctx, 'repay6') === null) warnOnce(ctx, NO_REPAY6_MSG);
   const I = interestData(ctx, D);
   const [tax, tsrc] = taxFact(ctx);
   const e0 = yearEbitda(ctx, 0);
   const E0 = e0 !== null ? e0.ebitda : null;
   const div0 = nz(gnum(ctx, 'div_0'));
   const fact = levScores(ctx, E0, I.used, tax, div0, D.d41, D.d43, D.cash, I.zero);
+  if (D.none) noDebtScores(fact);
   // справочно: покрытие по фактическим процентам, если проценты нормализованы
   I.ic_actual = I.recompute && I.actual > 0 && E0 !== null && E0 > 0 ? E0 / I.actual : null;
   let factNod = null;
@@ -2210,7 +2229,8 @@ function block4(ctx, series, m3) {
   const zeroF = avgF <= 0 && intF === 0;
   const fcs = levScores(ctx, E, intF, taxF, divF, d41f, d43f, D.cash, zeroF);
   const capex12 = nz(gnum(ctx, 'capex12'));
-  const liq = liqCase(ctx, D.cash, D.undrawn, fcs.ffo, D.st44, capex12, divF, D.adv);
+  let liq = liqCase(ctx, D.cash, D.undrawn, fcs.ffo, D.st44, capex12, divF, D.adv);
+  if (D.none) { noDebtScores(fcs); liq = noDebtLiq(); }
   Object.assign(fc, { new_loans: newl, repay12: rep, debt_end: endF, d41: d41f, d43: d43f, avg_debt: avgF, rate: rateF, interest: intF, div: divF,
     div_policy: divp, div_avg: divavg, tax_rate: trate, tax: taxF, capex12, scores: fcs, liq });
   const out = { debt: D, int: I, tax, tax_src: tsrc, E0, div0, fact, fact_nod: factNod, fc };
@@ -2252,7 +2272,8 @@ function block4(ctx, series, m3) {
       const d43s = d43f + D.oth_st + dDebt;
       const zs = avgF + dDebt <= 0 && ints === 0;
       const ls = levScores(ctx, Es, ints, taxS, divF, d41s, d43s, D.cash, zs);
-      const lq = liqCase(ctx, D.cash, D.undrawn, ls.ffo, D.st44 + D.oth_st, capex12, divF, D.adv);
+      let lq = liqCase(ctx, D.cash, D.undrawn, ls.ffo, D.st44 + D.oth_st, capex12, divF, D.adv);
+      if (D.none) { noDebtScores(ls); lq = noDebtLiq(); }
       scen.push({ id: sid, dE, E: Es, interest: ints, tax: taxS, d41: d41s, d43: d43s, scores: ls, liq: lq, d_debt: dDebt, detail: det });
     }
   }
@@ -2405,7 +2426,7 @@ export function compute(raw, settings = null, haircut = null) {
   res.scores = scores;
   const [eq] = equityAdjusted(ctx);
   const rev0 = gnum(ctx, 'rev_0');
-  const A = { fx_debt: B4.fx.debt, fx_rev: B4.fx.rev, debt: B4.debt.bal, rev: nz(rev0), equity: eq, ffo: B4.fc.scores.ffo, cash: B4.debt.cash, undrawn: B4.debt.undrawn };
+  const A = { fx_debt: B4.fx.debt, fx_rev: B4.fx.rev, debt: B4.debt.bal, debt_none: B4.debt.none, rev: nz(rev0), equity: eq, ffo: B4.fc.scores.ffo, cash: B4.debt.cash, undrawn: B4.debt.undrawn };
   const adj = adjustments(ctx, A, ev);
   const agg = aggregate(ctx, scores);
   const [baseIdx, idx, capped] = applyRating(agg, adj);

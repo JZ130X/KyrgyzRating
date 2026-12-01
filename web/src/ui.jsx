@@ -72,15 +72,43 @@ export function Toggle({ value, onChange, label, id }) {
   );
 }
 
-function HintBox({ def, extra, title }) {
-  if (!def.hint && !def.doc && !extra) return null;
+export function HintBox({ def, extra, title, refNote, scale }) {
+  const syn = def.syn || [];
+  if (!def.hint && !def.doc && !extra && !syn.length && !def.imp && !def.calc && !scale && !def.lim) return null;
   return (
     <div className="hint" role="tooltip">
       {title && <div className="hint-title">{title}</div>}
-      {def.hint && <div>{def.hint}</div>}
-      {def.doc && <div className="row">Где взять: <span>{def.doc}</span></div>}
+      {def.imp && <div className="hint-imp"><span className="imp-mark">!</span><div><b>Важно для итога.</b> {def.imp}</div></div>}
+      {syn.length > 0 && <div className="hint-syn"><span>Как может называться в отчётности:</span><div>{syn.map((x) => <i key={x}>{x}</i>)}</div></div>}
+      {def.hint && <div className="hint-txt">{def.hint}</div>}
+      {def.calc && <div className="hint-calc"><em>Как считается</em>{def.calc}</div>}
+      {def.lim && <div className="hint-calc lim"><em>Порог и последствия</em>{def.lim}</div>}
+      {scale && <div className="hint-calc"><em>{scale.title}</em><div className="hint-scale">{scale.items.map(([c, r]) => <span key={c}><b>{c}</b> {r}</span>)}</div></div>}
+      {refNote && <div className="row">Подтверждает: <span>{refNote}</span></div>}
+      {def.doc && <div className="row">Где искать: <span>{def.doc}</span></div>}
       {extra}
     </div>
+  );
+}
+
+// Подпись поля: основная часть и пояснение в скобках в конце — второй строкой
+export function splitLabel(label) {
+  const m = /^(.{12,}?)\s*\(([^()]+)\)$/.exec(label || '');
+  return m && m[2].length >= 14 ? [m[1], m[2]] : [label, ''];
+}
+export function LabelText({ def, num, refNote }) {
+  const [main, note] = splitLabel(def.label);
+  return (
+    <span className="lbl-t">
+      {num && <span className={'fnum' + (def.parent ? ' sub' : '')}>{num}</span>}
+      <span className="lbl-body">
+        <span className="lbl-main">{main}{def.per && <PeriodChip code={def.per} />}</span>
+        {(note || refNote) && <span className="lbl-note">{[note, refNote].filter(Boolean).join(' · ')}</span>}
+        {def.lim && <span className="lbl-lim">{def.lim}</span>}
+      </span>
+      {def.imp && <span className="imp-mark" title={'Важно для итога: ' + def.imp}>!</span>}
+      {(def.hint || def.doc || def.calc || (def.syn && def.syn.length > 0)) ? <span className="info" aria-hidden="true">i</span> : null}
+    </span>
   );
 }
 
@@ -158,7 +186,7 @@ export function DocsPanel({ k, hint }) {
   );
 }
 
-export function Field({ def, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn }) {
+export function Field({ def, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn, num, refNote, scale }) {
   const docs = useContext(DocsContext);
   const [focus, setFocus] = useState(false);
   const [hover, setHover] = useState(false);
@@ -212,11 +240,11 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
     );
   } else if (def.type === 'bool') {
     return (
-      <div className={'field field-bool ' + className + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className={'field field-bool ' + className + (def.parent ? ' child' : '') + (def.imp ? ' is-imp' : '') + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         <div onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
-          <Toggle id={id} value={!!value} onChange={onChange} label={def.per ? <>{def.label} <PeriodChip code={def.per} /></> : def.label} />
+          <Toggle id={id} value={!!value} onChange={onChange} label={<LabelText def={def} num={num} refNote={refNote} />} />
         </div>
-        {showHint && <HintBox def={def} extra={extra} />}
+        {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} />}
       </div>
     );
   }
@@ -229,14 +257,10 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
     );
   }
   return (
-    <div className={'field ' + className + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <label htmlFor={id} className="lbl">
-        {def.label}
-        {def.per && <PeriodChip code={def.per} />}
-        {(def.hint || def.doc) && <span className="info" aria-hidden="true">i</span>}
-      </label>
+    <div className={'field ' + className + (def.parent ? ' child' : '') + (def.imp ? ' is-imp' : '') + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <label htmlFor={id} className="lbl"><LabelText def={def} num={num} refNote={refNote} /></label>
       {control}
-      {showHint && <HintBox def={def} extra={extra} />}
+      {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} />}
     </div>
   );
 }

@@ -8,7 +8,7 @@ const {
 
 const ROOT = __dirname;
 const md = fs.readFileSync(path.join(ROOT, 'guide.md'), 'utf8');
-const FIG = { 1: 'overview', 2: 'sidebar', 3: 'help', 4: 'period', 5: 'profile', 6: 'profile_int', 7: 'years', 8: 'balance', 9: 'block3', 10: 'sfbox', 11: 'docs_src', 12: 'docs_general', 13: 'hint', 14: 'seg15', 15: 'gardens', 16: 'gardens2', 17: 'b22', 18: 'equip', 19: 'seasonal', 20: 'b4', 21: 'b52', 22: 'b53', 23: 'restr', 24: 'adj', 25: 'result', 26: 'insufficient', 27: 'fc_inputs', 28: 'fc_table', 29: 'fc_stress', 30: 'outlook', 31: 'rules', 32: 'report', 33: 'save', 34: 'archive', 35: 'next_year', 36: 'proc_check', 37: 'proc_committee', 38: 'proc_final', 39: 'protocol', 40: 'proc_monitor', 41: 'proc_actions', 42: 'demo', 43: 'settings', 44: 'settings2', 45: 'nbkr', 46: 'selfcheck', 47: 'dark' };
+const FIG = { 1: 'overview', 2: 'sidebar', 3: 'help', 4: 'period', 5: 'profile', 6: 'profile_int', 7: 'years', 8: 'balance', 9: 'block3', 10: 'sfbox', 11: 'docs_src', 12: 'docs_general', 13: 'hint', 14: 'fields_read', 15: 'fields_imp', 16: 'sf_formula', 17: 'seg15', 18: 'gardens', 19: 'gardens2', 20: 'b22', 21: 'equip', 22: 'seasonal', 23: 'b4', 24: 'b52', 25: 'b53', 26: 'restr', 27: 'adj', 28: 'result', 29: 'insufficient', 30: 'fc_inputs', 31: 'fc_table', 32: 'fc_stress', 33: 'fc_stress_tip', 34: 'outlook', 35: 'rules', 36: 'report', 37: 'save', 38: 'archive', 39: 'next_year', 40: 'proc_check', 41: 'proc_committee', 42: 'proc_final', 43: 'protocol', 44: 'proc_monitor', 45: 'proc_actions', 46: 'demo', 47: 'settings', 48: 'settings2', 49: 'nbkr', 50: 'selfcheck', 51: 'dark' };
 
 const FONT = 'Arial';
 const MONO = 'Consolas';
@@ -175,7 +175,7 @@ const cover = [
   }),
   new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Для кого: ', bold: true, size: 22 }), new TextRun({ text: 'аналитики, члены рейтингового комитета, методологи.', size: 22 })] }),
   new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Что внутри: ', bold: true, size: 22 }), new TextRun({ text: 'каждая кнопка, поле и блок программы — с пронумерованными скриншотами и пояснениями.', size: 22 })] }),
-  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Дата: ', bold: true, size: 22 }), new TextRun({ text: '19 ноября 2026 г.', size: 22 })] }),
+  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Дата: ', bold: true, size: 22 }), new TextRun({ text: '1 декабря 2026 г.', size: 22 })] }),
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Содержание')] }),
   ...sections.map((s) => new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: s, size: 24 })] })),
