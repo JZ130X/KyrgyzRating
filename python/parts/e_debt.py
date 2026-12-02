@@ -120,31 +120,86 @@ def interest_data(ctx, D):
             recompute = True
             why = cond
         else:
-            # нормализация не должна уменьшать проценты: рыночная ставка не выше фактической
-            _warn_once(ctx, "Эффективная ставка компании %s%% ниже порога нормализации (%s%% ключевой ставки), но рыночная ставка %s%% (%s) не выше её — проценты оставлены фактическими. Проверьте рыночную ставку." % (
+            # пересчёт не должен уменьшать проценты: рыночная ставка не выше фактической
+            _warn_once(ctx, "Эффективная ставка компании %s%% ниже порога пересчёта процентов (%s%% ключевой ставки), но рыночная ставка %s%% (%s) не выше её — проценты оставлены фактическими. Проверьте рыночную ставку." % (
                 fmt_pct(eff * 100), fmt_num(ctx["settings"]["low_rate_share"], 0), fmt_pct(mr * 100), MARKET_SRC[msrc]))
     if avg > 0 and thr is None and cond is None:
-        _warn_once(ctx, "Ключевая ставка НБКР не указана — проверка аномально низкой ставки (нормализация процентов) не выполнена.")
+        _warn_once(ctx, "Ключевая ставка НБКР не указана — проверка аномально низкой ставки (пересчёт процентов по рыночной ставке) не выполнена.")
     if recompute and kr is not None and mr * 100 < kr:
-        _warn_once(ctx, "Рыночная ставка для нормализации %s%% (%s) ниже ключевой ставки НБКР %s%%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора." % (
+        _warn_once(ctx, "Рыночная ставка для пересчёта процентов %s%% (%s) ниже ключевой ставки НБКР %s%%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора." % (
             fmt_pct(mr * 100), MARKET_SRC[msrc], fmt_pct(kr)))
     used = mr * avg if recompute else i0
+    L = loans_rate(ctx)
+    if L is not None and L["total"] is not None and D["bal"] > 0 and abs(L["total"] - D["bal"]) > 0.1 * D["bal"]:
+        _warn_once(ctx, "Сумма кредитов в таблице (%s сом) отличается от финансового долга на дату баланса (%s сом) более чем на 10%% — проверьте, все ли кредиты введены." % (
+            fmt_num(L["total"], 0), fmt_num(D["bal"], 0)))
     return {"actual": i0, "avg_debt": avg, "eff": eff, "recompute": recompute, "why": why, "used": used, "zero": zero, "market": mr,
-            "market_src": msrc, "market_note": mnote, "threshold": thr}
+            "market_src": msrc, "market_note": mnote, "threshold": thr, "loans": L}
 
 def _warn_once(ctx, msg):
     if msg not in ctx["warnings"]:
         ctx["warnings"].append(msg)
 
-MARKET_SRC = {"input": "ставка аналитика для отрасли", "sub": "ставка подсектора из «Настроек»",
+MARKET_SRC = {"loans": "средневзвешенная ставка по кредитам компании", "input": "ставка аналитика для отрасли", "sub": "ставка подсектора из «Настроек»",
               "nbkr": "ставка из бюллетеня НБКР", "segments": "по долям сегментов агрохолдинга", "all": "общая ставка из «Настроек»"}
 
 def fmt_pct(x):
     return fmt_num(x, 2).rstrip("0").rstrip(",")
 
-def market_rate(ctx):
-    """Рыночная ставка для нормализации процентов: введённая аналитиком для отрасли (с источником) или из настроек."""
+def loans_rate(ctx):
+    """Средневзвешенная ставка по кредитам компании: Σ (сумма × ставка) / Σ сумм по таблице «Кредиты и кредитные линии».
+    Льготные кредиты — по своей ставке или (настройка soft_loans = market) по рыночной ставке из «Настроек» / бюллетеня НБКР."""
     st = ctx["settings"]
+    rows = gtable(ctx, "loans")
+    if not rows:
+        return None
+    ok = []
+    bad = 0
+    for r in rows:
+        a = r.get("amount")
+        rt = r.get("rate")
+        if a is None or rt is None or a <= 0 or rt < 0 or rt > 100:
+            bad += 1
+            continue
+        ok.append((a, rt, bool(r.get("soft"))))
+    mode = st.get("soft_loans", "own")
+    info = {"n": len(ok), "bad": bad, "total": None, "rate": None, "rate_own": None, "soft_share": None, "mode": mode,
+            "base": st["market_rate"], "used": False, "src": None}
+    if bad:
+        _warn_once(ctx, "Таблица кредитов: не учтено строк — %d (нет суммы или ставки, сумма не больше нуля или ставка вне 0–100%%)." % bad)
+    if not ok:
+        return info
+    tot = sum(a for a, _r, _s in ok)
+    own = sum(a * r for a, r, _s in ok) / tot
+    soft = sum(a for a, _r, s in ok if s)
+    w = sum(a * (st["market_rate"] if s else r) for a, r, s in ok) / tot if mode == "market" else own
+    info["total"] = tot
+    info["rate"] = q(w, 2)
+    info["rate_own"] = q(own, 2)
+    info["soft_share"] = soft / tot * 100.0
+    src = raw_str(ctx["raw"].get("s_loans"))
+    if info["rate"] < 0.1:
+        _warn_once(ctx, "Средневзвешенная ставка по кредитам компании %s%% ниже 0,1%% — не учитывается; используется %s%% (%s)." % (
+            fmt_pct(info["rate"]), fmt_pct(st["market_rate"]), MARKET_SRC[st["market_src"]]))
+        return info
+    if not src:
+        _warn_once(ctx, "Таблица кредитов заполнена без источника — средневзвешенная ставка %s%% не учитывается; используется %s%% (%s)." % (
+            fmt_pct(info["rate"]), fmt_pct(st["market_rate"]), MARKET_SRC[st["market_src"]]))
+        return info
+    info["used"] = True
+    info["src"] = src
+    return info
+
+def market_rate(ctx):
+    """Рыночная ставка для пересчёта процентов: средневзвешенная ставка по кредитам компании (с источником) →
+    ставка аналитика для отрасли (с источником) → из настроек (подсектор, бюллетень НБКР, общая)."""
+    st = ctx["settings"]
+    L = loans_rate(ctx)
+    if L is not None and L["used"]:
+        note = "%s; кредитов: %d, сумма %s сом, льготных %s%%" % (L["src"], L["n"], fmt_num(L["total"], 0), fmt_num(L["soft_share"], 1))
+        if L["mode"] == "market" and L["soft_share"] > 0:
+            note += "; льготные — по рыночной ставке %s%%" % fmt_pct(L["base"])
+        return L["rate"] / 100.0, "loans", note
     v = parse_num(ctx["raw"].get("mkt_rate"))
     src = raw_str(ctx["raw"].get("s_mkt_rate"))
     if v is not None:
@@ -536,7 +591,7 @@ def block4(ctx, series, m3, ev):
     fact = lev_scores(ctx, E0, I["used"], tax, div0, D["d41"], D["d43"], D["cash"], I["zero"])
     if D["none"]:
         no_debt_scores(fact)
-    # справочно: покрытие по фактическим процентам, если проценты нормализованы
+    # справочно: покрытие по фактическим процентам, если проценты пересчитаны по рыночной ставке
     I["ic_actual"] = E0 / I["actual"] if I["recompute"] and I["actual"] > 0 and E0 is not None and E0 > 0 else None
     fact_nod = None
     if D["ded"] > 0 and E0 is not None and E0 > 0:

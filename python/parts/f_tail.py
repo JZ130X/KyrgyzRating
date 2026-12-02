@@ -439,11 +439,11 @@ def committee_report_md(res, raw=None):
         L.append("- Справочно: Debt/EBITDA без вычета запасов %s" % _n(b4["fact_nod"]))
     I = b4["int"]
     L.append("- EBITDA последнего года: %s; проценты в расчёте: %s%s; налог на прибыль: %s" % (
-        _money(b4["E0"]), _money(I["used"]), (" — нормализованы по рыночной ставке %s%% (%s; причина: %s); фактические %s" % (
+        _money(b4["E0"]), _money(I["used"]), (" — пересчитаны по рыночной ставке %s%% (%s; причина: %s); фактические %s" % (
             fmt_pct(I["market"] * 100), MARKET_SRC[I["market_src"]], I["why"], _money(I["actual"]))) if I["recompute"] else "", _money(b4["tax"])))
     if I["recompute"] and I.get("ic_actual") is not None:
         L.append("- Справочно: EBITDA / фактические проценты %s" % _n(I["ic_actual"]))
-    L.append("- Рыночная ставка для нормализации процентов и прогноза: %s%% — %s%s" % (
+    L.append("- Рыночная ставка для пересчёта процентов и прогноза: %s%% — %s%s" % (
         fmt_pct(I["market"] * 100), MARKET_SRC[I["market_src"]], (" (источник: %s)" % I["market_note"]) if I["market_note"] else ""))
     L.append("- Базовый сценарий: выручка %s (рост %s%%), маржа %s%%, EBITDA %s, долг на конец %s, проценты %s, дивиденды %s, налог %s" % (
         _money(fc.get("B")), _n(fc.get("g"), 1), _n(fc.get("m"), 1), _money(fc.get("E")), _money(fc.get("debt_end")), _money(fc.get("interest")),

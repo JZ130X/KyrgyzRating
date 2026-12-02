@@ -69,6 +69,23 @@ function colWidths(rows) {
   const weights = len.map((l, i) => (fixed[i] ? 0 : Math.pow(Math.max(l, 6), 0.75)));
   const ws = weights.reduce((a, x) => a + x, 0);
   const res = fixed.map((f, i) => f || Math.floor((free * weights[i]) / ws));
+  // колонка не уже самого длинного слова в ней (иначе слово рвётся по буквам)
+  const minW = Array(n).fill(0);
+  for (const r of rows) r.forEach((c, i) => {
+    const longest = Math.max(0, ...c.replace(/[*`]/g, '').split(/[\s/]+/).map((w) => w.length));
+    minW[i] = Math.max(minW[i], Math.min(longest * 125 + 260, 2600));
+  });
+  for (let i = 0; i < n; i++) {
+    if (fixed[i] || res[i] >= minW[i]) continue;
+    let need = minW[i] - res[i];
+    while (need > 0) {
+      let j = -1; let best = 0;
+      res.forEach((w, k) => { const spare = w - Math.max(minW[k], fixed[k] || 0); if (k !== i && !fixed[k] && spare > best) { best = spare; j = k; } });
+      if (j < 0) break;
+      const take = Math.min(need, best);
+      res[j] -= take; res[i] += take; need -= take;
+    }
+  }
   const diff = CONTENT_W - res.reduce((a, x) => a + x, 0);
   res[res.length - 1] += diff;
   return res;

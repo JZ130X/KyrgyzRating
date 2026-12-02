@@ -127,6 +127,9 @@ def normalize_settings(raw):
                 notes.append("Параметр «%s» вне допустимого диапазона — используется стандартный." % k)
     if raw.get("nbkr") is not None:
         out["nbkr"] = norm_nbkr(raw.get("nbkr"), notes)
+    # льготные кредиты в средневзвешенной ставке: "own" — по своей ставке (по умолчанию, ключ не хранится), "market" — по рыночной ставке
+    if raw.get("soft_loans") == "market":
+        out["soft_loans"] = "market"
     subs = raw.get("subsectors")
     if isinstance(subs, dict):
         for c in SUBSECTOR_ORDER:
@@ -188,7 +191,7 @@ def effective_settings(st, ctx):
     for g in ["I", "II", "III"]:
         margin[g] = list(MARGIN_GROUPS[g]["bounds"])
     d0 = default_settings()
-    changed = st["market_rate"] != d0["market_rate"] or st["low_rate_share"] != d0["low_rate_share"]
+    changed = st["market_rate"] != d0["market_rate"] or st["low_rate_share"] != d0["low_rate_share"] or st.get("soft_loans", "own") != "own"
     rel = [main] + list(ctx["segs"]) if main is not None else []
     for c in rel:
         if c in subs:
@@ -207,7 +210,8 @@ def effective_settings(st, ctx):
         else:
             mr, msrc, mnote = _sub_market(st, ctx, main)
     return {"weights": w, "bounds": b, "margin": margin, "margin_sub": msub, "nat": nat,
-            "market_rate": mr, "market_src": msrc, "market_note": mnote, "low_rate_share": st["low_rate_share"], "changed": changed}
+            "market_rate": mr, "market_src": msrc, "market_note": mnote, "low_rate_share": st["low_rate_share"],
+            "soft_loans": st.get("soft_loans", "own"), "changed": changed}
 
 def _sub_market(st, ctx, c):
     """Рыночная ставка подсектора c: своя из настроек → бюллетень НБКР за отчётный период → общая."""

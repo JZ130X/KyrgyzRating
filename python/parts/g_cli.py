@@ -312,10 +312,10 @@ def selftest(verbose=False):
     chk("Перенесённые годы считаются так же: EBITDA прошлого года = EBITDA последнего года прежней оценки",
         abs(s1["ebitda"] - s0["ebitda"]) < 1e-6 and abs(s1["margin"] - s0["margin"]) < 1e-9 and rn["input_hash"] != compute(dm)["input_hash"])
     chk("Перенос без последнего полного года невозможен", next_year_inputs({"company": "x"}, "2027-01-10")[0] is None)
-    # 15. Рыночная ставка для отрасли и нормализация процентов
+    # 15. Рыночная ставка для отрасли и пересчёт процентов
     pz = dict(DEMO_CASES["problem"]["inputs"], fin_int=0)
     ra = compute(dict(pz, mkt_rate=14, s_mkt_rate="НБКР, ставки по кредитам в сомах, сельское хозяйство, 2025"))
-    chk("Ставка аналитика для отрасли с источником → нормализация по 14%", ra["b4"]["int"]["market_src"] == "input" and q(ra["b4"]["int"]["used"] / M, 6) == 18.9, ra["b4"]["int"]["used"])
+    chk("Ставка аналитика для отрасли с источником → пересчёт процентов по 14%", ra["b4"]["int"]["market_src"] == "input" and q(ra["b4"]["int"]["used"] / M, 6) == 18.9, ra["b4"]["int"]["used"])
     rb = compute(dict(pz, mkt_rate=14))
     chk("Ставка без источника не учитывается → 16% из настроек и предупреждение",
         rb["b4"]["int"]["market_src"] == "all" and q(rb["b4"]["int"]["used"] / M, 6) == 21.6 and any("без источника" in x for x in rb["warnings"]))
@@ -333,12 +333,33 @@ def selftest(verbose=False):
     s16, n16 = normalize_settings({"market_rate": 18, "subsectors": {"PRM": {"market_rate": 18}, "MEA": {"market_rate": 150}}})
     chk("Ставка подсектора, равная общей, не хранится; неверная — замечание", "PRM" not in s16["subsectors"] and "MEA" not in s16["subsectors"] and any("рыночная ставка" in x for x in n16))
     re_ = compute(dict(DEMO_CASES["problem"]["inputs"], fin_int=4 * M))
-    chk("Эффективная ставка ниже 50% ключевой → нормализация; фактическое покрытие — справочно",
+    chk("Эффективная ставка ниже 50% ключевой → пересчёт процентов по рыночной ставке; фактическое покрытие — справочно",
         re_["b4"]["int"]["recompute"] and re_["b4"]["int"]["ic_actual"] is not None and abs(re_["b4"]["int"]["ic_actual"] - re_["b4"]["E0"] / (4 * M)) < 1e-9)
     rk = compute({k: v for k, v in DEMO_CASES["problem"]["inputs"].items() if k != "key_rate"})
-    chk("Без ключевой ставки → предупреждение: нормализация не проверена", any("Ключевая ставка НБКР не указана" in x for x in rk["warnings"]))
+    chk("Без ключевой ставки → предупреждение: пересчёт процентов не проверен", any("Ключевая ставка НБКР не указана" in x for x in rk["warnings"]))
     nyk, _e = next_year_inputs(dict(dm, mkt_rate=15, s_mkt_rate="НБКР"), "2027-11-20")
     chk("Перенос на следующий год очищает рыночную ставку и её источник", "mkt_rate" not in nyk and "s_mkt_rate" not in nyk)
+    # 15а. Средневзвешенная ставка по кредитам компании (таблица «Кредиты и кредитные линии»)
+    ln = [{"amount": 50 * M, "rate": 6, "soft": True}, {"amount": 30 * M, "rate": 16}]
+    rl = compute(dict(pz, loans=ln, s_loans="кредитные договоры, справки банков"))
+    chk("Пример черновика: 50 млн под 6% (льготный) и 30 млн под 16% → 6 × 0,625 + 16 × 0,375 = 9,75%; пересчёт процентов по 9,75%",
+        rl["b4"]["int"]["market_src"] == "loans" and abs(rl["b4"]["int"]["market"] - 0.0975) < 1e-12 and rl["b4"]["int"]["loans"]["soft_share"] == 62.5
+        and abs(rl["b4"]["int"]["used"] - 0.0975 * rl["b4"]["int"]["avg_debt"]) < 1e-6, rl["b4"]["int"]["market"])
+    rl2 = compute(dict(pz, loans=ln))
+    chk("Таблица кредитов без источника не учитывается → 16% и предупреждение",
+        rl2["b4"]["int"]["market_src"] == "all" and rl2["b4"]["int"]["loans"]["rate"] == 9.75 and any("Таблица кредитов заполнена без источника" in x for x in rl2["warnings"]))
+    rl3 = compute(dict(pz, loans=ln, s_loans="договоры", mkt_rate=14, s_mkt_rate="НБКР"))
+    chk("Ставка по кредитам компании важнее ставки аналитика для отрасли", rl3["b4"]["int"]["market_src"] == "loans")
+    ssl, _nsl = normalize_settings({"soft_loans": "market"})
+    rl4 = compute(dict(pz, loans=ln, s_loans="договоры"), ssl)
+    chk("Настройка «льготные — по рыночной ставке»: (50 × 16 + 30 × 16) / 80 = 16%; без настройки ключ не хранится",
+        abs(rl4["b4"]["int"]["market"] - 0.16) < 1e-12 and rl4["b4"]["int"]["loans"]["rate_own"] == 9.75 and "soft_loans" not in normalize_settings({"soft_loans": "own"})[0])
+    rl5 = compute(dict(pz, loans=[{"amount": 50 * M, "rate": 6}, {}, {"soft": True}, {"amount": 10 * M}], s_loans="договоры"))
+    chk("Пустые строки пропускаются; строка без ставки — не учитывается с предупреждением; один кредит → его ставка",
+        abs(rl5["b4"]["int"]["market"] - 0.06) < 1e-12 and rl5["b4"]["int"]["loans"]["bad"] == 1 and any("не учтено строк — 1" in x for x in rl5["warnings"]))
+    chk("Сумма кредитов не совпадает с финансовым долгом более чем на 10% → предупреждение", any("отличается от финансового долга" in x for x in rl["warnings"]))
+    nyl, _e2 = next_year_inputs(dict(dm, loans=ln, s_loans="договоры"), "2027-11-20")
+    chk("Перенос на следующий год: таблица кредитов остаётся черновиком, источник очищается", nyl.get("loans") == ln and "s_loans" not in nyl)
     # 16. Бюллетень НБКР: чтение Excel, ставка за отчётный период, порядок источников ставки
     def _xlsx(sheets):
         import io as _io, zipfile as _zf
@@ -404,7 +425,7 @@ def selftest(verbose=False):
     ef = bd["b4"]["int"]["eff"]
     sl, _n3 = normalize_settings({"market_rate": q(ef * 50, 2)})
     lw = compute(dict(DEMO_CASES["dairy"]["inputs"], key_rate=q(ef * 400, 2)), sl)
-    chk("Нормализация не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические и предупреждение",
+    chk("Пересчёт по рыночной ставке не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические и предупреждение",
         not lw["b4"]["int"]["recompute"] and lw["b4"]["int"]["used"] == lw["b4"]["int"]["actual"] and any("проценты оставлены фактическими" in w for w in lw["warnings"]), lw["b4"]["int"])
     r24 = compute(dict(pz2, report_year=2024, bal_date="31.12.2024"), sb)
     chk("Нет ставки за отчётный год → общая ставка и предупреждение", r24["b4"]["int"]["market_src"] == "all" and any("нет годовой ставки за 2024 год" in w for w in r24["warnings"]))
@@ -656,10 +677,10 @@ def serve(port=8765, html_path=None, archive_path=None):
     from urllib.parse import urlparse, parse_qs
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     if not html_path:
-        # рядом с движком: kg_agro_rating.html или index.html (так файл лежит в репозитории GitHub)
-        html_path = os.path.join(_here(), "kg_agro_rating.html")
-        if not os.path.exists(html_path) and os.path.exists(os.path.join(_here(), "index.html")):
-            html_path = os.path.join(_here(), "index.html")
+        # рядом с движком: index.html (прежнее имя файла — kg_agro_rating.html)
+        html_path = os.path.join(_here(), "index.html")
+        if not os.path.exists(html_path) and os.path.exists(os.path.join(_here(), "kg_agro_rating.html")):
+            html_path = os.path.join(_here(), "kg_agro_rating.html")
     archive_path = os.path.abspath(archive_path or default_archive_path())
     settings_path = os.path.join(os.path.dirname(archive_path), "kyrgyz_rating_settings.json")
     legacy_path = os.path.join(os.path.dirname(archive_path), "kg_agro_rating_archive.json")

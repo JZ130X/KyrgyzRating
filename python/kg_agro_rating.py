@@ -32,7 +32,7 @@ import os
 import re
 import sys
 
-MODEL_VERSION = "KR-AGRO/2026-12-01"  # внутренний идентификатор правил расчёта (в интерфейсе не показывается)
+MODEL_VERSION = "KR-AGRO/2026-12-02"  # внутренний идентификатор правил расчёта (в интерфейсе не показывается)
 MODEL_TITLE = "Скоркард АПК Кыргызстана"
 MARKING = "Предварительная индикативная оценка. Не является кредитным рейтингом"
 
@@ -639,7 +639,7 @@ STRESS_SCENARIOS = [
     {"id": "C1", "name": "Главный отраслевой шок", "text": "EBITDA уменьшается на ΔEBITDA = В × d_о × (1 − v_ш) + В × (1 − d_о) × d_ц + С × (1 − d_о) × r × (1 − t) с параметрами своего подсектора"},
     {"id": "C2", "name": "Девальвация сома на 25%", "text": "Валютный долг и проценты по нему +25%; валютная выручка +25%; импортное сырьё дорожает на 25% × (1 − t)"},
     {"id": "C3", "name": "Закрытие крупнейшего экспортного рынка", "text": "Выручка от экспорта в крупнейшую страну −50%; EBITDA падает на потерянную выручку × (1 − v)"},
-    {"id": "C4", "name": "Рост процентных ставок на 5 п.п.", "text": "Проценты растут на 5% от среднего прогнозного долга с плавающей или пересматриваемой ставкой"},
+    {"id": "C4", "name": "Рост процентных ставок на 5 п.п.", "text": "Проценты растут на 5% от долга с плавающей или пересматриваемой в течение 12 месяцев ставкой (на дату баланса)"},
 ]
 
 ARCHIVE_STATUSES_CFG = [
@@ -754,12 +754,15 @@ FIELDS = [
     F("currency", "profile", "Валюта отчётности", "select", "Все расчёты ведутся в сомах. Если отчётность в другой валюте, укажите курсы НБКР: суммы за период пересчитываются по среднему курсу, остатки на дату баланса — по курсу на эту дату.", options=CURRENCIES, group="Валюта, ключевая и рыночная ставки"),
     F("rate_avg", "profile", "Средний курс НБКР за период, сом за единицу валюты", "num", "", unit="сом", when=["fx"], group="Валюта, ключевая и рыночная ставки"),
     F("rate_end", "profile", "Курс НБКР на дату баланса, сом за единицу валюты", "num", "", unit="сом", when=["fx"], group="Валюта, ключевая и рыночная ставки"),
-    F("key_rate", "profile", "Ключевая ставка НБКР на конец отчётного периода", "num", "Нужна для нормализации процентов (4.2–4.4): если эффективная ставка компании (проценты за год / средний долг) ниже 50% ключевой ставки, проценты пересчитываются по рыночной ставке. Без ключевой ставки эта проверка не выполняется.", unit="%", placeholder="12", group="Валюта, ключевая и рыночная ставки"),
+    F("key_rate", "profile", "Ключевая ставка НБКР на конец отчётного периода", "num", "Нужна для пересчёта процентов по рыночной ставке (4.2–4.4): если эффективная ставка компании (проценты за год / средний долг) ниже 50% ключевой ставки, проценты пересчитываются по рыночной ставке. Без ключевой ставки эта проверка не выполняется.", unit="%", placeholder="12", group="Валюта, ключевая и рыночная ставки"),
     F("mkt_rate", "profile", "Рыночная ставка по кредитам в сомах для отрасли компании", "num",
-      "Средневзвешенная ставка по кредитам бизнесу в сомах для отрасли компании за отчётный период — по статистике НБКР или справкам банков. Нужна для нормализации процентов (4.2–4.4): если компания платит меньше 50% ключевой ставки или не платит проценты при наличии долга, проценты считаются по этой ставке; по ней же считаются проценты прогноза. Значение учитывается только с источником. Если поле пустое, берётся ставка подсектора из «Настроек» (по методологии 16%).",
+      "Средневзвешенная ставка по кредитам бизнесу в сомах для отрасли компании за отчётный период — по статистике НБКР или справкам банков. Нужна для пересчёта процентов по рыночной ставке (4.2–4.4): если компания платит меньше 50% ключевой ставки или не платит проценты при наличии долга, проценты считаются по этой ставке; по ней же считаются проценты прогноза. Значение учитывается только с источником. Если поле пустое, берётся ставка подсектора из «Настроек» (по методологии 16%).",
       unit="%", placeholder="по настройкам", group="Валюта, ключевая и рыночная ставки"),
     F("s_mkt_rate", "profile", "Источник рыночной ставки", "source",
       "Документ со ставкой: например, «НБКР, средневзвешенные ставки по кредитам в сомах, сельское хозяйство, 2025 г.». Без источника ставка не учитывается — действует ставка из «Настроек».",
+      group="Валюта, ключевая и рыночная ставки"),
+    F("s_loans", "profile", "Источник данных о кредитах", "source",
+      "Кредитные договоры, графики погашения, справки банков об остатке задолженности и ставке на дату баланса. Без источника средневзвешенная ставка по кредитам не учитывается.",
       group="Валюта, ключевая и рыночная ставки"),
     F("in_group", "profile", "Компания входит в группу (холдинг)", "bool", "Группа — компании под общим контролем одного владельца.", group="Собственность"),
     F("consolidated", "profile", "Есть консолидированная отчётность группы", "bool", "Без неё оценка подфактора 5.1 не лучше Ba (12).", when=["group"], group="Собственность"),
@@ -1257,6 +1260,7 @@ UX = {
     "f_q_conf": {"imp": "Без подтверждения квартальных остатков программа берёт долг только на дату баланса."},
     "f_inv_doc": {"imp": "Вычет ликвидных запасов из долга делается, только если запасы подтверждены складскими документами, застрахованы и хранятся не более 12 месяцев."},
     "s_mkt_rate": {"imp": "Без записи источника введённая рыночная ставка не учитывается — действует ставка из «Настроек» или бюллетеня НБКР."},
+    "s_loans": {"imp": "Без записи источника средневзвешенная ставка по кредитам компании не учитывается — действует рыночная ставка из профиля, «Настроек» или бюллетеня НБКР."},
     "mkt_rate": {"label": "Рыночная ставка по кредитам в сомах для отрасли компании"},
     "s51V": {"label": "Источник по выплатам владельцам (дивиденды, выкуп долей и займы владельцам из таблицы «по годам»)"},
     # Прогноз: понятные названия
@@ -1519,8 +1523,8 @@ for _f in FIELDS:
 # понятное описание стресс-сценариев (подсказка при наведении); inputs — поля, от которых зависит сценарий
 STRESS_PLAIN = {
     "C1": ("Главный риск отрасли случается в течение года: засуха, заморозки, эпизоотия, резкий рост цены сырья или падение цены продукции. "
-           "EBITDA уменьшается по параметрам подсектора: d_о — потеря объёма производства, d_ц — падение цены продукции, v_ш — доля затрат, "
-           "которые уходят вместе с объёмом, С — покупное сырьё, r — рост цены сырья, t — доля роста, которую не удаётся переложить на покупателей.",
+           "EBITDA уменьшается по параметрам подсектора: d_о — потеря объёма производства, d_ц — падение цены продукции, v_ш — доля выручки, которую ещё можно "
+           "сэкономить на затратах после шока, С — покупное сырьё, r — рост цены сырья, t — доля роста цены сырья, которую удаётся переложить на покупателей (в расчёт входит 1 − t).",
            ["v_share", "raw_cost", "stone_share", "crp_water_share", "flr_regulated"],
            "Пустые поля заменяются типовыми значениями группы подсектора — прогноз становится менее точным."),
     "C2": ("Сом дешевеет на 25%. Валютный долг и проценты по нему в сомах растут на 25%, валютная выручка тоже растёт на 25%, "
@@ -1530,7 +1534,7 @@ STRESS_PLAIN = {
     "C3": ("Крупнейшая страна экспорта закрывает рынок: выручка от экспорта туда падает наполовину, EBITDA теряет эту выручку за вычетом переменных затрат.",
            ["export_top", "v_share"],
            "Если экспорта нет (поле пустое или 0), сценарий ничего не меняет."),
-    "C4": ("Банки поднимают ставки на 5 процентных пунктов: проценты по долгу с плавающей или пересматриваемой ставкой растут.",
+    "C4": ("Банки поднимают ставки на 5 процентных пунктов: проценты растут на 5% от введённой суммы долга с плавающей или пересматриваемой ставкой (на дату баланса).",
            ["float_debt"],
            "Если весь долг с фиксированной ставкой (поле пустое или 0), сценарий ничего не меняет."),
 }
@@ -1575,9 +1579,9 @@ FIELD = {f["key"]: f for f in FIELDS}
 #    таблица «по годам» и сбор садов сдвигаются на год назад; реестры насаждений, оборудования и реструктуризаций
 #    остаются (их годы и даты абсолютные); всё остальное, включая источники и документы, вводится заново.
 NEXT_YEAR_CFG = {
-    "reset_profile": ["eval_date", "report_year", "bal_date", "interim_typical", "rate_avg", "rate_end", "key_rate", "mkt_rate", "s_mkt_rate"],
+    "reset_profile": ["eval_date", "report_year", "bal_date", "interim_typical", "rate_avg", "rate_end", "key_rate", "mkt_rate", "s_mkt_rate", "s_loans"],
     "shift": [[r["key"], r["years"]] for r in YEAR_ROWS] + [["g_harv", 3]],
-    "tables": ["gardens", "equip", "restr"],
+    "tables": ["gardens", "equip", "restr", "loans"],
     "pairs": [["infl_1", "infl_0"]],
 }
 
@@ -1630,7 +1634,17 @@ TABLES = {
                   {"key": "docs", "label": "Есть справка кредитора / документы о ЧС", "type": "bool", "imp": "Без справки кредитора или документов о ЧС реструктуризация считается видом 3 (вынужденной) — даже если причина системная или техническая."},
               ]},
 }
-TABLE_ORDER = ["seg15", "gardens", "equip", "restr"]
+TABLES["loans"] = {"title": "Кредиты и кредитные линии компании", "card": "profile", "group": "Валюта, ключевая и рыночная ставки", "min_rows": 1,
+                   "add_label": "Добавить кредит",
+                   "hint": "Каждый кредит или кредитная линия — одна строка: сумма (остаток задолженности на дату баланса; для кредитной линии — использованная часть) и годовая ставка по договору. "
+                           "Льготный кредит (государственные и донорские программы, субсидирование ставки) отметьте флажком. Программа считает средневзвешенную ставку "
+                           "Σ (сумма × ставка) / Σ сумм; при записанном источнике она становится рыночной ставкой для пересчёта процентов (4.2–4.4) и процентов прогноза.",
+                   "cols": [
+                       {"key": "amount", "label": "Сумма кредита, сом", "type": "num", "money": "stock"},
+                       {"key": "rate", "label": "Ставка, % годовых", "type": "num"},
+                       {"key": "soft", "label": "Льготная", "type": "bool"},
+                   ]}
+TABLE_ORDER = ["seg15", "gardens", "equip", "restr", "loans"]
 
 CARDS = [
     {"id": "profile", "title": "Профиль компании", "icon": "building"},
@@ -1772,6 +1786,9 @@ def normalize_settings(raw):
                 notes.append("Параметр «%s» вне допустимого диапазона — используется стандартный." % k)
     if raw.get("nbkr") is not None:
         out["nbkr"] = norm_nbkr(raw.get("nbkr"), notes)
+    # льготные кредиты в средневзвешенной ставке: "own" — по своей ставке (по умолчанию, ключ не хранится), "market" — по рыночной ставке
+    if raw.get("soft_loans") == "market":
+        out["soft_loans"] = "market"
     subs = raw.get("subsectors")
     if isinstance(subs, dict):
         for c in SUBSECTOR_ORDER:
@@ -1833,7 +1850,7 @@ def effective_settings(st, ctx):
     for g in ["I", "II", "III"]:
         margin[g] = list(MARGIN_GROUPS[g]["bounds"])
     d0 = default_settings()
-    changed = st["market_rate"] != d0["market_rate"] or st["low_rate_share"] != d0["low_rate_share"]
+    changed = st["market_rate"] != d0["market_rate"] or st["low_rate_share"] != d0["low_rate_share"] or st.get("soft_loans", "own") != "own"
     rel = [main] + list(ctx["segs"]) if main is not None else []
     for c in rel:
         if c in subs:
@@ -1852,7 +1869,8 @@ def effective_settings(st, ctx):
         else:
             mr, msrc, mnote = _sub_market(st, ctx, main)
     return {"weights": w, "bounds": b, "margin": margin, "margin_sub": msub, "nat": nat,
-            "market_rate": mr, "market_src": msrc, "market_note": mnote, "low_rate_share": st["low_rate_share"], "changed": changed}
+            "market_rate": mr, "market_src": msrc, "market_note": mnote, "low_rate_share": st["low_rate_share"],
+            "soft_loans": st.get("soft_loans", "own"), "changed": changed}
 
 def _sub_market(st, ctx, c):
     """Рыночная ставка подсектора c: своя из настроек → бюллетень НБКР за отчётный период → общая."""
@@ -3522,31 +3540,86 @@ def interest_data(ctx, D):
             recompute = True
             why = cond
         else:
-            # нормализация не должна уменьшать проценты: рыночная ставка не выше фактической
-            _warn_once(ctx, "Эффективная ставка компании %s%% ниже порога нормализации (%s%% ключевой ставки), но рыночная ставка %s%% (%s) не выше её — проценты оставлены фактическими. Проверьте рыночную ставку." % (
+            # пересчёт не должен уменьшать проценты: рыночная ставка не выше фактической
+            _warn_once(ctx, "Эффективная ставка компании %s%% ниже порога пересчёта процентов (%s%% ключевой ставки), но рыночная ставка %s%% (%s) не выше её — проценты оставлены фактическими. Проверьте рыночную ставку." % (
                 fmt_pct(eff * 100), fmt_num(ctx["settings"]["low_rate_share"], 0), fmt_pct(mr * 100), MARKET_SRC[msrc]))
     if avg > 0 and thr is None and cond is None:
-        _warn_once(ctx, "Ключевая ставка НБКР не указана — проверка аномально низкой ставки (нормализация процентов) не выполнена.")
+        _warn_once(ctx, "Ключевая ставка НБКР не указана — проверка аномально низкой ставки (пересчёт процентов по рыночной ставке) не выполнена.")
     if recompute and kr is not None and mr * 100 < kr:
-        _warn_once(ctx, "Рыночная ставка для нормализации %s%% (%s) ниже ключевой ставки НБКР %s%%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора." % (
+        _warn_once(ctx, "Рыночная ставка для пересчёта процентов %s%% (%s) ниже ключевой ставки НБКР %s%%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора." % (
             fmt_pct(mr * 100), MARKET_SRC[msrc], fmt_pct(kr)))
     used = mr * avg if recompute else i0
+    L = loans_rate(ctx)
+    if L is not None and L["total"] is not None and D["bal"] > 0 and abs(L["total"] - D["bal"]) > 0.1 * D["bal"]:
+        _warn_once(ctx, "Сумма кредитов в таблице (%s сом) отличается от финансового долга на дату баланса (%s сом) более чем на 10%% — проверьте, все ли кредиты введены." % (
+            fmt_num(L["total"], 0), fmt_num(D["bal"], 0)))
     return {"actual": i0, "avg_debt": avg, "eff": eff, "recompute": recompute, "why": why, "used": used, "zero": zero, "market": mr,
-            "market_src": msrc, "market_note": mnote, "threshold": thr}
+            "market_src": msrc, "market_note": mnote, "threshold": thr, "loans": L}
 
 def _warn_once(ctx, msg):
     if msg not in ctx["warnings"]:
         ctx["warnings"].append(msg)
 
-MARKET_SRC = {"input": "ставка аналитика для отрасли", "sub": "ставка подсектора из «Настроек»",
+MARKET_SRC = {"loans": "средневзвешенная ставка по кредитам компании", "input": "ставка аналитика для отрасли", "sub": "ставка подсектора из «Настроек»",
               "nbkr": "ставка из бюллетеня НБКР", "segments": "по долям сегментов агрохолдинга", "all": "общая ставка из «Настроек»"}
 
 def fmt_pct(x):
     return fmt_num(x, 2).rstrip("0").rstrip(",")
 
-def market_rate(ctx):
-    """Рыночная ставка для нормализации процентов: введённая аналитиком для отрасли (с источником) или из настроек."""
+def loans_rate(ctx):
+    """Средневзвешенная ставка по кредитам компании: Σ (сумма × ставка) / Σ сумм по таблице «Кредиты и кредитные линии».
+    Льготные кредиты — по своей ставке или (настройка soft_loans = market) по рыночной ставке из «Настроек» / бюллетеня НБКР."""
     st = ctx["settings"]
+    rows = gtable(ctx, "loans")
+    if not rows:
+        return None
+    ok = []
+    bad = 0
+    for r in rows:
+        a = r.get("amount")
+        rt = r.get("rate")
+        if a is None or rt is None or a <= 0 or rt < 0 or rt > 100:
+            bad += 1
+            continue
+        ok.append((a, rt, bool(r.get("soft"))))
+    mode = st.get("soft_loans", "own")
+    info = {"n": len(ok), "bad": bad, "total": None, "rate": None, "rate_own": None, "soft_share": None, "mode": mode,
+            "base": st["market_rate"], "used": False, "src": None}
+    if bad:
+        _warn_once(ctx, "Таблица кредитов: не учтено строк — %d (нет суммы или ставки, сумма не больше нуля или ставка вне 0–100%%)." % bad)
+    if not ok:
+        return info
+    tot = sum(a for a, _r, _s in ok)
+    own = sum(a * r for a, r, _s in ok) / tot
+    soft = sum(a for a, _r, s in ok if s)
+    w = sum(a * (st["market_rate"] if s else r) for a, r, s in ok) / tot if mode == "market" else own
+    info["total"] = tot
+    info["rate"] = q(w, 2)
+    info["rate_own"] = q(own, 2)
+    info["soft_share"] = soft / tot * 100.0
+    src = raw_str(ctx["raw"].get("s_loans"))
+    if info["rate"] < 0.1:
+        _warn_once(ctx, "Средневзвешенная ставка по кредитам компании %s%% ниже 0,1%% — не учитывается; используется %s%% (%s)." % (
+            fmt_pct(info["rate"]), fmt_pct(st["market_rate"]), MARKET_SRC[st["market_src"]]))
+        return info
+    if not src:
+        _warn_once(ctx, "Таблица кредитов заполнена без источника — средневзвешенная ставка %s%% не учитывается; используется %s%% (%s)." % (
+            fmt_pct(info["rate"]), fmt_pct(st["market_rate"]), MARKET_SRC[st["market_src"]]))
+        return info
+    info["used"] = True
+    info["src"] = src
+    return info
+
+def market_rate(ctx):
+    """Рыночная ставка для пересчёта процентов: средневзвешенная ставка по кредитам компании (с источником) →
+    ставка аналитика для отрасли (с источником) → из настроек (подсектор, бюллетень НБКР, общая)."""
+    st = ctx["settings"]
+    L = loans_rate(ctx)
+    if L is not None and L["used"]:
+        note = "%s; кредитов: %d, сумма %s сом, льготных %s%%" % (L["src"], L["n"], fmt_num(L["total"], 0), fmt_num(L["soft_share"], 1))
+        if L["mode"] == "market" and L["soft_share"] > 0:
+            note += "; льготные — по рыночной ставке %s%%" % fmt_pct(L["base"])
+        return L["rate"] / 100.0, "loans", note
     v = parse_num(ctx["raw"].get("mkt_rate"))
     src = raw_str(ctx["raw"].get("s_mkt_rate"))
     if v is not None:
@@ -3938,7 +4011,7 @@ def block4(ctx, series, m3, ev):
     fact = lev_scores(ctx, E0, I["used"], tax, div0, D["d41"], D["d43"], D["cash"], I["zero"])
     if D["none"]:
         no_debt_scores(fact)
-    # справочно: покрытие по фактическим процентам, если проценты нормализованы
+    # справочно: покрытие по фактическим процентам, если проценты пересчитаны по рыночной ставке
     I["ic_actual"] = E0 / I["actual"] if I["recompute"] and I["actual"] > 0 and E0 is not None and E0 > 0 else None
     fact_nod = None
     if D["ded"] > 0 and E0 is not None and E0 > 0:
@@ -4717,11 +4790,11 @@ def committee_report_md(res, raw=None):
         L.append("- Справочно: Debt/EBITDA без вычета запасов %s" % _n(b4["fact_nod"]))
     I = b4["int"]
     L.append("- EBITDA последнего года: %s; проценты в расчёте: %s%s; налог на прибыль: %s" % (
-        _money(b4["E0"]), _money(I["used"]), (" — нормализованы по рыночной ставке %s%% (%s; причина: %s); фактические %s" % (
+        _money(b4["E0"]), _money(I["used"]), (" — пересчитаны по рыночной ставке %s%% (%s; причина: %s); фактические %s" % (
             fmt_pct(I["market"] * 100), MARKET_SRC[I["market_src"]], I["why"], _money(I["actual"]))) if I["recompute"] else "", _money(b4["tax"])))
     if I["recompute"] and I.get("ic_actual") is not None:
         L.append("- Справочно: EBITDA / фактические проценты %s" % _n(I["ic_actual"]))
-    L.append("- Рыночная ставка для нормализации процентов и прогноза: %s%% — %s%s" % (
+    L.append("- Рыночная ставка для пересчёта процентов и прогноза: %s%% — %s%s" % (
         fmt_pct(I["market"] * 100), MARKET_SRC[I["market_src"]], (" (источник: %s)" % I["market_note"]) if I["market_note"] else ""))
     L.append("- Базовый сценарий: выручка %s (рост %s%%), маржа %s%%, EBITDA %s, долг на конец %s, проценты %s, дивиденды %s, налог %s" % (
         _money(fc.get("B")), _n(fc.get("g"), 1), _n(fc.get("m"), 1), _money(fc.get("E")), _money(fc.get("debt_end")), _money(fc.get("interest")),
@@ -5867,10 +5940,10 @@ def selftest(verbose=False):
     chk("Перенесённые годы считаются так же: EBITDA прошлого года = EBITDA последнего года прежней оценки",
         abs(s1["ebitda"] - s0["ebitda"]) < 1e-6 and abs(s1["margin"] - s0["margin"]) < 1e-9 and rn["input_hash"] != compute(dm)["input_hash"])
     chk("Перенос без последнего полного года невозможен", next_year_inputs({"company": "x"}, "2027-01-10")[0] is None)
-    # 15. Рыночная ставка для отрасли и нормализация процентов
+    # 15. Рыночная ставка для отрасли и пересчёт процентов
     pz = dict(DEMO_CASES["problem"]["inputs"], fin_int=0)
     ra = compute(dict(pz, mkt_rate=14, s_mkt_rate="НБКР, ставки по кредитам в сомах, сельское хозяйство, 2025"))
-    chk("Ставка аналитика для отрасли с источником → нормализация по 14%", ra["b4"]["int"]["market_src"] == "input" and q(ra["b4"]["int"]["used"] / M, 6) == 18.9, ra["b4"]["int"]["used"])
+    chk("Ставка аналитика для отрасли с источником → пересчёт процентов по 14%", ra["b4"]["int"]["market_src"] == "input" and q(ra["b4"]["int"]["used"] / M, 6) == 18.9, ra["b4"]["int"]["used"])
     rb = compute(dict(pz, mkt_rate=14))
     chk("Ставка без источника не учитывается → 16% из настроек и предупреждение",
         rb["b4"]["int"]["market_src"] == "all" and q(rb["b4"]["int"]["used"] / M, 6) == 21.6 and any("без источника" in x for x in rb["warnings"]))
@@ -5888,12 +5961,33 @@ def selftest(verbose=False):
     s16, n16 = normalize_settings({"market_rate": 18, "subsectors": {"PRM": {"market_rate": 18}, "MEA": {"market_rate": 150}}})
     chk("Ставка подсектора, равная общей, не хранится; неверная — замечание", "PRM" not in s16["subsectors"] and "MEA" not in s16["subsectors"] and any("рыночная ставка" in x for x in n16))
     re_ = compute(dict(DEMO_CASES["problem"]["inputs"], fin_int=4 * M))
-    chk("Эффективная ставка ниже 50% ключевой → нормализация; фактическое покрытие — справочно",
+    chk("Эффективная ставка ниже 50% ключевой → пересчёт процентов по рыночной ставке; фактическое покрытие — справочно",
         re_["b4"]["int"]["recompute"] and re_["b4"]["int"]["ic_actual"] is not None and abs(re_["b4"]["int"]["ic_actual"] - re_["b4"]["E0"] / (4 * M)) < 1e-9)
     rk = compute({k: v for k, v in DEMO_CASES["problem"]["inputs"].items() if k != "key_rate"})
-    chk("Без ключевой ставки → предупреждение: нормализация не проверена", any("Ключевая ставка НБКР не указана" in x for x in rk["warnings"]))
+    chk("Без ключевой ставки → предупреждение: пересчёт процентов не проверен", any("Ключевая ставка НБКР не указана" in x for x in rk["warnings"]))
     nyk, _e = next_year_inputs(dict(dm, mkt_rate=15, s_mkt_rate="НБКР"), "2027-11-20")
     chk("Перенос на следующий год очищает рыночную ставку и её источник", "mkt_rate" not in nyk and "s_mkt_rate" not in nyk)
+    # 15а. Средневзвешенная ставка по кредитам компании (таблица «Кредиты и кредитные линии»)
+    ln = [{"amount": 50 * M, "rate": 6, "soft": True}, {"amount": 30 * M, "rate": 16}]
+    rl = compute(dict(pz, loans=ln, s_loans="кредитные договоры, справки банков"))
+    chk("Пример черновика: 50 млн под 6% (льготный) и 30 млн под 16% → 6 × 0,625 + 16 × 0,375 = 9,75%; пересчёт процентов по 9,75%",
+        rl["b4"]["int"]["market_src"] == "loans" and abs(rl["b4"]["int"]["market"] - 0.0975) < 1e-12 and rl["b4"]["int"]["loans"]["soft_share"] == 62.5
+        and abs(rl["b4"]["int"]["used"] - 0.0975 * rl["b4"]["int"]["avg_debt"]) < 1e-6, rl["b4"]["int"]["market"])
+    rl2 = compute(dict(pz, loans=ln))
+    chk("Таблица кредитов без источника не учитывается → 16% и предупреждение",
+        rl2["b4"]["int"]["market_src"] == "all" and rl2["b4"]["int"]["loans"]["rate"] == 9.75 and any("Таблица кредитов заполнена без источника" in x for x in rl2["warnings"]))
+    rl3 = compute(dict(pz, loans=ln, s_loans="договоры", mkt_rate=14, s_mkt_rate="НБКР"))
+    chk("Ставка по кредитам компании важнее ставки аналитика для отрасли", rl3["b4"]["int"]["market_src"] == "loans")
+    ssl, _nsl = normalize_settings({"soft_loans": "market"})
+    rl4 = compute(dict(pz, loans=ln, s_loans="договоры"), ssl)
+    chk("Настройка «льготные — по рыночной ставке»: (50 × 16 + 30 × 16) / 80 = 16%; без настройки ключ не хранится",
+        abs(rl4["b4"]["int"]["market"] - 0.16) < 1e-12 and rl4["b4"]["int"]["loans"]["rate_own"] == 9.75 and "soft_loans" not in normalize_settings({"soft_loans": "own"})[0])
+    rl5 = compute(dict(pz, loans=[{"amount": 50 * M, "rate": 6}, {}, {"soft": True}, {"amount": 10 * M}], s_loans="договоры"))
+    chk("Пустые строки пропускаются; строка без ставки — не учитывается с предупреждением; один кредит → его ставка",
+        abs(rl5["b4"]["int"]["market"] - 0.06) < 1e-12 and rl5["b4"]["int"]["loans"]["bad"] == 1 and any("не учтено строк — 1" in x for x in rl5["warnings"]))
+    chk("Сумма кредитов не совпадает с финансовым долгом более чем на 10% → предупреждение", any("отличается от финансового долга" in x for x in rl["warnings"]))
+    nyl, _e2 = next_year_inputs(dict(dm, loans=ln, s_loans="договоры"), "2027-11-20")
+    chk("Перенос на следующий год: таблица кредитов остаётся черновиком, источник очищается", nyl.get("loans") == ln and "s_loans" not in nyl)
     # 16. Бюллетень НБКР: чтение Excel, ставка за отчётный период, порядок источников ставки
     def _xlsx(sheets):
         import io as _io, zipfile as _zf
@@ -5959,7 +6053,7 @@ def selftest(verbose=False):
     ef = bd["b4"]["int"]["eff"]
     sl, _n3 = normalize_settings({"market_rate": q(ef * 50, 2)})
     lw = compute(dict(DEMO_CASES["dairy"]["inputs"], key_rate=q(ef * 400, 2)), sl)
-    chk("Нормализация не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические и предупреждение",
+    chk("Пересчёт по рыночной ставке не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические и предупреждение",
         not lw["b4"]["int"]["recompute"] and lw["b4"]["int"]["used"] == lw["b4"]["int"]["actual"] and any("проценты оставлены фактическими" in w for w in lw["warnings"]), lw["b4"]["int"])
     r24 = compute(dict(pz2, report_year=2024, bal_date="31.12.2024"), sb)
     chk("Нет ставки за отчётный год → общая ставка и предупреждение", r24["b4"]["int"]["market_src"] == "all" and any("нет годовой ставки за 2024 год" in w for w in r24["warnings"]))
@@ -6211,10 +6305,10 @@ def serve(port=8765, html_path=None, archive_path=None):
     from urllib.parse import urlparse, parse_qs
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     if not html_path:
-        # рядом с движком: kg_agro_rating.html или index.html (так файл лежит в репозитории GitHub)
-        html_path = os.path.join(_here(), "kg_agro_rating.html")
-        if not os.path.exists(html_path) and os.path.exists(os.path.join(_here(), "index.html")):
-            html_path = os.path.join(_here(), "index.html")
+        # рядом с движком: index.html (прежнее имя файла — kg_agro_rating.html)
+        html_path = os.path.join(_here(), "index.html")
+        if not os.path.exists(html_path) and os.path.exists(os.path.join(_here(), "kg_agro_rating.html")):
+            html_path = os.path.join(_here(), "kg_agro_rating.html")
     archive_path = os.path.abspath(archive_path or default_archive_path())
     settings_path = os.path.join(os.path.dirname(archive_path), "kyrgyz_rating_settings.json")
     legacy_path = os.path.join(os.path.dirname(archive_path), "kg_agro_rating_archive.json")

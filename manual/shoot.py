@@ -342,13 +342,18 @@ async def main():
         if want('profile'):
             await pg.fill('#f_mkt_rate', '15,5'); await pg.locator('#f_mkt_rate').blur()
             await pg.fill('#f_s_mkt_rate', 'НБКР, средневзвешенная ставка по кредитам в сомах, 2025 г.'); await pg.locator('#f_s_mkt_rate').blur()
+            await pg.fill('#t_loans_0_amount', '50 000 000'); await pg.fill('#t_loans_0_rate', '6')
+            await L(pg, '.tedit:has(th:has-text("Льготная")) tbody tr').nth(0).locator('input[type=checkbox]').check()
+            await pg.click('#add-loans'); await pg.fill('#t_loans_1_amount', '30 000 000'); await pg.fill('#t_loans_1_rate', '16'); await pg.locator('#t_loans_1_rate').blur()
+            await pg.fill('#f_s_loans', 'Кредитные договоры и справки банков на 31.12.2025'); await pg.locator('#f_s_loans').blur()
             await pg.mouse.move(5, 5); await pg.wait_for_timeout(200)
             grp = L(pg, '#card-profile .card-b > .group')
             await pg.set_viewport_size({'width': W, 'height': 1500})
             await top(pg, grp.nth(1), 200)
             await mark(pg, [
                 {'loc': L(pg, '#f_company'), 'n': 1}, {'loc': L(pg, '#f_subsector'), 'n': 2}, {'loc': L(pg, '#card-profile .subprof'), 'n': 3},
-                {'loc': L(pg, '#f_currency'), 'n': 4}, {'loc': L(pg, '#f_key_rate'), 'n': 5}, {'loc': L(pg, '#f_mkt_rate'), 'n': 6}, {'loc': L(pg, '#f_in_group'), 'n': 7},
+                {'loc': L(pg, '#f_currency'), 'n': 4}, {'loc': L(pg, '#f_key_rate'), 'n': 5}, {'loc': L(pg, '#f_mkt_rate'), 'n': 6}, {'loc': L(pg, '#btn-nbkr-profile'), 'n': 7},
+                {'loc': L(pg, '#t_loans_0_amount'), 'n': 8}, {'loc': L(pg, '#f_s_loans'), 'n': 9}, {'loc': L(pg, '#f_in_group'), 'n': 10},
             ])
             await shot(pg, 'profile', [grp.nth(1), grp.nth(2), grp.nth(3), grp.nth(4)], pad=16)
             await unmark(pg)
@@ -637,7 +642,7 @@ async def main():
             bul = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'nbkr_bulletin_08_2026.xls')
             await pg.set_input_files('#nbkr-file', bul)
             await pg.wait_for_selector('#nbkr-status', timeout=20000)
-            await pg.click('#btn-apply-settings'); await pg.wait_for_timeout(400)
+            await pg.wait_for_timeout(600)
             await pg.set_viewport_size({'width': W, 'height': 1320})
             await mark(pg, [{'loc': L(pg, '.settings .toolbar'), 'n': 1}, {'loc': L(pg, '.settings-subs'), 'n': 2},
                             {'loc': L(pg, '.settings-main .subprof'), 'n': 3}, {'loc': L(pg, 'button:has-text("Методология для подсектора")'), 'n': 4, 'at': 'l'},
@@ -657,7 +662,7 @@ async def main():
                             {'loc': L(pg, '#nbkr-table'), 'n': 3}, {'loc': L(pg, '#nbkr-table td:has-text("мало выдач")'), 'n': 4, 'at': 'l'}])
             await shot(pg, 'nbkr', nc, pad=12)
             await unmark(pg)
-            await pg.click('#btn-nbkr-clear'); await pg.click('#btn-apply-settings'); await pg.wait_for_timeout(300)
+            await pg.click('#btn-nbkr-clear'); await pg.wait_for_timeout(300)
         if want('profile_int'):
             await demo(pg, 'Сары')
             await tab(pg, 'Ввод данных')
