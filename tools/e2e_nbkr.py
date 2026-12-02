@@ -32,7 +32,7 @@ async def main():
         await open_demo(pg, 'Талас')
         await pg.click('.nav-btn:has-text("Ввод данных")'); await pg.wait_for_timeout(200)
         await fill(pg, '#f_fin_int', '0')
-        r = await compare(pg, 'Без бюллетеня: нормализация по общей ставке')
+        r = await compare(pg, 'Без бюллетеня: пересчёт процентов по общей ставке')
         ok('Без бюллетеня — общая ставка 16%', r['b4']['int']['market_src'] == 'all')
         # старый формат .xls — понятная ошибка
         bad = TMPD + '/nbkr_old.xls'

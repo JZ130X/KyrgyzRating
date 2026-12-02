@@ -140,8 +140,8 @@ export function ReportDoc({ result, form, process }) {
 
       <h2>6. Долговая нагрузка и базовый сценарий</h2>
       <p className="small">Долг в 4.1: {DEBT_MODE[b4.debt.mode]} — {mlnSom(b4.debt.d41)}; в 4.3: {mlnSom(b4.debt.d43)}; на дату баланса {mlnSom(b4.debt.bal)}.
-        Проценты: {mlnSom(b4.int.used)}{b4.int.recompute ? ` — нормализованы по рыночной ставке ${fmtPct(b4.int.market * 100)}% (${b4.int.why}); фактические ${mlnSom(b4.int.actual)}${isN(b4.int.ic_actual) ? `, EBITDA / фактические проценты ${num(b4.int.ic_actual, 2)}× (справочно)` : ''}` : ''}. Налог: {mlnSom(b4.tax)} ({TAX_SRC[b4.tax_src]}).
-        {` Рыночная ставка для нормализации процентов и прогноза: ${fmtPct(b4.int.market * 100)}% — ${MARKET_SRC[b4.int.market_src]}${b4.int.market_note ? ` (источник: ${b4.int.market_note})` : ''}.`}
+        Проценты: {mlnSom(b4.int.used)}{b4.int.recompute ? ` — пересчитаны по рыночной ставке ${fmtPct(b4.int.market * 100)}% (${b4.int.why}); фактические ${mlnSom(b4.int.actual)}${isN(b4.int.ic_actual) ? `, EBITDA / фактические проценты ${num(b4.int.ic_actual, 2)}× (справочно)` : ''}` : ''}. Налог: {mlnSom(b4.tax)} ({TAX_SRC[b4.tax_src]}).
+        {` Рыночная ставка для пересчёта процентов и прогноза: ${fmtPct(b4.int.market * 100)}% — ${MARKET_SRC[b4.int.market_src]}${b4.int.market_note ? ` (источник: ${b4.int.market_note})` : ''}.`}
         {isN(b4.fact_nod) ? ` Справочно: Debt/EBITDA без вычета запасов ${num(b4.fact_nod, 2)}×.` : ''}</p>
       <table className="tbl">
         <thead><tr><th>Показатель</th><th className="r">Факт</th><th className="r">Прогноз 12 мес.</th></tr></thead>

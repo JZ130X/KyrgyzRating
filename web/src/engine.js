@@ -1691,12 +1691,12 @@ function interestData(ctx, D) {
   else if (avg > 0 && thr !== null && eff !== null && eff < thr) cond = 'эффективная ставка ниже ' + fmtNum(ctx.settings.low_rate_share, 0) + '% ключевой ставки';
   if (cond !== null) {
     if (mr * avg > i0) { recompute = true; why = cond; }
-    // нормализация не должна уменьшать проценты: рыночная ставка не выше фактической
-    else warnOnce(ctx, 'Эффективная ставка компании ' + fmtPct(eff * 100) + '% ниже порога нормализации (' + fmtNum(ctx.settings.low_rate_share, 0) +
+    // пересчёт не должен уменьшать проценты: рыночная ставка не выше фактической
+    else warnOnce(ctx, 'Эффективная ставка компании ' + fmtPct(eff * 100) + '% ниже порога пересчёта процентов (' + fmtNum(ctx.settings.low_rate_share, 0) +
       '% ключевой ставки), но рыночная ставка ' + fmtPct(mr * 100) + '% (' + MARKET_SRC[msrc] + ') не выше её — проценты оставлены фактическими. Проверьте рыночную ставку.');
   }
-  if (avg > 0 && thr === null && cond === null) warnOnce(ctx, 'Ключевая ставка НБКР не указана — проверка аномально низкой ставки (нормализация процентов) не выполнена.');
-  if (recompute && kr !== null && mr * 100 < kr) warnOnce(ctx, 'Рыночная ставка для нормализации ' + fmtPct(mr * 100) + '% (' + MARKET_SRC[msrc] + ') ниже ключевой ставки НБКР ' + fmtPct(kr) +
+  if (avg > 0 && thr === null && cond === null) warnOnce(ctx, 'Ключевая ставка НБКР не указана — проверка аномально низкой ставки (пересчёт процентов по рыночной ставке) не выполнена.');
+  if (recompute && kr !== null && mr * 100 < kr) warnOnce(ctx, 'Рыночная ставка для пересчёта процентов ' + fmtPct(mr * 100) + '% (' + MARKET_SRC[msrc] + ') ниже ключевой ставки НБКР ' + fmtPct(kr) +
     '%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора.');
   const used = recompute ? mr * avg : i0;
   return { actual: i0, avg_debt: avg, eff, recompute, why, used, zero, market: mr, market_src: msrc, market_note: mnote, threshold: thr };
@@ -1709,7 +1709,7 @@ export const MARKET_SRC = { input: 'ставка аналитика для от�
 export function fmtPct(x) {
   return fmtNum(x, 2).replace(/0+$/, '').replace(/,$/, '');
 }
-// Рыночная ставка для нормализации процентов: введённая аналитиком для отрасли (с источником) или из настроек
+// Рыночная ставка для пересчёта процентов: введённая аналитиком для отрасли (с источником) или из настроек
 function marketRate(ctx) {
   const st = ctx.settings;
   const v = parseNum(ctx.raw.mkt_rate);
@@ -2198,7 +2198,7 @@ function block4(ctx, series, m3) {
   const div0 = nz(gnum(ctx, 'div_0'));
   const fact = levScores(ctx, E0, I.used, tax, div0, D.d41, D.d43, D.cash, I.zero);
   if (D.none) noDebtScores(fact);
-  // справочно: покрытие по фактическим процентам, если проценты нормализованы
+  // справочно: покрытие по фактическим процентам, если проценты пересчитаны по рыночной ставке
   I.ic_actual = I.recompute && I.actual > 0 && E0 !== null && E0 > 0 ? E0 / I.actual : null;
   let factNod = null;
   if (D.ded > 0 && E0 !== null && E0 > 0) factNod = D.d43 / E0;

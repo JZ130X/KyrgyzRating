@@ -72,7 +72,7 @@ export function runChecks() {
   chk('Краткосрочный долг без погашений на 12 месяцев → предупреждение', compute(nr).warnings.some((w) => w.startsWith('Краткосрочный долг есть')) && !compute(dm).warnings.some((w) => w.startsWith('Краткосрочный долг есть')));
   const pz = { ...cfg.demos.find((d) => d.key === 'problem').inputs, fin_int: 0 };
   const ra = compute({ ...pz, mkt_rate: 14, s_mkt_rate: 'НБКР, 2025' });
-  chk('Нормализация процентов по ставке аналитика для отрасли (14%, с источником)', ra.b4.int.recompute && ra.b4.int.market_src === 'input' && Math.abs(ra.b4.int.used - 18.9e6) < 1);
+  chk('Пересчёт процентов по ставке аналитика для отрасли (14%, с источником)', ra.b4.int.recompute && ra.b4.int.market_src === 'input' && Math.abs(ra.b4.int.used - 18.9e6) < 1);
   const rb = compute({ ...pz, mkt_rate: 14 });
   chk('Ставка без источника не учитывается → 16% и предупреждение', rb.b4.int.market_src === 'all' && Math.abs(rb.b4.int.used - 21.6e6) < 1 && rb.warnings.some((w) => w.includes('без источника')));
   const [so] = normalizeSettings({ subsectors: { PRM: { market_rate: 18 } } });
@@ -94,7 +94,7 @@ export function runChecks() {
   const ef = compute(dm).b4.int.eff;
   const [sl] = normalizeSettings({ market_rate: Math.round(ef * 5000) / 100 });
   const rlw = compute({ ...dm, key_rate: Math.round(ef * 40000) / 100 }, sl);
-  chk('Нормализация не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические', !rlw.b4.int.recompute && rlw.b4.int.used === rlw.b4.int.actual && rlw.warnings.some((w) => w.includes('проценты оставлены фактическими')));
+  chk('Пересчёт по рыночной ставке не уменьшает проценты: рыночная ставка ниже фактической → проценты фактические', !rlw.b4.int.recompute && rlw.b4.int.used === rlw.b4.int.actual && rlw.warnings.some((w) => w.includes('проценты оставлены фактическими')));
   for (const d of cfg.demos) {
     const rr = compute(d.inputs);
     chk(`Эталон Python для примера «${d.title}»`, rr.result_hash === cfg.golden[d.key], rr.result_hash.slice(0, 16));

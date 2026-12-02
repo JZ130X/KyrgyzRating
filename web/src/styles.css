@@ -36,6 +36,8 @@
   --accent-soft: #e2f8ef;
   --yellow: #f6b40e;
   --yellow-soft: #fff4d6;
+  --empty-bg: #fdeef0;
+  --empty-border: #e0707c;
   --danger: #d64545;
   --danger-soft: #fdeaea;
   --warn: #e98a2c;
@@ -74,6 +76,8 @@
   --accent-soft: rgba(63, 185, 80, .14);
   --yellow: #e3b341;
   --yellow-soft: rgba(227, 179, 65, .14);
+  --empty-bg: rgba(248, 100, 115, .13);
+  --empty-border: rgba(248, 120, 130, .7);
   --danger: #f85149;
   --danger-soft: rgba(248, 81, 73, .14);
   --warn: #f0883e;
@@ -903,3 +907,13 @@ th .imp-mark { vertical-align: 1px; }
 .hint-scale b { color: #fff; font-family: var(--mono); font-size: 11px; }
 .fgrid > .field-bool.child.bool-solo { grid-column: auto; align-self: end; }
 .adj-note { margin-top: 18px; line-height: 1.55; }
+
+/* Подсветка пустых полей (переключатель «Подсветить пустые поля» на вкладках ввода и прогноза) */
+.hl-empty .inp.is-empty:not(:focus):not(.err) { background-color: var(--empty-bg); border-color: var(--empty-border); border-style: dashed; }
+.hl-empty .inp.is-empty:not(:focus):not(.err):hover { border-color: #c94a58; }
+.empty-strip { display: flex; justify-content: flex-end; margin: 10px 6px 4px; }
+.empty-bar { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.empty-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+.empty-toggle input { accent-color: #c94a58; width: 15px; height: 15px; }
+.chip.orange { background: var(--empty-bg); color: #a3303d; border-color: var(--empty-border); }
+:root[data-theme='dark'] .chip.orange { color: #ff9aa4; }

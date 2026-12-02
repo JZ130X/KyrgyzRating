@@ -172,7 +172,7 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
           </div>
 
           <div className="card" id="sub-market-rate">
-            <div className="card-h"><h3>Рыночная ставка для подсектора: нормализация процентов (4.2–4.4)</h3></div>
+            <div className="card-h"><h3>Рыночная ставка для подсектора: пересчёт процентов (4.2–4.4)</h3></div>
             <div className="card-b">
               <p className="small muted" style={{ marginTop: 0 }}>Средневзвешенная ставка по кредитам в сомах для этого вида деятельности. Если компания платит меньше {shown(parseNum(market.low_rate_share) ?? settings.low_rate_share)}% ключевой ставки НБКР или не платит проценты при наличии долга, проценты для 4.2–4.4 и прогноза считаются по этой ставке. Если аналитик указал в профиле компании ставку для отрасли с источником, берётся она.{code === 'INT' ? ' Агрохолдинг без своей ставки: ставка = Σ доля сегмента × ставка его подсектора.' : ''}</p>
               <div className="fgrid">
@@ -248,10 +248,10 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
           </div>
 
           <div className="card">
-            <div className="card-h"><h3>Общие параметры: рыночная ставка по умолчанию и порог нормализации процентов (4.2–4.4)</h3></div>
+            <div className="card-h"><h3>Общие параметры: рыночная ставка по умолчанию и порог пересчёта процентов (4.2–4.4)</h3></div>
             <div className="card-b fgrid">
               <label className="field"><span className="lbl">Рыночная ставка для подсекторов без своей ставки, % (методология: 16)</span><span className="inp-wrap"><input className={'inp num' + (parseNum(market.market_rate) !== 16 ? ' filled changed' : '')} value={market.market_rate} onChange={(e) => setMarket((m) => ({ ...m, market_rate: e.target.value }))} /><span className="unit">%</span></span></label>
-              <label className="field"><span className="lbl">Порог нормализации: доля ключевой ставки НБКР, % (методология: 50)</span><span className="inp-wrap"><input className={'inp num' + (parseNum(market.low_rate_share) !== 50 ? ' filled changed' : '')} value={market.low_rate_share} onChange={(e) => setMarket((m) => ({ ...m, low_rate_share: e.target.value }))} /><span className="unit">%</span></span></label>
+              <label className="field"><span className="lbl">Порог пересчёта процентов: доля ключевой ставки НБКР, % (методология: 50)</span><span className="inp-wrap"><input className={'inp num' + (parseNum(market.low_rate_share) !== 50 ? ' filled changed' : '')} value={market.low_rate_share} onChange={(e) => setMarket((m) => ({ ...m, low_rate_share: e.target.value }))} /><span className="unit">%</span></span></label>
             </div>
           </div>
 
@@ -303,7 +303,7 @@ function NbkrCard({ nb, busy, err, onFile, onClear }) {
             </tbody>
           </table></div>
         )}
-        {nb && <p className="small muted">Агрохолдинг — по долям сегментов. Отрасль для подсектора меняется в его карточке выше («Отрасль в бюллетене НБКР»). Ставка портфеля показана только для сравнения: в нормализации не участвует.</p>}
+        {nb && <p className="small muted">Агрохолдинг — по долям сегментов. Отрасль для подсектора меняется в его карточке выше («Отрасль в бюллетене НБКР»). Ставка портфеля показана только для сравнения: в пересчёте процентов не участвует.</p>}
       </div>
     </div>
   );

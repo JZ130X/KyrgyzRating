@@ -198,13 +198,15 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
   const unit = noUnit ? '' : def.unit;
   const filled = value !== null && value !== undefined && value !== '' && value !== false;
   const invalid = isNumT && typeof value === 'string' && value.trim() !== '' && parseNum(value) === null;
+  // незаполненное поле (кроме необязательных) — подсвечивается, если включена «Подсветка пустых полей»
+  const emptyCls = !filled && def.placeholder !== 'необязательно' ? ' is-empty' : '';
 
   let control;
   if (isNumT) {
     const shown = focus ? text : fmtInput(value, money);
     control = (
       <div className="inp-wrap">
-        <input id={id} className={'inp num' + (filled ? ' filled' : '') + (invalid ? ' err' : '')}
+        <input id={id} className={'inp num' + (filled ? ' filled' : '') + emptyCls + (invalid ? ' err' : '')}
           style={unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined}
           inputMode="decimal" autoComplete="off" placeholder={placeholder ?? (def.placeholder || 'введите число')} value={shown}
           onFocus={() => { setFocus(true); setText(fmtInput(value, money)); }}
@@ -216,7 +218,7 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
   } else if (def.type === 'text' || def.type === 'source' || def.type === 'date') {
     const ph = placeholder ?? (def.placeholder || (def.type === 'source' ? 'документ: название, №, дата' : def.type === 'date' ? 'ДД.ММ.ГГГГ' : ''));
     const badDate = def.type === 'date' && typeof value === 'string' && value.trim() !== '' && !/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*$/.test(value);
-    control = <input id={id} className={'inp' + (filled ? ' filled' : '') + (badDate || warn ? ' err' : '') + (def.type === 'source' ? ' src-inp' : '')} placeholder={ph} value={value ?? ''}
+    control = <input id={id} className={'inp' + (filled ? ' filled' : '') + emptyCls + (badDate || warn ? ' err' : '') + (def.type === 'source' ? ' src-inp' : '')} placeholder={ph} value={value ?? ''}
       aria-label={bare ? def.label : undefined} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />;
     if (def.type === 'source' && docs) {
       const list = (docs.docs && docs.docs[def.key]) || [];
@@ -232,7 +234,7 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
     const cur = value === null || value === undefined ? '' : String(value);
     const has = opts.some((o) => String(o.value) === cur);
     control = (
-      <select id={id} className={'inp' + (filled ? ' filled' : '')} value={has ? cur : ''} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
+      <select id={id} className={'inp' + (has && cur !== '' ? ' filled' : ' is-empty')} value={has ? cur : ''} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
         aria-label={bare ? def.label : undefined} onChange={(e) => onChange(e.target.value)}>
         {!has && cur === '' && !opts.some((o) => o.value === '') && <option value="">— выберите —</option>}
         {opts.map((o) => <option key={String(o.value)} value={String(o.value)}>{o.label}</option>)}
@@ -262,6 +264,53 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
       {control}
       {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} />}
     </div>
+  );
+}
+
+// Подсветка пустых полей: включена по умолчанию, выбор запоминается в браузере
+const LS_HL_EMPTY = 'kg-hl-empty';
+export function useHlEmpty() {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(LS_HL_EMPTY) !== '0'; } catch (e) { return true; } });
+  const set = (v) => { setOn(v); try { localStorage.setItem(LS_HL_EMPTY, v ? '1' : '0'); } catch (e) { /* */ } };
+  return [on, set];
+}
+
+// Переключатель подсветки, счётчик пустых полей на экране и переход к следующему пустому полю
+export function EmptyFieldsBar({ on, setOn, scope, deps }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = scope.current;
+    if (!el) return;
+    const count = () => setN(el.querySelectorAll('.inp.is-empty').length);
+    count();
+    const mo = new MutationObserver(count);
+    mo.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, [scope, deps]);
+  const next = () => {
+    const el = scope.current;
+    if (!el) return;
+    const list = Array.from(el.querySelectorAll('.inp.is-empty'));
+    if (!list.length) return;
+    const cur = document.activeElement;
+    let i = list.indexOf(cur);
+    if (i < 0) {
+      const y = cur && cur.getBoundingClientRect ? cur.getBoundingClientRect().top : -Infinity;
+      i = list.findIndex((x) => x.getBoundingClientRect().top > y) - 1;
+    }
+    const t = list[(i + 1) % list.length];
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => t.focus({ preventScroll: true }), 250);
+  };
+  return (
+    <span className="empty-bar">
+      <label className="empty-toggle" title="Незаполненные поля выделяются розовым фоном и пунктирной рамкой. Пустое поле индикатора считается «нет данных» (12 баллов).">
+        <input type="checkbox" id="hl-empty-toggle" checked={on} onChange={(e) => setOn(e.target.checked)} />
+        <span>Подсветить пустые поля</span>
+      </label>
+      {on && <span className={'chip ' + (n ? 'orange' : 'green')} id="empty-count" title="Считаются поля в раскрытых разделах">{n ? `пустых на экране: ${n}` : 'пустых полей на экране нет'}</span>}
+      {on && n > 0 && <button className="btn sm" id="empty-next" onClick={next}><Icon name="arrow" size={14} />Следующее пустое</button>}
+    </span>
   );
 }
 

@@ -1,6 +1,6 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useContext, useMemo, useRef, useState } from 'react';
 import { cfg, fieldVisible, parseNum, gardenPhase, isNum, fmtPct, MARKET_SRC } from './engine.js';
-import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText } from './ui.jsx';
+import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
 import { periodChecks } from './engine.js';
 import { periodText, groupPeriod } from './period.js';
 import { isoRu } from './process.js';
@@ -429,7 +429,7 @@ function Block4({ form, set, result, ctx, search }) {
   const s44 = result.sf['4.4'];
   return (
     <>
-      <div className="callout small">Данные блока 4 берутся из раздела «Финансовая отчётность» и вкладки «Прогноз и стресс». Долг в 4.1: {DEBT_MODE[d.mode]} = <b>{mlnSom(d.d41)}</b>; в 4.3: <b>{mlnSom(d.d43)}</b>. Проценты в расчёте: <b>{mlnSom(I.used)}</b>{I.recompute ? <> — <b>нормализованы</b> по рыночной ставке {fmtPct(I.market * 100)}% ({MARKET_SRC[I.market_src]}; {I.why}); фактические {mlnSom(I.actual)}{isN(I.ic_actual) ? `, покрытие по ним справочно ${num(I.ic_actual, 2)}×` : ''}</> : isN(I.eff) ? <> (эффективная ставка {num(I.eff * 100, 1)}%; {isN(I.threshold) && I.eff < I.threshold ? 'ниже порога, но рыночная ставка не выше — проценты фактические' : 'нормализация не нужна'})</> : ''}. Налог на прибыль: {mlnSom(b4.tax)} ({TAX_SRC[b4.tax_src]}).</div>
+      <div className="callout small">Данные блока 4 берутся из раздела «Финансовая отчётность» и вкладки «Прогноз и стресс». Долг в 4.1: {DEBT_MODE[d.mode]} = <b>{mlnSom(d.d41)}</b>; в 4.3: <b>{mlnSom(d.d43)}</b>. Проценты в расчёте: <b>{mlnSom(I.used)}</b>{I.recompute ? <> — <b>пересчитаны</b> по рыночной ставке {fmtPct(I.market * 100)}% ({MARKET_SRC[I.market_src]}; {I.why}); фактические {mlnSom(I.actual)}{isN(I.ic_actual) ? `, покрытие по ним справочно ${num(I.ic_actual, 2)}×` : ''}</> : isN(I.eff) ? <> (эффективная ставка {num(I.eff * 100, 1)}%; {isN(I.threshold) && I.eff < I.threshold ? 'ниже порога, но рыночная ставка не выше — проценты фактические' : 'пересчёт не нужен'})</> : ''}. Налог на прибыль: {mlnSom(b4.tax)} ({TAX_SRC[b4.tax_src]}).</div>
       {ctx.seasonal && (
         <div className="group">
           <div className="group-t">Сезонный долг и ликвидные запасы</div>
@@ -562,7 +562,7 @@ function PlainCard({ card, form, set, ctx, result, search, settings, onNextYear 
   return out;
 }
 
-// Какая рыночная ставка действует и нормализованы ли проценты
+// Какая рыночная ставка действует и пересчитаны ли проценты
 function RateNote({ result, ctx }) {
   const I = result && result.b4 ? result.b4.int : null;
   if (!I && !(ctx && ctx.settings)) return null;
@@ -570,12 +570,12 @@ function RateNote({ result, ctx }) {
   const src = I ? I.market_src : ctx.settings.market_src;
   return (
     <div className="calcline" id="rate-note">
-      Нормализация процентов (4.2–4.4): действует рыночная ставка <b>{fmtPct(rate)}%</b> — {MARKET_SRC[src]}{I && I.market_note ? ` (источник: ${I.market_note})` : ''}.{' '}
+      Пересчёт процентов по рыночной ставке (4.2–4.4): действует рыночная ставка <b>{fmtPct(rate)}%</b> — {MARKET_SRC[src]}{I && I.market_note ? ` (источник: ${I.market_note})` : ''}.{' '}
       {!I ? 'Проверка выполняется, когда введены долг и проценты.'
-        : I.recompute ? <>Проценты <b>нормализованы</b>: {I.why}; в расчёте {mlnSom(I.used)} вместо фактических {mlnSom(I.actual)}.</>
-          : isN(I.threshold) && isN(I.eff) && I.eff < I.threshold ? <>Проценты <b>не нормализуются</b>: эффективная ставка {num(I.eff * 100, 1)}% ниже порога {num(I.threshold * 100, 1)}%, но рыночная ставка не выше её — нормализация не может уменьшать проценты. Проверьте рыночную ставку.</>
-          : isN(I.threshold) && isN(I.eff) ? <>Проценты не нормализуются: эффективная ставка {num(I.eff * 100, 1)}% не ниже порога {num(I.threshold * 100, 1)}% ({fmtPct(ctx.settings.low_rate_share)}% ключевой ставки).</>
-            : I.avg_debt > 0 && !isN(I.threshold) ? 'Ключевая ставка не указана — проверка не выполнена.' : 'Долг не введён или равен нулю — нормализация не требуется.'}
+        : I.recompute ? <>Проценты <b>пересчитаны по рыночной ставке</b>: {I.why}; в расчёте {mlnSom(I.used)} вместо фактических {mlnSom(I.actual)}.</>
+          : isN(I.threshold) && isN(I.eff) && I.eff < I.threshold ? <>Проценты <b>не пересчитываются</b>: эффективная ставка {num(I.eff * 100, 1)}% ниже порога {num(I.threshold * 100, 1)}%, но рыночная ставка не выше её — пересчёт не может уменьшать проценты. Проверьте рыночную ставку.</>
+          : isN(I.threshold) && isN(I.eff) ? <>Проценты не пересчитываются: эффективная ставка {num(I.eff * 100, 1)}% не ниже порога {num(I.threshold * 100, 1)}% ({fmtPct(ctx.settings.low_rate_share)}% ключевой ставки).</>
+            : I.avg_debt > 0 && !isN(I.threshold) ? 'Ключевая ставка не указана — проверка не выполнена.' : 'Долг не введён или равен нулю — пересчёт не требуется.'}
     </div>
   );
 }
@@ -665,6 +665,8 @@ export default function InputView({ form, set, setMany, result, ctx, settings, o
     setTimeout(() => { const el = document.getElementById('sf-' + code); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   };
   const props = { form, set, setMany, result, ctx, settings, search: q, onNextYear };
+  const [hlEmpty, setHlEmpty] = useHlEmpty();
+  const mainRef = useRef(null);
   const body = (id) => {
     if (result.status === 'error' && !['profile', 'fin'].includes(id)) return <div className="callout warn">Сначала заполните профиль: {result.errors.join(' ')}</div>;
     switch (id) {
@@ -681,13 +683,14 @@ export default function InputView({ form, set, setMany, result, ctx, settings, o
     }
   };
   return (
-    <div className="work">
-      <div className="work-main">
+    <div className={'work' + (hlEmpty ? ' hl-empty' : '')}>
+      <div className="work-main" ref={mainRef}>
         <div className="toolbar">
           <div className="search"><Icon name="search" size={16} /><input placeholder="Найти поле: например, «аудит», «запасы», «покупатель»" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
           <button className="btn sm" onClick={() => setOpen(Object.fromEntries(CARD_IDS.map((c) => [c, true])))}><Icon name="expand" size={14} />Раскрыть всё</button>
           <button className="btn sm" onClick={() => setOpen(Object.fromEntries(CARD_IDS.map((c) => [c, false])))}><Icon name="collapse" size={14} />Свернуть всё</button>
         </div>
+        <div className="empty-strip"><EmptyFieldsBar on={hlEmpty} setOn={setHlEmpty} scope={mainRef} deps={open} /></div>
         {cfg.cards.filter((c) => c.id !== 'fc').map((c) => {
           const isOpen = open[c.id] || (q && hits[c.id]);
           const block = c.block ? cfg.blocks.find((b) => b.id === c.block) : null;

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cfg, fieldVisible } from './engine.js';
-import { Field, Icon, PeriodChip } from './ui.jsx';
+import { Field, Icon, PeriodChip, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
 import { groupPeriod } from './period.js';
 import { num, isN, ratingTone } from './format.js';
 import { mlnSom, fmtVal, subName, FIELDS } from './labels.js';
@@ -85,9 +85,12 @@ export default function ForecastView({ form, set, result, ctx }) {
     ['4.3 RCF / чистый долг', isN(fa.v43) ? fmtVal(fa.v43, '%') : fa.n43 || '—', isN(fs.v43) ? fmtVal(fs.v43, '%') : fs.n43 || '—', `баллы ${sc(fa.s43)} и ${sc(fs.s43)}`],
     ['4.4 Покрытие ликвидности', '—', isN(fc.liq.value) ? fmtVal(fc.liq.value, 'x') : fc.liq.note || '—', `балл ${sc(fc.liq.score)}; прогнозный по построению`],
   ] : [];
+  const [hlEmpty, setHlEmpty] = useHlEmpty();
+  const mainRef = useRef(null);
   return (
-    <div className="work">
-      <div className="work-main">
+    <div className={'work' + (hlEmpty ? ' hl-empty' : '')}>
+      <div className="work-main" ref={mainRef}>
+        <div className="empty-strip"><EmptyFieldsBar on={hlEmpty} setOn={setHlEmpty} scope={mainRef} deps={null} /></div>
         <div className="callout small">Прогноз строится по правилам методологии, а не по мнению аналитика: рост выручки не больше инфляции + 5 п.п., маржа не выше средней за 3 года, новые мощности — с месяца ввода и не больше 50% проектной выручки, долг — только по подписанным договорам. Баллы 4.1–4.3 = 0,5 × факт + 0,5 × прогноз; прогнозная оценка считает их полностью по прогнозу; стрессовая — худший из четырёх сценариев.</div>
         <div className="card incard open fc-card"><div className="card-h incard-h static"><Icon name="trend" /><h3>Данные для прогноза и стресс-сценариев</h3></div>
           <div className="block-desc">Цветом выделены поля, которые меняют прогноз: <span className="role-chip role-base">базовый прогноз</span> <span className="role-chip role-stress">стресс-сценарии</span> <span className="role-chip role-outlook">прогноз по оценке</span>. Пустое поле не ломает расчёт: программа берёт допущение методологии (рост 0, маржа — средняя за 3 года, затраты и сырьё — по группе подсектора), но с данными компании прогноз точнее. <b>Суммы планов</b> (новые кредиты, погашения, дивиденды за 6 месяцев, капзатраты) пустыми считаются равными 0: если у компании они есть — введите, иначе ликвидность выйдет лучше реальной.</div>
