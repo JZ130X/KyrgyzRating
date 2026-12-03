@@ -265,6 +265,8 @@ export function normalizeSettings(raw) {
     }
   }
   if (raw.nbkr !== null && raw.nbkr !== undefined) out.nbkr = normNbkr(raw.nbkr, notes);
+  // льготные кредиты в средневзвешенной ставке: own — по своей ставке (по умолчанию, ключ не хранится), market — по рыночной ставке
+  if (raw.soft_loans === 'market') out.soft_loans = 'market';
   const subs = raw.subsectors;
   if (isObj(subs)) {
     for (const c of C.subsector_order) {
@@ -320,7 +322,7 @@ export function effectiveSettings(st, ctx) {
   const margin = {};
   for (const g of ['I', 'II', 'III']) margin[g] = [...C.margin_groups[g].bounds];
   const d0 = defaultSettings();
-  let changed = st.market_rate !== d0.market_rate || st.low_rate_share !== d0.low_rate_share;
+  let changed = st.market_rate !== d0.market_rate || st.low_rate_share !== d0.low_rate_share || (st.soft_loans || 'own') !== 'own';
   const rel = main !== null ? [main, ...ctx.segs] : [];
   for (const c of rel) if (has(subs, c)) changed = true;
   // рыночная ставка: своя у подсектора → бюллетень НБКР за отчётный период → общая;
@@ -338,7 +340,8 @@ export function effectiveSettings(st, ctx) {
       }
     } else [mr, msrc, mnote] = subMarket(st, ctx, main);
   }
-  return { weights: w, bounds: b, margin, margin_sub: msub, nat, market_rate: mr, market_src: msrc, market_note: mnote, low_rate_share: st.low_rate_share, changed };
+  return { weights: w, bounds: b, margin, margin_sub: msub, nat, market_rate: mr, market_src: msrc, market_note: mnote, low_rate_share: st.low_rate_share,
+    soft_loans: st.soft_loans || 'own', changed };
 }
 
 // ════════════════════════════════════════════════════════════════════════
@@ -455,6 +458,8 @@ export function periodChecks(ctx) {
 export function buildCtx(raw, settings, haircut = null) {
   const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   const ctx = { raw: r, settings, errors: [], warnings: [], haircut };
+  // организационно-правовая форма: «osoo» — ОсОО; пусто или «oao» — акционерное общество (как в прежних записях)
+  ctx.org_form = rawStr(r.org_form) === 'osoo' ? 'osoo' : 'oao';
   const cur = rawStr(r.currency) || 'KGS';
   ctx.currency = cur;
   ctx.fx = cur !== 'KGS';
@@ -477,6 +482,10 @@ export function buildCtx(raw, settings, haircut = null) {
     ctx.ann = 12.0 / mo;
     ctx.annualized = true;
   }
+  for (let y = 0; y < 5; y++) {
+    const ex = resaleExcess(r, y);
+    if (ex > 0) ctx.warnings.push('Перепродажа покупного сырья (' + C.year_labels[y] + ') — ' + fmtNum((parseNum(r['resale_' + y]) / parseNum(r['rev_' + y])) * 100, 1) + '% выручки (больше 10%): вся сумма перепродажи (' + fmtNum(ex / 1e6, 1) + ' млн в валюте отчётности) исключена из выручки.');
+  }
   const ry = parseNum(r.report_year);
   ctx.report_year = ry !== null && ry >= 1990 && ry <= 2100 ? Math.trunc(ry) : null;
   const hy = parseNum(r.harvest_year);
@@ -491,9 +500,28 @@ export function buildCtx(raw, settings, haircut = null) {
 }
 
 const HAIRCUT_KEYS = C.haircut_keys;
+// Перепродажа покупного сырья без переработки: входит в выручку, если не больше 10% выручки года; больше 10% — исключается целиком (1.1)
+export const RESALE_CAP = 10;
+export function resaleExcess(raw, y) {
+  const rev = parseNum(raw['rev_' + y]), rs = parseNum(raw['resale_' + y]);
+  if (rev === null || rs === null || rev <= 0 || rs <= 0) return 0;
+  return rs > (rev * RESALE_CAP) / 100 ? rs : 0;
+}
+// Поле нужно для расчёта при выбранном подсекторе (need). Пока подсектор не определён — нужно.
+export function needOk(ctx, f) {
+  if (!f || !f.need || !f.need.length || !ctx.segs || !ctx.segs.length) return true;
+  return f.need.every((t) => condOk(ctx, t));
+}
+// Причина блокировки поля (для интерфейса) или null
+export function fieldLocked(ctx, f) {
+  return needOk(ctx, f) ? null : (f.need_why || 'Поле не нужно для расчёта при выбранном подсекторе.');
+}
 export function gnum(ctx, key) {
   let v = parseNum(ctx.raw[key]);
   if (v === null) return null;
+  if (!needOk(ctx, FIELD[key])) return null;
+  const m = /^rev_(\d)$/.exec(key);
+  if (m) v = v - resaleExcess(ctx.raw, Number(m[1]));
   const f = FIELD[key];
   if (f) {
     if (f.money === 'flow') v = v * ctx.rate_avg;
@@ -673,6 +701,7 @@ export function condOk(ctx, token) {
     if (kind === 'main') return lst.includes(ctx.main);
     if (kind === 'notmain') return ctx.main !== null && !lst.includes(ctx.main);
     if (kind === 'prot') return ctx.prot === arg;
+    if (kind === 'b21') return !b21na(ctx, arg);
     return true;
   }
   switch (token) {
@@ -686,6 +715,8 @@ export function condOk(ctx, token) {
     case 'annual': return ctx.annual;
     case 'reval': return gbool(ctx, 'f23_reval');
     case 'noreval': return !gbool(ctx, 'f23_reval');
+    case 'osoo': return ctx.org_form === 'osoo';
+    case 'oao': return ctx.org_form !== 'osoo';
     case 'group': return gbool(ctx, 'in_group');
     case 'bp': return !gbool(ctx, 'bp_none');
     case 'main3': return ctx.g3 > 0;
@@ -808,8 +839,17 @@ function sf11(ctx) {
   const v = rev !== null ? rev / 1e6 : null;
   return quantResult('1.1', 'rev', v, ctx.settings.bounds.rev, 'higher');
 }
+export function m12ShareValue(raw) {
+  // Готовая доля из источника; если её нет — доля = объём компании / объём рынка × 100
+  let share = parseNum(raw.m12_share);
+  if (share === null) {
+    const cv = parseNum(raw.m12_cvol), mv = parseNum(raw.m12_mvol);
+    if (cv !== null && mv !== null && mv > 0) share = (cv / mv) * 100;
+  }
+  return share;
+}
 function sf12(ctx) {
-  const share = parseNum(ctx.raw.m12_share);
+  const share = m12ShareValue(ctx.raw);
   const other = parseNum(ctx.raw.m12_other);
   const st = gstr(ctx, 's12_type');
   const indep = C.independent_sources.includes(st) && srcOk(ctx, 's12');
@@ -829,8 +869,7 @@ function sf12(ctx) {
   return res;
 }
 function sf13(ctx) {
-  const inds = [indEval('1.3.А', parseNum(ctx.raw.i13A), srcOk(ctx, 's13A')), indEval('1.3.Б', parseNum(ctx.raw.i13B), srcOk(ctx, 's13B')),
-    indEval('1.3.В', parseNum(ctx.raw.i13V), srcOk(ctx, 's13V'))];
+  const inds = [indEval('1.3.А', parseNum(ctx.raw.i13A), srcOk(ctx, 's13A')), indEval('1.3.Б', parseNum(ctx.raw.i13B), srcOk(ctx, 's13B'))];
   const res = metricScore(inds);
   res.indicators = inds;
   return res;
@@ -1090,6 +1129,15 @@ function b21na(ctx, c) {
   }
   return false;
 }
+function sf21g(ctx, c) {
+  // Импортозависимые подсекторы: 2.1.Г* — баллы управления импортным риском (0–5)
+  if ((C.import_subs || []).includes(c)) {
+    const keys = [1, 2, 3, 4, 5].map((k) => 'f21Gi' + k + '_' + c);
+    const pts = keys.filter((k) => gbool(ctx, k)).length;
+    return indEval('2.1.Г*', pts, srcOk(ctx, 's21G_' + c));
+  }
+  return indEval('2.1.Г', parseNum(ctx.raw['i21G_' + c]), srcOk(ctx, 's21G_' + c));
+}
 function sf21sub(ctx, c) {
   const need = gnum(ctx, 'r21_need_' + c), own = gnum(ctx, 'r21_own_' + c), con = gnum(ctx, 'r21_contr_' + c);
   let a = null;
@@ -1097,7 +1145,7 @@ function sf21sub(ctx, c) {
   const inds = [indEval('2.1.А', a, srcOk(ctx, 's21A_' + c)),
     indEval('2.1.Б', parseNum(ctx.raw['i21B_' + c]), srcOk(ctx, 's21B_' + c), { na: b21na(ctx, c) }),
     indEval('2.1.В', parseNum(ctx.raw['i21V_' + c]), srcOk(ctx, 's21V_' + c)),
-    indEval('2.1.Г', parseNum(ctx.raw['i21G_' + c]), srcOk(ctx, 's21G_' + c))];
+    sf21g(ctx, c)];
   const res = metricScore(inds);
   res.indicators = inds;
   res.label = SUBS[c].name;
@@ -1346,7 +1394,9 @@ function distributions(ctx) {
 }
 function sf51(ctx) {
   let pa = 0;
-  for (let i = 1; i < 7; i++) if (gbool(ctx, 'f51_' + i)) pa += 1;
+  // 5.1.А: для ОсОО — аналоги по Закону КР «О хозяйственных товариществах и обществах» (те же 6 баллов)
+  const pref = ctx.org_form === 'osoo' ? 'f51o_' : 'f51_';
+  for (let i = 1; i < 7; i++) if (gbool(ctx, pref + i)) pa += 1;
   const [eq, cut] = equityAdjusted(ctx);
   const l1 = gnum(ctx, 'i51_loans'), l2 = gnum(ctx, 'i51_recv'), l3 = gnum(ctx, 'i51_guar');
   let expo = null;
@@ -1437,7 +1487,7 @@ export function stopFactors(ctx) {
   if (gbool(ctx, 'f53_list')) out.push('Компания, бенефициар, руководитель или главный бухгалтер в санкционных перечнях ГСФР или Совета Безопасности ООН');
   const und = parseNum(ctx.raw.i_undisclosed);
   if (gbool(ctx, 'f53_refuse') || (und !== null && und > 25)) out.push('Конечные бенефициары не раскрыты (отказ или нераскрытая часть более 25% капитала)');
-  if (gbool(ctx, 'f53_convict')) out.push('За 5 лет вступил в силу приговор или решение суда за легализацию доходов или финансирование терроризма');
+  if (gbool(ctx, 'f53_convict')) out.push('За 5 лет вступил в силу приговор или решение суда за легализацию (отмывание) преступных доходов или финансирование преступной (в том числе террористической) деятельности');
   return out;
 }
 function sf53(ctx) {
@@ -1699,19 +1749,69 @@ function interestData(ctx, D) {
   if (recompute && kr !== null && mr * 100 < kr) warnOnce(ctx, 'Рыночная ставка для пересчёта процентов ' + fmtPct(mr * 100) + '% (' + MARKET_SRC[msrc] + ') ниже ключевой ставки НБКР ' + fmtPct(kr) +
     '%: банки обычно кредитуют выше ключевой ставки, вероятно, в ставку входят льготные программы. Проверьте ставку или задайте свою ставку подсектора.');
   const used = recompute ? mr * avg : i0;
-  return { actual: i0, avg_debt: avg, eff, recompute, why, used, zero, market: mr, market_src: msrc, market_note: mnote, threshold: thr };
+  const L = loansRate(ctx);
+  if (L !== null && L.total !== null && D.bal > 0 && Math.abs(L.total - D.bal) > 0.1 * D.bal) warnOnce(ctx, 'Сумма кредитов в таблице (' + fmtNum(L.total, 0) +
+    ' сом) отличается от финансового долга на дату баланса (' + fmtNum(D.bal, 0) + ' сом) более чем на 10% — проверьте, все ли кредиты введены.');
+  return { actual: i0, avg_debt: avg, eff, recompute, why, used, zero, market: mr, market_src: msrc, market_note: mnote, threshold: thr, loans: L };
 }
 function warnOnce(ctx, msg) {
   if (!ctx.warnings.includes(msg)) ctx.warnings.push(msg);
 }
-export const MARKET_SRC = { input: 'ставка аналитика для отрасли', sub: 'ставка подсектора из «Настроек»',
+export const MARKET_SRC = { loans: 'средневзвешенная ставка по кредитам компании', input: 'ставка аналитика для отрасли', sub: 'ставка подсектора из «Настроек»',
   nbkr: 'ставка из бюллетеня НБКР', segments: 'по долям сегментов агрохолдинга', all: 'общая ставка из «Настроек»' };
 export function fmtPct(x) {
   return fmtNum(x, 2).replace(/0+$/, '').replace(/,$/, '');
 }
 // Рыночная ставка для пересчёта процентов: введённая аналитиком для отрасли (с источником) или из настроек
+// Средневзвешенная ставка по кредитам компании: Σ (сумма × ставка) / Σ сумм по таблице «Кредиты и кредитные линии».
+// Льготные кредиты — по своей ставке или (настройка soft_loans = market) по рыночной ставке из «Настроек» / бюллетеня НБКР
+export function loansRate(ctx) {
+  const st = ctx.settings;
+  const rows = gtable(ctx, 'loans');
+  if (!rows.length) return null;
+  const ok = [];
+  let bad = 0;
+  for (const r of rows) {
+    const a = r.amount, rt = r.rate;
+    if (a === null || a === undefined || rt === null || rt === undefined || a <= 0 || rt < 0 || rt > 100) { bad += 1; continue; }
+    ok.push([a, rt, !!r.soft]);
+  }
+  const mode = st.soft_loans || 'own';
+  const info = { n: ok.length, bad, total: null, rate: null, rate_own: null, soft_share: null, mode, base: st.market_rate, used: false, src: null };
+  if (bad) warnOnce(ctx, 'Таблица кредитов: не учтено строк — ' + bad + ' (нет суммы или ставки, сумма не больше нуля или ставка вне 0–100%).');
+  if (!ok.length) return info;
+  let tot = 0, ownS = 0, soft = 0, wS = 0;
+  for (const [a, r, s] of ok) tot += a;
+  for (const [a, r, s] of ok) ownS += a * r;
+  for (const [a, r, s] of ok) if (s) soft += a;
+  for (const [a, r, s] of ok) wS += a * (s ? st.market_rate : r);
+  const own = ownS / tot;
+  const w = mode === 'market' ? wS / tot : own;
+  info.total = tot;
+  info.rate = q(w, 2);
+  info.rate_own = q(own, 2);
+  info.soft_share = (soft / tot) * 100.0;
+  const src = rawStr(ctx.raw.s_loans);
+  if (info.rate < 0.1) {
+    warnOnce(ctx, 'Средневзвешенная ставка по кредитам компании ' + fmtPct(info.rate) + '% ниже 0,1% — не учитывается; используется ' + fmtPct(st.market_rate) + '% (' + MARKET_SRC[st.market_src] + ').');
+    return info;
+  }
+  if (!src) {
+    warnOnce(ctx, 'Таблица кредитов заполнена без источника — средневзвешенная ставка ' + fmtPct(info.rate) + '% не учитывается; используется ' + fmtPct(st.market_rate) + '% (' + MARKET_SRC[st.market_src] + ').');
+    return info;
+  }
+  info.used = true;
+  info.src = src;
+  return info;
+}
 function marketRate(ctx) {
   const st = ctx.settings;
+  const L = loansRate(ctx);
+  if (L !== null && L.used) {
+    let note = L.src + '; кредитов: ' + L.n + ', сумма ' + fmtNum(L.total, 0) + ' сом, льготных ' + fmtNum(L.soft_share, 1) + '%';
+    if (L.mode === 'market' && L.soft_share > 0) note += '; льготные — по рыночной ставке ' + fmtPct(L.base) + '%';
+    return [L.rate / 100.0, 'loans', note];
+  }
   const v = parseNum(ctx.raw.mkt_rate);
   const src = rawStr(ctx.raw.s_mkt_rate);
   if (v !== null) {
@@ -2481,7 +2581,7 @@ export function compute(raw, settings = null, haircut = null) {
   const stops = stopFactors(ctx);
   res.stops = stops;
   res.insufficient = suff;
-  if (stops.length > 0) { res.status = 'stop'; res.message = 'Оценка не присваивается: стоп-фактор ПОД/ФТ'; }
+  if (stops.length > 0) { res.status = 'stop'; res.message = 'Оценка не присваивается: стоп-фактор ПФПД/ЛПД'; }
   else if (suff.length > 0) { res.status = 'insufficient'; res.message = 'Оценка не присваивается: недостаточно информации'; }
   else { res.status = 'rated'; res.message = null; }
   res.ref30 = null;

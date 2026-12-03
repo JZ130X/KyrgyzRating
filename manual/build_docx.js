@@ -100,7 +100,16 @@ function table(rows) {
     width: { size: CONTENT_W, type: WidthType.DXA },
     columnWidths: widths,
     layout: TableLayoutType.FIXED,
-    rows: rows.map((r, ri) => new TableRow({
+    rows: rows.map((r, ri) => {
+      // строка-подзаголовок группы: «**Название** | (пусто)» — на всю ширину, с заливкой
+      const isGroup = ri > 0 && /^\*\*.+\*\*$/.test(r[0].trim()) && r.slice(1).every((c) => !c.trim());
+      if (isGroup) return new TableRow({ cantSplit: true, children: [new TableCell({
+        width: { size: CONTENT_W, type: WidthType.DXA }, columnSpan: r.length, borders,
+        shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F1F4FA' },
+        margins: { top: 60, bottom: 60, left: 100, right: 100 },
+        children: [new Paragraph({ keepNext: true, spacing: { before: 0, after: 0 }, children: runs(r[0].trim(), { size: 19 }) })],
+      })] });
+      return new TableRow({
       tableHeader: ri === 0,
       cantSplit: true,
       children: r.map((c, ci) => new TableCell({
@@ -114,7 +123,7 @@ function table(rows) {
           children: runs(c.trim(), { size: 19, bold: ri === 0 ? true : undefined, color: ri === 0 ? '1F2633' : undefined }),
         })],
       })),
-    })),
+    }); }),
   });
 }
 
@@ -152,7 +161,7 @@ while (i < lines.length) {
   if (line.startsWith('|')) {
     const rows = [];
     while (i < lines.length && lines[i].startsWith('|')) {
-      const cells = lines[i].trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+      const cells = lines[i].trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|'));
       if (!cells.every((c) => /^\s*-{3,}\s*$/.test(c))) rows.push(cells);
       i++;
     }

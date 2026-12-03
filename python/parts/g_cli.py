@@ -5,11 +5,11 @@
 
 # Эталонные хэши результатов обучающих примеров: любое изменение формул меняет хэш
 GOLDEN = {
-    "dairy": "4ee3560b725f001bef09d0c8aa2c48b005a2964ba6c0aaa1a03d7d0df0d50cf9",
+    "dairy": "5857f2a374303ddee685cda07741f56acdc037365313d7232ca99a8b3673d5fe",
     "garden": "feecf84d8d344fe90cb682f594cc0f7542e96be6ba17663d5af5b625962f93c1",
-    "mill": "bf7164aa1a2d8866bd46787141273a2631c631265b3b96d48345f2dce36f8822",
-    "holding": "3e43be36b53024e1eacb3d9695524f49cf7053316e031c1fe9f780c520126c20",
-    "problem": "ca11c339c6c6fdda20035f64719079f51895bffb5035d2f2c981ab7a45304a1c",
+    "mill": "96d24d430748c673a0142e94d12ee30cfc5f9172a85b7d6bb246cf5e9de46caf",
+    "holding": "5715bd44a6c60addbd04bd005f59e5651d6c685db617b9f0b35e25af229a5106",
+    "problem": "d7455e0aaf317078520ce8ead7520058739414c6ef84efa6786e9dbe2d30402e",
 }
 
 def _base():
@@ -99,7 +99,7 @@ def selftest(verbose=False):
     s = dict(DEMO_CASES["dairy"]["inputs"])
     s["f53_list"] = True
     r = compute(s)
-    chk("Стоп-фактор ПОД/ФТ → оценка не присваивается", r["status"] == "stop" and r["message"] == "Оценка не присваивается: стоп-фактор ПОД/ФТ")
+    chk("Стоп-фактор ПФПД/ЛПД → оценка не присваивается", r["status"] == "stop" and r["message"] == "Оценка не присваивается: стоп-фактор ПФПД/ЛПД")
     s = dict(DEMO_CASES["dairy"]["inputs"])
     s["i_undisclosed"] = 30
     r = compute(s)
@@ -288,6 +288,23 @@ def selftest(verbose=False):
     rw = compute(dw)
     chk("Дата баланса не совпадает с годом → предупреждение, расчёт не меняется",
         any("не совпадает с концом последнего полного" in x for x in rw["warnings"]) and rw["result_hash"] == GOLDEN["dairy"], rw["warnings"])
+    # перепродажа покупного сырья: до 10% выручки включается, больше 10% — исключается целиком
+    dr = json.loads(json.dumps(dm))
+    dr["resale_0"] = dr["rev_0"] * 0.1
+    r10 = compute(dr)
+    dr["resale_0"] = dr["rev_0"] * 0.25
+    r25 = compute(dr)
+    chk("Перепродажа сырья: 10% выручки не меняет расчёт; 25% — вся перепродажа исключается из выручки (1.1 и маржа) с предупреждением",
+        r10["result_hash"] == GOLDEN["dairy"] and r25["result_hash"] != GOLDEN["dairy"] and any("Перепродажа покупного сырья" in x for x in r25["warnings"])
+        and abs(r25["sf"]["1.1"]["value"] - dm["rev_0"] * 0.75 / 1e6) < 1e-6, [r25["warnings"][-1:], r25["sf"]["1.1"].get("value")])
+    # поле, не нужное подсектору, не влияет на расчёт: переоценка биоактивов у мельницы
+    dmill = json.loads(json.dumps(DEMO_CASES["mill"]["inputs"]))
+    dmill["bio_0"] = 50 * M
+    dhold = json.loads(json.dumps(DEMO_CASES["holding"]["inputs"]))
+    hb = compute(dhold)["result_hash"]
+    dhold["bio_0"] = nz(parse_num(dhold.get("bio_0"))) + 50 * M
+    chk("Поле, не нужное подсектору (переоценка биоактивов у мельницы), не меняет расчёт; у агрохолдинга с молочным сегментом — меняет",
+        compute(dmill)["result_hash"] == GOLDEN["mill"] and compute(dhold)["result_hash"] != hb)
     dw2 = json.loads(json.dumps(dm))
     dw2.update({"report_year": 2026, "bal_date": "31.12.2026", "eval_date": "16.11.2026"})
     w2 = compute(dw2)["warnings"]

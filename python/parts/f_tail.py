@@ -33,13 +33,13 @@ def demo_dairy():
               "cash_end": 95 * M, "cash_begin": 70 * M, "cfs_change": 25 * M, "assets_end": 1900 * M, "liabeq_end": 1900 * M,
               "liab_total": 820 * M, "equity_end": 1080 * M, "oth_st": 30 * M, "oth_undisclosed": 15 * M, "undrawn": 120 * M, "adv_refund": 10 * M,
               "m12_share": 18, "m12_other": 24, "s12_type": "nsc", "s12": "Нацстатком, производство молочной продукции организациями, 2025 г.",
-              "i13A": 55, "i13B": 70, "i13V": 9, "i14A": 14, "i14B": 41, "i14V": 46, "i14G": 12, "i14G_top": 80,
+              "i13A": 55, "i13B": 70, "i14A": 14, "i14B": 41, "i14V": 46, "i14G": 12, "i14G_top": 80,
               "nat_DAI_milk": 48000, "r21_need_DAI": 48000, "r21_own_DAI": 6000, "r21_contr_DAI": 30000, "i21V_DAI": 22, "i21G_DAI": 0,
               "f22A_iso": True, "f22A_haccp": True, "f22A_export": True, "f22A_halal": True, "f22A_lab": True, "i22B": 1.5,
               "q_rev_1": 560 * M, "q_rev_2": 640 * M, "q_rev_3": 680 * M, "q_rev_4": 570 * M,
               "i22G_power": 60, "f22G_water": True, "f22G_prop": True, "i22G_bio": 0, "f22G_vet": True,
               "i23_cost": 1200 * M, "i23_accdep": 540 * M, "i23_capex3": 310 * M, "i23_dep3": 255 * M, "i23_down": 70, "i23_plan": 6000,
-              "f51_1": True, "f51_2": True, "f51_3": True, "f51_4": True, "f51_5": True, "i51_loans": 10 * M, "i51_recv": 25 * M, "i51_guar": 0,
+              "org_form": "osoo", "f51o_1": True, "f51o_2": True, "f51o_3": True, "f51o_4": True, "f51o_5": True, "i51_loans": 10 * M, "i51_recv": 25 * M, "i51_guar": 0,
               "i_undisclosed": 0, "r52_std": "ifrs", "r52_auditor": "licensed", "r52_years": 4, "r52_opinion": "unmod", "r52_days": 110,
               "r52_forms": True, "r52_diff": 2, "t3": "pass", "t4": "pass", "t5": "pass", "t6": "pass", "t7": "pass",
               "f53_benef": True, "i53_cash": 6, "i53_hr": 0, "d53": "10.11.2026",
@@ -50,7 +50,7 @@ def demo_dairy():
               "bp_growth": 12, "bp_margin": 15, "infl_fc": 7, "new_loans": 100 * M, "repay12": 160 * M, "repay6": 90 * M,
               "div_policy": 45 * M, "div6": 0, "capex12": 150 * M,
               "v_share": 68, "raw_cost": 1150 * M, "imp_cost": 120 * M, "export_top": 235 * M, "float_debt": 150 * M})
-    _src(d, ["s13A", "s13B", "s13V"], "Управленческая отчётность о продажах по ассортименту за 2025 г.; свидетельства Кыргызпатента")
+    _src(d, ["s13A", "s13B"], "Управленческая отчётность о продажах по ассортименту за 2025 г.; свидетельства Кыргызпатента")
     _src(d, ["s14A", "s14B", "s14V", "s14G"], "Реестр продаж по покупателям и регионам за 2025 г.; ГТД")
     _src(d, ["s15"], "Сегментная отчётность за 2025 г.")
     _src(d, ["s21A_DAI", "s21V_DAI", "s21G_DAI"], "Журнал приёмки молока, договоры с поставщиками на 2025–2027 гг.")
@@ -87,7 +87,7 @@ def demo_garden():
               "garden_book": 120 * M, "garden_value": 110 * M,
               "f_q_conf": True, "q_debt_1": 240 * M, "q_st_1": 95 * M, "q_debt_2": 260 * M, "q_st_2": 110 * M, "q_debt_3": 170 * M, "q_st_3": 30 * M,
               "m12_share": 4, "m12_other": 9, "s12_type": "assoc", "s12": "Ассоциация садоводов КР, обзор рынка яблок 2025",
-              "i13A": 35, "i13B": 10, "i13V": 6, "i14A": 28, "i14B": 70, "i14V": 45, "i14G": 30, "i14G_top": 85,
+              "i13A": 35, "i13B": 10, "i14A": 28, "i14B": 70, "i14V": 45, "i14G": 30, "i14G_top": 85,
               "crp_area_annual": 80, "crp_area_secure": 32, "i21Bp": 70, "i21Vp": 35, "i21Gp": 40,
               "g_harv_0": 2150, "g_harv_1": 1380, "g_harv_2": 1650, "g_cold": 800,
               "f22A_iso": True, "f22A_export": True, "f22A_lab": True, "i22B": 18,
@@ -105,7 +105,7 @@ def demo_garden():
               "new_loans": 50 * M, "repay12": 70 * M, "repay6": 30 * M, "div_policy": 10 * M, "capex12": 60 * M,
               "stone_share": 30, "crp_water_share": 60, "crp_water_doc": "Договор водопользования № 17 от 01.03.2024 с лимитом",
               "imp_cost": 15 * M, "export_top": 107 * M})
-    _src(d, ["s13A", "s13B", "s13V"], "Реестр продаж по видам продукции за 2025 г.")
+    _src(d, ["s13A", "s13B"], "Реестр продаж по видам продукции за 2025 г.")
     _src(d, ["s14A", "s14B", "s14V", "s14G"], "Реестр продаж по покупателям и регионам за 2025 г.; ГТД")
     _src(d, ["s15"], "Управленческая отчётность по направлениям за 2025 г.")
     _src(d, ["s21Ap", "s21Bp", "s21Vp", "s21Gp"], "Госакты на землю, договоры аренды; договоры на ресурсы сезона 2026")
@@ -147,13 +147,13 @@ def demo_mill():
               "f_q_conf": True, "q_debt_1": 780 * M, "q_st_1": 600 * M, "q_debt_2": 520 * M, "q_st_2": 340 * M, "q_debt_3": 690 * M, "q_st_3": 510 * M,
               "q_inv_0": 900 * M, "q_inv_1": 700 * M, "q_inv_2": 300 * M, "q_inv_3": 650 * M, "f_inv_doc": True, "f_inv_ins": True, "f_inv_12m": True,
               "m12_share": 22, "m12_other": 15, "s12_type": "nsc", "s12": "Нацстатком, производство муки, 2025 г.",
-              "i13A": 48, "i13B": 62, "i13V": 5, "i14A": 9, "i14B": 30, "i14V": 38, "i14G": 4, "i14G_top": 100,
-              "nat_FLR": 245, "r21_need_FLR": 260000, "r21_own_FLR": 0, "r21_contr_FLR": 120000, "i21B_FLR": 3.5, "i21V_FLR": 35, "i21G_FLR": 55,
+              "i13A": 48, "i13B": 40, "i14A": 9, "i14B": 30, "i14V": 38, "i14G": 4, "i14G_top": 100,
+              "nat_FLR": 245, "r21_need_FLR": 260000, "r21_own_FLR": 0, "r21_contr_FLR": 120000, "i21B_FLR": 3.5, "i21V_FLR": 35, "f21Gi2_FLR": True,
               "f22A_haccp": True, "f22A_export": True, "f22A_halal": True, "f22A_lab": True, "i22B": 0,
               "q_rev_1": 760 * M, "q_rev_2": 720 * M, "q_rev_3": 820 * M, "q_rev_4": 900 * M,
               "i22G_power": 30, "f22G_water": True, "f22G_prop": True, "i22G_bio": 0, "i22G_storage": 3,
               "i23_cost": 1400 * M, "i23_accdep": 880 * M, "i23_capex3": 180 * M, "i23_dep3": 210 * M, "i23_down": 260, "i23_plan": 7800,
-              "f51_1": True, "f51_2": True, "f51_3": True, "f51_4": True, "f51_5": True, "f51_6": True,
+              "org_form": "oao", "f51_1": True, "f51_2": True, "f51_3": True, "f51_4": True, "f51_5": True, "f51_6": True,
               "i51_loans": 0, "i51_recv": 40 * M, "i51_guar": 60 * M, "i_undisclosed": 0,
               "r52_std": "ifrs", "r52_auditor": "ifac", "r52_years": 6, "r52_opinion": "unmod", "r52_days": 100, "r52_forms": True, "r52_diff": 1,
               "t3": "pass", "t4": "pass", "t5": "pass", "t6": "pass", "t7": "pass",
@@ -165,7 +165,7 @@ def demo_mill():
               "div_policy": 25 * M, "div6": 10 * M, "capex12": 120 * M,
               "v_share": 82, "raw_cost": 2300 * M, "imp_cost": 1300 * M, "export_top": 100 * M, "float_debt": 400 * M, "flr_regulated": True,
               "fx_debt": 0, "fx_rev": 128 * M})
-    _src(d, ["s13A", "s13B", "s13V", "s14A", "s14B", "s14V", "s14G"], "Реестр продаж по ассортименту, покупателям и регионам за 2025 г.")
+    _src(d, ["s13A", "s13B", "s14A", "s14B", "s14V", "s14G"], "Реестр продаж по ассортименту, покупателям и регионам за 2025 г.")
     _src(d, ["s15"], "Сегментная отчётность за 2025 г.")
     _src(d, ["s21A_FLR", "s21B_FLR", "s21V_FLR", "s21G_FLR"], "Договоры поставки зерна, складские справки, ГТД за 2025 г.")
     _src(d, ["s22A", "s22B", "s22V", "s22G"], "Сертификаты, реестр экспортёров, квартальная отчётность, полисы")
@@ -193,17 +193,17 @@ def demo_holding():
               "cash_end": 210 * M, "cash_begin": 160 * M, "cfs_change": 50 * M, "assets_end": 6100 * M, "liabeq_end": 6100 * M,
               "liab_total": 2900 * M, "equity_end": 3200 * M, "oth_st": 90 * M, "oth_undisclosed": 40 * M, "undrawn": 250 * M, "adv_refund": 30 * M,
               "m12_share": 14, "m12_other": 18, "s12_type": "nsc", "s12": "Нацстатком, производство молочной продукции, 2025 г.",
-              "i13A": 46, "i13B": 52, "i13V": 11, "i14A": 11, "i14B": 33, "i14V": 41, "i14G": 6, "i14G_top": 100,
+              "i13A": 46, "i13B": 52, "i14A": 11, "i14B": 33, "i14V": 41, "i14G": 6, "i14G_top": 100,
               "nat_DAI_milk": 36000, "nat_FED": 60, "ls_cows": 900, "ls_cattle": 600, "ls_sheep": 2000, "crp_area_annual": 3200, "crp_area_green": 0,
               "r21_need_DAI": 36000, "r21_own_DAI": 25000, "r21_contr_DAI": 6000, "i21V_DAI": 15, "i21G_DAI": 0,
-              "r21_need_FED": 90000, "r21_own_FED": 30000, "r21_contr_FED": 20000, "i21B_FED": 4, "i21V_FED": 25, "i21G_FED": 40,
+              "r21_need_FED": 90000, "r21_own_FED": 30000, "r21_contr_FED": 20000, "i21B_FED": 4, "i21V_FED": 25, "f21Gi1_FED": True, "f21Gi2_FED": True,
               "r21_need_PRM": 30000, "r21_own_PRM": 25000, "r21_contr_PRM": 0, "i21B_PRM": 5, "i21V_PRM": 30, "i21G_PRM": 10,
               "crp_area_secure": 2600, "i21Bp": 90, "i21Vp": 25, "i21Gp": 50,
               "f22A_iso": True, "f22A_haccp": True, "f22A_export": True, "f22A_lab": True, "i22B": 3,
               "q_rev_1": 1150 * M, "q_rev_2": 1230 * M, "q_rev_3": 1450 * M, "q_rev_4": 1270 * M,
               "i22G_power": 70, "f22G_water": True, "f22G_prop": True, "i22G_bio": 55, "f22G_vet": True,
               "i23_cost": 3100 * M, "i23_accdep": 1350 * M, "i23_capex3": 620 * M, "i23_dep3": 480 * M, "i23_down": 90, "i23_plan": 7200,
-              "f51_1": True, "f51_2": True, "f51_3": True, "f51_4": True, "f51_5": True,
+              "org_form": "osoo", "f51o_1": True, "f51o_2": True, "f51o_3": True, "f51o_4": True, "f51o_5": True,
               "i51_loans": 40 * M, "i51_recv": 60 * M, "i51_guar": 150 * M, "i_undisclosed": 0,
               "r52_std": "ifrs", "r52_auditor": "ifac", "r52_years": 4, "r52_opinion": "unmod", "r52_days": 118, "r52_forms": True, "r52_diff": 0,
               "t3": "pass", "t4": "pass", "t5": "pass", "t6": "pass", "t7": "fail",
@@ -216,7 +216,7 @@ def demo_holding():
               "div_policy": 100 * M, "div6": 50 * M, "capex12": 400 * M,
               "seg_raw_DAI": 450 * M, "seg_raw_FED": 600 * M, "seg_raw_PRM": 150 * M, "seg_raw_CRP": 120 * M,
               "imp_cost": 380 * M, "export_top": 210 * M, "float_debt": 700 * M, "crp_water_share": 40, "crp_water_doc": "Договоры водопользования с РУВХ, 2024 г."})
-    _src(d, ["s13A", "s13B", "s13V", "s14A", "s14B", "s14V", "s14G"], "Консолидированный реестр продаж за 2025 г.")
+    _src(d, ["s13A", "s13B", "s14A", "s14B", "s14V", "s14G"], "Консолидированный реестр продаж за 2025 г.")
     _src(d, ["s15"], "Сегментная отчётность (примечание 5 к консолидированной отчётности по МСФО)")
     for c in ["DAI", "FED", "PRM"]:
         _src(d, ["s21A_" + c, "s21B_" + c, "s21V_" + c, "s21G_" + c], "Производственная отчётность сегмента, договоры поставки")
@@ -246,7 +246,7 @@ def demo_problem():
               "debt_st": 90 * M, "debt_ltb": 50 * M, "debt_begin": 130 * M, "cash_end": 5 * M, "cash_begin": 9 * M, "cfs_change": -4 * M, "undrawn": 20 * M,
               "assets_end": 270 * M, "liabeq_end": 262 * M, "liab_total": 200 * M, "equity_end": 70 * M, "oth_st": 30 * M, "oth_undisclosed": 25 * M,
               "m12_share": 1.5, "m12_other": 6, "s12_type": "company", "s12": "Оценка самой компании",
-              "i13A": 5, "i13B": 0, "i13V": 0, "i14A": 45, "i14B": 85, "i14V": 75, "i14G": 0,
+              "i13A": 5, "i13B": 0, "i14A": 45, "i14B": 85, "i14V": 75, "i14G": 0,
               "ls_cows": 260, "ls_cattle": 300, "ls_sheep": 1500, "ls_horses": 40,
               "r21_need_PRM": 3500, "r21_own_PRM": 1400, "r21_contr_PRM": 0, "i21B_PRM": 2, "i21V_PRM": 60,
               "i22B": 9, "i22G_power": 0, "f22G_water": True, "f22G_prop": False, "i22G_bio": 0, "f22G_vet": True,
@@ -260,7 +260,7 @@ def demo_problem():
               "i63A": 4, "i63B": 2, "i63V": 40, "i63G": 4,
               "pledge_owners": 30 * M,
               "bp_none": True, "infl_fc": 7, "infl_0": 6.4, "infl_1": 7.3, "repay12": 35 * M, "repay6": 15 * M, "capex12": 10 * M})
-    _src(d, ["s13A", "s13B", "s13V", "s14A", "s14B", "s14V", "s14G"], "Книга продаж 2025 г.")
+    _src(d, ["s13A", "s13B", "s14A", "s14B", "s14V", "s14G"], "Книга продаж 2025 г.")
     _src(d, ["s21A_PRM", "s21B_PRM", "s21V_PRM", "s21G_PRM"], "Журнал учёта кормов 2025 г.")
     _src(d, ["s22B", "s22G"], "Акт ветслужбы о падеже 2024 г.; договор водопользования")
     _src(d, ["s23A", "s23B"], "Инвентарные карточки ОС")
@@ -295,7 +295,7 @@ def build_config():
         "sufficiency_rules": SUFFICIENCY_RULES, "outlooks": OUTLOOKS, "outlook_rules": OUTLOOK_RULES, "stress_scenarios": STRESS_SCENARIOS,
         "archive_statuses": ARCHIVE_STATUSES_CFG, "committee": COMMITTEE_CFG, "docs_cfg": DOCS_CFG, "fields": FIELDS, "year_rows": YEAR_ROWS, "year_labels": YEAR_LABELS,
         "group_periods": GROUP_PERIODS, "next_year": NEXT_YEAR_CFG,
-        "tables": TABLES, "table_order": TABLE_ORDER, "cards": CARDS, "independent_sources": INDEPENDENT_SOURCES,
+        "tables": TABLES, "table_order": TABLE_ORDER, "cards": CARDS, "independent_sources": INDEPENDENT_SOURCES, "import_subs": IMPORT_SUBS,
         "haircut_keys": HAIRCUT_KEYS, "default_settings": default_settings(), "bound_keys": BOUND_KEYS, "nbkr_sectors": NBKR_SECTORS, "nbkr_sector_names": NBKR_SECTOR_NAMES, "nbkr_default_map": NBKR_DEFAULT_MAP,
         "demos": [{"key": k, "title": DEMO_CASES[k]["title"], "desc": DEMO_CASES[k]["desc"], "inputs": DEMO_CASES[k]["inputs"]} for k in DEMO_ORDER],
     }

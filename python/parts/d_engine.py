@@ -372,6 +372,8 @@ def period_checks(ctx):
 def build_ctx(raw, settings, haircut=None):
     ctx = {"raw": raw if isinstance(raw, dict) else {}, "settings": settings, "errors": [], "warnings": [], "haircut": haircut}
     r = ctx["raw"]
+    # организационно-правовая форма: «osoo» — ОсОО; пусто или «oao» — акционерное общество (как в прежних записях)
+    ctx["org_form"] = "osoo" if raw_str(r.get("org_form")) == "osoo" else "oao"
     cur = raw_str(r.get("currency")) or "KGS"
     ctx["currency"] = cur
     ctx["fx"] = cur != "KGS"
@@ -396,6 +398,11 @@ def build_ctx(raw, settings, haircut=None):
         ctx["interim_months"] = mo
         ctx["ann"] = 12.0 / mo
         ctx["annualized"] = True
+    for _y in range(5):
+        _ex = resale_excess(r, _y)
+        if _ex > 0:
+            ctx["warnings"].append("Перепродажа покупного сырья (%s) — %s%% выручки (больше 10%%): вся сумма перепродажи (%s млн в валюте отчётности) исключена из выручки." % (
+                YEAR_LABELS[_y], fmt_num(parse_num(r.get("resale_%d" % _y)) / parse_num(r.get("rev_%d" % _y)) * 100, 1), fmt_num(_ex / 1e6, 1)))
     ry = parse_num(r.get("report_year"))
     ctx["report_year"] = int(ry) if ry is not None and ry >= 1990 and ry <= 2100 else None
     hy = parse_num(r.get("harvest_year"))
@@ -408,10 +415,31 @@ def build_ctx(raw, settings, haircut=None):
     ctx["settings"] = effective_settings(settings, ctx)
     return ctx
 
+# Перепродажа покупного сырья без переработки: входит в выручку, если не больше 10% выручки года; больше 10% — исключается целиком (1.1)
+RESALE_CAP = 10
+
+def resale_excess(raw, y):
+    rev = parse_num(raw.get("rev_%d" % y))
+    rs = parse_num(raw.get("resale_%d" % y))
+    if rev is None or rs is None or rev <= 0 or rs <= 0:
+        return 0
+    return rs if rs > rev * RESALE_CAP / 100.0 else 0
+
+def need_ok(ctx, f):
+    """Поле нужно для расчёта при выбранном подсекторе (need). Пока подсектор не определён — нужно."""
+    if not f or not f.get("need") or not ctx.get("segs"):
+        return True
+    return all(cond_ok(ctx, t) for t in f["need"])
+
 def gnum(ctx, key):
     v = parse_num(ctx["raw"].get(key))
     if v is None:
         return None
+    if not need_ok(ctx, FIELD.get(key)):
+        return None
+    m = re.match(r"^rev_(\d)$", key)
+    if m:
+        v = v - resale_excess(ctx["raw"], int(m.group(1)))
     f = FIELD.get(key)
     if f is not None:
         if f["money"] == "flow":
@@ -626,6 +654,8 @@ def cond_ok(ctx, token):
             return ctx["main"] is not None and ctx["main"] not in lst
         if kind == "prot":
             return ctx["prot"] == arg
+        if kind == "b21":
+            return not b21_na(ctx, arg)
         return True
     if token == "fx":
         return ctx["fx"]
@@ -647,6 +677,10 @@ def cond_ok(ctx, token):
         return gbool(ctx, "f23_reval")
     if token == "noreval":
         return not gbool(ctx, "f23_reval")
+    if token == "osoo":
+        return ctx["org_form"] == "osoo"
+    if token == "oao":
+        return ctx["org_form"] != "osoo"
     if token == "group":
         return gbool(ctx, "in_group")
     if token == "bp":
@@ -777,8 +811,18 @@ def sf_11(ctx):
     res = quant_result("1.1", "rev", v, ctx["settings"]["bounds"]["rev"], "higher")
     return res
 
+def m12_share_value(raw):
+    # Готовая доля из источника; если её нет — доля = объём компании / объём рынка × 100
+    share = parse_num(raw.get("m12_share"))
+    if share is None:
+        cv = parse_num(raw.get("m12_cvol"))
+        mv = parse_num(raw.get("m12_mvol"))
+        if cv is not None and mv is not None and mv > 0:
+            share = cv / mv * 100
+    return share
+
 def sf_12(ctx):
-    share = parse_num(ctx["raw"].get("m12_share"))
+    share = m12_share_value(ctx["raw"])
     other = parse_num(ctx["raw"].get("m12_other"))
     st = gstr(ctx, "s12_type")
     indep = st in INDEPENDENT_SOURCES and src_ok(ctx, "s12")
@@ -802,8 +846,7 @@ def sf_12(ctx):
 
 def sf_13(ctx):
     inds = [ind_eval("1.3.А", parse_num(ctx["raw"].get("i13A")), src_ok(ctx, "s13A")),
-            ind_eval("1.3.Б", parse_num(ctx["raw"].get("i13B")), src_ok(ctx, "s13B")),
-            ind_eval("1.3.В", parse_num(ctx["raw"].get("i13V")), src_ok(ctx, "s13V"))]
+            ind_eval("1.3.Б", parse_num(ctx["raw"].get("i13B")), src_ok(ctx, "s13B"))]
     res = metric_score(inds)
     res["indicators"] = inds
     return res
@@ -1124,6 +1167,14 @@ def b21_na(ctx, c):
             return True
     return False
 
+def sf_21_g(ctx, c):
+    # Импортозависимые подсекторы: 2.1.Г* — баллы управления импортным риском (0–5)
+    if c in IMPORT_SUBS:
+        keys = ["f21Gi%d_%s" % (k, c) for k in range(1, 6)]
+        pts = sum(1 for k in keys if gbool(ctx, k))
+        return ind_eval("2.1.Г*", pts, src_ok(ctx, "s21G_" + c))
+    return ind_eval("2.1.Г", parse_num(ctx["raw"].get("i21G_" + c)), src_ok(ctx, "s21G_" + c))
+
 def sf_21_sub(ctx, c):
     need = gnum(ctx, "r21_need_" + c)
     own = gnum(ctx, "r21_own_" + c)
@@ -1134,7 +1185,7 @@ def sf_21_sub(ctx, c):
     inds = [ind_eval("2.1.А", a, src_ok(ctx, "s21A_" + c)),
             ind_eval("2.1.Б", parse_num(ctx["raw"].get("i21B_" + c)), src_ok(ctx, "s21B_" + c), na=b21_na(ctx, c)),
             ind_eval("2.1.В", parse_num(ctx["raw"].get("i21V_" + c)), src_ok(ctx, "s21V_" + c)),
-            ind_eval("2.1.Г", parse_num(ctx["raw"].get("i21G_" + c)), src_ok(ctx, "s21G_" + c))]
+            sf_21_g(ctx, c)]
     res = metric_score(inds)
     res["indicators"] = inds
     res["label"] = SUBSECTORS[c]["name"]
@@ -1435,9 +1486,11 @@ def distributions(ctx):
     return dist, npr, years
 
 def sf_51(ctx):
+    # 5.1.А: для ОсОО — аналоги по Закону КР «О хозяйственных товариществах и обществах» (те же 6 баллов)
+    pref = "f51o_" if ctx["org_form"] == "osoo" else "f51_"
     pa = 0
     for i in range(1, 7):
-        if gbool(ctx, "f51_%d" % i):
+        if gbool(ctx, pref + "%d" % i):
             pa += 1
     eq, cut = equity_adjusted(ctx)
     l1 = gnum(ctx, "i51_loans")
@@ -1577,7 +1630,7 @@ def stop_factors(ctx):
     if gbool(ctx, "f53_refuse") or (und is not None and und > 25):
         out.append("Конечные бенефициары не раскрыты (отказ или нераскрытая часть более 25% капитала)")
     if gbool(ctx, "f53_convict"):
-        out.append("За 5 лет вступил в силу приговор или решение суда за легализацию доходов или финансирование терроризма")
+        out.append("За 5 лет вступил в силу приговор или решение суда за легализацию (отмывание) преступных доходов или финансирование преступной (в том числе террористической) деятельности")
     return out
 
 def sf_53(ctx):

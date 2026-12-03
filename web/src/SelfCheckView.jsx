@@ -33,7 +33,7 @@ export function runChecks() {
   chk('Просрочка 6 дней → A', categoryForValue(6, cfg.metrics.overdue.bounds, 'lower', true) === 'A');
   chk('Шкала: 10,50 → Baa3; 10,51 → Ba1', cfg.rating_scale[ratingIndex(10.5)].internal === 'Baa3' && cfg.rating_scale[ratingIndex(10.51)].internal === 'Ba1');
   r = compute({ ...demo('dairy'), f53_list: true });
-  chk('Стоп-фактор ПОД/ФТ → оценка не присваивается', r.status === 'stop');
+  chk('Стоп-фактор ПФПД/ЛПД → оценка не присваивается', r.status === 'stop');
   r = compute({ sh_DAI: 100 });
   chk('Нет отчётности → недостаточно информации', r.status === 'insufficient');
   const m = compute(demo('mill'));

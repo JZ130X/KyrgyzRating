@@ -52,15 +52,17 @@ function draftErrors(d) {
   return e;
 }
 
-export default function SettingsView({ settings, mode, onApply, onReset, onExport, onImport, currentSub, ctx }) {
+export default function SettingsView({ settings, mode, onApply, onReset, onExport, onImport, currentSub, ctx, onBulletin }) {
   const [code, setCode] = useState(currentSub && cfg.subsectors[currentSub] ? currentSub : cfg.subsector_order[0]);
   const [drafts, setDrafts] = useState({});
-  const mk0 = () => ({ market_rate: shown(settings.market_rate), low_rate_share: shown(settings.low_rate_share), nbkr: settings.nbkr || null });
+  const mk0 = () => ({ market_rate: shown(settings.market_rate), low_rate_share: shown(settings.low_rate_share), nbkr: settings.nbkr || null, soft_loans: settings.soft_loans === 'market' ? 'market' : 'own' });
   const [market, setMarket] = useState(mk0);
   const [nbErr, setNbErr] = useState(null);
   const [nbBusy, setNbBusy] = useState(false);
   const loadBulletin = async (file) => {
     setNbErr(null); setNbBusy(true);
+    // нет других неприменённых правок → бюллетень применяется сразу; иначе ждёт «Применить» вместе с ними
+    if (!dirty && onBulletin) { const e = await onBulletin(file); if (e) setNbErr(e); setNbBusy(false); return; }
     try {
       const sheets = await xlsxSheets(await file.arrayBuffer(), ['Титул', 'IV.2.19', 'IV.2.22']);
       const nb = nbkrExtract(sheets, file.name);
@@ -80,7 +82,7 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
   // все правки → настройки
   const errsBySub = useMemo(() => Object.fromEntries(Object.keys(drafts).map((c) => [c, draftErrors(drafts[c])]).filter(([, e]) => Object.keys(e).length > 0)), [drafts]);
   const [norm, notes] = useMemo(() => {
-    const raw = { subsectors: { ...settings.subsectors }, market_rate: parseNum(market.market_rate), low_rate_share: parseNum(market.low_rate_share), nbkr: market.nbkr };
+    const raw = { subsectors: { ...settings.subsectors }, market_rate: parseNum(market.market_rate), low_rate_share: parseNum(market.low_rate_share), nbkr: market.nbkr, soft_loans: market.soft_loans };
     for (const c of Object.keys(drafts)) raw.subsectors[c] = toRaw(drafts[c]);
     return normalizeSettings(raw);
   }, [drafts, market, settings]);
@@ -252,10 +254,14 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
             <div className="card-b fgrid">
               <label className="field"><span className="lbl">Рыночная ставка для подсекторов без своей ставки, % (методология: 16)</span><span className="inp-wrap"><input className={'inp num' + (parseNum(market.market_rate) !== 16 ? ' filled changed' : '')} value={market.market_rate} onChange={(e) => setMarket((m) => ({ ...m, market_rate: e.target.value }))} /><span className="unit">%</span></span></label>
               <label className="field"><span className="lbl">Порог пересчёта процентов: доля ключевой ставки НБКР, % (методология: 50)</span><span className="inp-wrap"><input className={'inp num' + (parseNum(market.low_rate_share) !== 50 ? ' filled changed' : '')} value={market.low_rate_share} onChange={(e) => setMarket((m) => ({ ...m, low_rate_share: e.target.value }))} /><span className="unit">%</span></span></label>
+              <label className="field"><span className="lbl">Льготные кредиты в средневзвешенной ставке по кредитам компании (методология: по своей ставке)</span><span className="inp-wrap"><select id="sel-soft-loans" className={'inp' + (market.soft_loans === 'market' ? ' filled changed' : ' filled')} value={market.soft_loans} onChange={(e) => setMarket((m) => ({ ...m, soft_loans: e.target.value }))}>
+                <option value="own">по своей (льготной) ставке — фактическая стоимость долга</option>
+                <option value="market">по рыночной ставке — как если бы льготы не было</option>
+              </select></span></label>
             </div>
           </div>
 
-          <NbkrCard nb={market.nbkr} busy={nbBusy} err={nbErr} onFile={loadBulletin} onClear={() => { setMarket((m) => ({ ...m, nbkr: null })); setNbErr(null); }} />
+          <NbkrCard nb={market.nbkr} busy={nbBusy} err={nbErr} onFile={loadBulletin} onClear={() => { setNbErr(null); if (!dirty) onApply(normalizeSettings({ ...settings, nbkr: null })[0]); else setMarket((m) => ({ ...m, nbkr: null })); }} />
         </div>
       </div>
     </div>
@@ -275,7 +281,7 @@ function NbkrCard({ nb, busy, err, onFile, onClear }) {
     <div className="card" id="nbkr-card">
       <div className="card-h"><h3>Бюллетень НБКР: рыночные ставки по отраслям</h3></div>
       <div className="card-b">
-        <p className="small muted" style={{ marginTop: 0 }}>Скачайте свежий бюллетень с сайта НБКР (файл Excel) и загрузите его сюда. Программа возьмёт из таблицы IV.2.19 средневзвешенные ставки по <b>вновь выданным кредитам в сомах</b> по отраслям и для каждой компании подберёт ставку <b>за её отчётный период</b>: за год — годовую, для LTM и промежуточной отчётности — среднее помесячных ставок за нужные месяцы (так НБКР считает и годовую ставку: LTM на 31.12 равна годовой). Порядок: ставка аналитика с источником → своя ставка подсектора → бюллетень → общая ставка. После загрузки нажмите «Применить».</p>
+        <p className="small muted" style={{ marginTop: 0 }}>Скачайте свежий бюллетень с сайта НБКР (файл Excel) и загрузите его сюда. Программа возьмёт из таблицы IV.2.19 средневзвешенные ставки по <b>вновь выданным кредитам в сомах</b> по отраслям и для каждой компании подберёт ставку <b>за её отчётный период</b>: за год — годовую, для LTM и промежуточной отчётности — среднее помесячных ставок за нужные месяцы (так НБКР считает и годовую ставку: LTM на 31.12 равна годовой). Порядок: средневзвешенная ставка по кредитам компании (таблица кредитов в профиле, с источником) → ставка аналитика для отрасли с источником → своя ставка подсектора → бюллетень → общая ставка. Бюллетень применяется сразу после загрузки; если в настройках есть другие неприменённые правки, он ждёт «Применить» вместе с ними. Загрузить бюллетень можно и прямо в профиле компании (блок «Валюта, ключевая и рыночная ставки»).</p>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <input ref={ref} type="file" id="nbkr-file" accept=".xls,.xlsx" style={{ display: 'none' }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) onFile(f); e.target.value = ''; }} />
           <button type="button" className="btn" id="btn-nbkr-load" onClick={() => ref.current && ref.current.click()} disabled={busy}>{busy ? 'Читаю файл…' : nb ? 'Загрузить новый бюллетень' : 'Загрузить бюллетень НБКР (.xls, .xlsx)'}</button>

@@ -527,7 +527,7 @@ def adjustments(ctx, A, ev):
         ratio = (A["cash"] + A["undrawn"] + ffo6) / den
         n = -3 if ratio < 0.5 else (-2 if ratio < 0.7 else (-1 if ratio < 1.0 else 0))
         items.append({"id": "crisis", "notches": n, "value": ratio, "unit": "x", "ffo6": ffo6, "share6": share, "how": how})
-    # ПОД/ФТ
+    # ПФПД/ЛПД
     if gbool(ctx, "f53_sanct"):
         items.append({"id": "aml", "notches": 0, "value": None, "cap": True, "what": "sanctions"})
         caps.append("Санкции США, ЕС или Великобритании — итоговая оценка не выше B1")
@@ -883,7 +883,7 @@ def compute(raw, settings=None, haircut=None):
     res["insufficient"] = suff
     if len(stops) > 0:
         res["status"] = "stop"
-        res["message"] = "Оценка не присваивается: стоп-фактор ПОД/ФТ"
+        res["message"] = "Оценка не присваивается: стоп-фактор ПФПД/ЛПД"
     elif len(suff) > 0:
         res["status"] = "insufficient"
         res["message"] = "Оценка не присваивается: недостаточно информации"

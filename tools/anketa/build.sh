@@ -1,0 +1,14 @@
+#!/bin/sh
+# Образцы шаблонов анкеты (один файл Excel, один лист) и встроенные копии для программы (web/src/anketa_templates.js).
+# Перечень данных и документов (templates/Перечень_данных_и_документов.docx) собирается из tools/anketa/perechen.py.
+set -e
+cd "$(dirname "$0")/../.."
+python3 tools/anketa/gen_single.py templates
+python3 - <<'PY'
+import base64
+o = open('web/src/anketa_templates.js', 'w', encoding='utf-8')
+o.write('// Сгенерировано tools/anketa/build.sh — образцы шаблонов анкеты (Excel) и перечень данных (Word), base64\n')
+for var, fn in (('ANKETA', 'Шаблоны_анкеты_компании.xlsx'), ('PERECHEN', 'Перечень_данных_и_документов.docx')):
+    o.write('export const %s = "%s";\n' % (var, base64.b64encode(open('templates/' + fn, 'rb').read()).decode()))
+o.close()
+PY

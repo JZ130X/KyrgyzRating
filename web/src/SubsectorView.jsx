@@ -1,5 +1,5 @@
 import React from 'react';
-import { cfg, subsectorParams, parseNum, fmtPct, NBKR_SECTOR_NAMES } from './engine.js';
+import { cfg, subsectorParams, parseNum, fmtPct, NBKR_SECTOR_NAMES, loansRate } from './engine.js';
 import { num } from './format.js';
 
 // Какие правила, веса и пороги программа подбирает для подсектора.
@@ -61,7 +61,9 @@ export function subsectorRows(code, settings, ctx) {
     else txt = `${fmtPct(cur ? cur.market_rate : p.market_rate)}% — ` + (nb && cur ? 'в бюллетене НБКР нет ставки за отчётный период, общая ставка из «Настроек»' : p.market_glob === 16 ? 'по методологии (общая для всех подсекторов)' : 'общая ставка из «Настроек»');
     const own = cur && ctx.raw ? parseNum(ctx.raw.mkt_rate) : null;
     const ownOk = own !== null && own >= 0.1 && own <= 100 && String(ctx.raw.s_mkt_rate || '').trim() !== '';
-    rows.push(['Рыночная ставка: пересчёт процентов (4.2–4.4)', txt + '.' + (ownOk ? ` Для этой компании действует ставка аналитика для отрасли: ${fmtPct(own)}%` : ' Ставку для отрасли за отчётный период аналитик может указать в профиле, с источником'), p.changed.market || p.changed.nbkr]);
+    const LL = cur && ctx.raw ? loansRate({ ...ctx, warnings: [] }) : null;
+    const loansOn = !!(LL && LL.used);
+    rows.push(['Рыночная ставка: пересчёт процентов (4.2–4.4)', txt + '.' + (loansOn ? ` Для этой компании действует средневзвешенная ставка по её кредитам: ${fmtPct(LL.rate)}%` : ownOk ? ` Для этой компании действует ставка аналитика для отрасли: ${fmtPct(own)}%` : ' Ставку по кредитам компании или для отрасли аналитик может указать в профиле, с источником'), p.changed.market || p.changed.nbkr]);
   }
   rows.push(['Пороги количественных показателей', changedBounds.length ? 'изменены в «Настройках»: ' + changedBounds.map((k) => METRIC_NAMES[k]).join(', ') : 'по методологии', changedBounds.length > 0]);
   return rows;

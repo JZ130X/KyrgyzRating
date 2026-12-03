@@ -57,11 +57,19 @@ async def main(url, server):
         # 1. Скрепка у поля «Источник»: пустой источник заполняется именем файла
         await pg.fill('#f_s12', ''); await pg.locator('#f_s12').blur(); await pg.wait_for_timeout(150)
         ok('У полей «Источник» есть скрепка', await pg.locator('.src-row .clip-btn').count() >= 10, await pg.locator('.src-row .clip-btn').count())
+        ok('Без файла «!» у источника 1.2 красный', await pg.locator('.field:has(#f_s12) .imp-mark[data-imp="need"]').count() == 1)
+        y0 = [(await pg.locator(x).bounding_box())['y'] for x in ('#f_s12', '#f_m12_share')]
         await pg.set_input_files('input[data-doc-key="s12"]', PDF); await pg.wait_for_timeout(700)
+        y1 = [(await pg.locator(x).bounding_box())['y'] for x in ('#f_s12', '#f_m12_share')]
+        ok('Прикрепление файла не сдвигает поля', y0 == y1, (y0, y1))
+        ok('Источник 1.2 указывает номера своих полей (1–5)', (await pg.locator('.field:has(#f_s12) .fnum.src').inner_text()).strip() == '1–5', await pg.locator('.field:has(#f_s12) .fnum.src').inner_text())
+        ok('Файл прикреплён → «!» у источника 1.2 зелёный', await pg.locator('.field:has(#f_s12) .imp-mark.ok').count() == 1)
         f1 = await form(pg)
         ok('Файл прикреплён к источнику 1.2 (SHA-256 совпадает)', f1.get('docs', {}).get('s12', [{}])[0].get('id') == sha(PDF), f1.get('docs'))
         ok('Пустой источник заполнен именем файла', f1.get('s12') == 'Письмо Минсельхоза №12 от 05.03.2026', f1.get('s12'))
-        ok('Чип документа показан под полем', await pg.locator('#card-b1 .doc-chip:has-text("Письмо Минсельхоза")').count() == 1)
+        await pg.click('.field:has(#f_s12) .src-count'); await pg.wait_for_timeout(150)
+        ok('Документ виден в списке по нажатию на счётчик', await pg.locator('#card-b1 .doc-pop .doc-chip:has-text("Письмо Минсельхоза")').count() == 1)
+        await pg.mouse.click(5, 5); await pg.wait_for_timeout(100)
         r1 = K.compute(f1)
         code1 = (await pg.locator('.engine-chip .mono').last.inner_text()).strip()
         ok('Расчёт после прикрепления = Python', code1 == r1['result_hash'][:10], (code1, r1['result_hash'][:10]))
@@ -80,12 +88,15 @@ async def main(url, server):
         f1 = await form(pg)
         ok('«Один источник для всех» копирует и документ', all(f1['docs'].get(k) for k in ('s14B', 's14V', 's14G')), list(f1['docs']))
         # открепление
-        await pg.locator('#card-b1 .doc-chip:has-text("Письмо") .doc-x').last.click(); await pg.wait_for_timeout(200)
+        await pg.click('.field:has(#f_s14G) .src-count'); await pg.wait_for_timeout(150)
+        await pg.locator('.field:has(#f_s14G) .doc-chip:has-text("Письмо") .doc-x').last.click(); await pg.wait_for_timeout(200)
         f1 = await form(pg)
+        ok('Файл откреплён → «!» у источника снова красный', await pg.locator('.field:has(#f_s14G) .imp-mark[data-imp="need"]').count() == 1)
         ok('Открепление убирает файл из поля', len(f1['docs'].get('s14G', [])) == 0 and 's14G' not in f1['docs'], list(f1['docs']))
         # открыть PDF в новой вкладке
         async with ctx.expect_page() as newp:
-            await pg.locator('#card-b1 .doc-chip:has-text("Письмо") .doc-open').first.click()
+            await pg.click('.field:has(#f_s12) .src-count'); await pg.wait_for_timeout(150)
+            await pg.locator('.field:has(#f_s12) .doc-chip:has-text("Письмо") .doc-open').first.click()
         np = await newp.value
         await np.wait_for_load_state(); await pg.wait_for_timeout(300)
         ok('PDF открывается в новой вкладке (blob)', np.url.startswith('blob:'), np.url)
@@ -229,11 +240,11 @@ async def main(url, server):
             ok('Чистый браузер: статусы восстановлены по протоколу', sorted(x['status'] for x in ents2) == sorted(x['status'] for x in ents))
             await pg.click('.arch tbody tr >> nth=0 >> button:has-text("Открыть")'); await skip_modal(pg); await pg.wait_for_timeout(500)
             await pg.click('button:has-text("Раскрыть всё")'); await pg.wait_for_timeout(400)
-            ok('Чистый браузер: документы найдены (нет отметок «файл не найден»)', await pg.locator('.doc-chip').count() >= 4 and await pg.locator('.doc-chip.miss').count() == 0,
-               (await pg.locator('.doc-chip').count(), await pg.locator('.doc-chip.miss').count()))
+            ok('Чистый браузер: документы найдены (нет отметок «файл не найден»)', await pg.locator('.src-count').count() >= 3 and await pg.locator('.src-count.miss').count() == 0
+               and await pg.locator('.doc-chip.miss').count() == 0, (await pg.locator('.src-count').count(), await pg.locator('.src-count.miss').count()))
             # открыть досье через «Файл»
             await pg.click('#btn-new'); await skip_modal(pg); await pg.wait_for_timeout(200)
-            await pg.set_input_files('.actions input[type=file]', os.path.join(TMP, 'dossier.zip')); await skip_modal(pg); await pg.wait_for_timeout(1200)
+            await pg.set_input_files('.actions input[type=file][accept*=".zip"]', os.path.join(TMP, 'dossier.zip')); await skip_modal(pg); await pg.wait_for_timeout(1200)
             f3 = await form(pg)
             ok('Досье открывается через «Файл → Открыть данные или досье»', f3.get('company') == K.DEMO_CASES['dairy']['inputs']['company'] and len(f3.get('docs', {})) >= 3)
             ok('Нет ошибок JavaScript (чистый браузер)', not errs2, errs2[:3])

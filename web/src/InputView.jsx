@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
-import { cfg, fieldVisible, parseNum, gardenPhase, isNum, fmtPct, MARKET_SRC } from './engine.js';
+import { cfg, fieldVisible, fieldLocked, inputContext, parseNum, gardenPhase, isNum, fmtPct, fmtNum, rawStr, rawBool, MARKET_SRC, loansRate } from './engine.js';
 import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
 import { periodChecks } from './engine.js';
 import { periodText, groupPeriod } from './period.js';
@@ -23,13 +23,23 @@ const groupsOf = (card) => {
 };
 const matches = (f, q) => q && (f.label.toLowerCase().includes(q) || (f.hint || '').toLowerCase().includes(q) || (f.doc || '').toLowerCase().includes(q) || (f.syn || []).some((x) => x.toLowerCase().includes(q)));
 
-// Номера полей в порядке ввода: 1, 2, 3…; подпункты «из них» — 3.1, 3.2; источник — «к п. …» для полей над ним
+// Номера полей в порядке ввода: 1, 2, 3…; подпункты «из них» — 3.1, 3.2.
+// Поле «Источник» своего номера не получает: у него номер поля (или полей), к которому нужен документ — «1» или «1–5»
+// источник, который относится не ко всем полям над ним
+const SRC_COVERS = { s_mkt_rate: ['mkt_rate'] };
 export function numberFields(fields, start = 1) {
   const out = {};
   let n = start - 1;
   const kids = {};
   let since = [];
   for (const f of fields) {
+    if (f.type === 'source') {
+      const cov = SRC_COVERS[f.key] ? since.filter((k) => SRC_COVERS[f.key].includes(k)) : since.slice();
+      const tops = cov.filter((k) => !out[k].num.includes('.')).map((k) => Number(out[k].num));
+      out[f.key] = { num: tops.length ? (tops.length > 1 ? tops[0] + '–' + tops[tops.length - 1] : String(tops[0])) : '', src: true, covers: cov };
+      since = [];
+      continue;
+    }
     if (f.parent && out[f.parent]) {
       kids[f.parent] = (kids[f.parent] || 0) + 1;
       out[f.key] = { num: out[f.parent].num + '.' + kids[f.parent] };
@@ -37,11 +47,7 @@ export function numberFields(fields, start = 1) {
       n += 1;
       out[f.key] = { num: String(n) };
     }
-    if (f.type === 'source') {
-      const tops = since.filter((k) => !out[k].num.includes('.')).map((k) => Number(out[k].num));
-      if (tops.length) out[f.key].ref = 'к п. ' + (tops.length > 1 ? tops[0] + '–' + tops[tops.length - 1] : tops[0]);
-      since = [];
-    } else since.push(f.key);
+    since.push(f.key);
   }
   return { map: out, next: n + 1 };
 }
@@ -55,27 +61,114 @@ const scaleOf = (f) => {
   return { title: `Шкала индикатора ${ind.code}${ind.unit ? ', ' + ind.unit : ''}`, items };
 };
 
+// ── Автозаполнение: значения, которые программа берёт сама (calc) или предлагает подставить одним нажатием (offer)
+// Годовая потребность в ключевом сырье = объём сырья на входе из п. 1.6 (те же единицы)
+const NEED_FROM_NAT = { DAI: ['nat_DAI_milk'], FLR: ['nat_FLR'], OIL: ['nat_OIL_seed', 'nat_OIL_oil'], SUG: ['nat_SUG_beet', 'nat_SUG_raw'], CTN: ['nat_CTN'], FRU: ['nat_FRU_fresh'] };
+const pn = (v) => parseNum(v);
+export function suggestFor(f, form) {
+  if (!form) return f;
+  if (f.key === 'tax_cfs' || f.key === 'tax_pl') {
+    const pbt = pn(form.pbt);
+    if (pn(form.tax_cfs) === null && pn(form.tax_pl) === null && pbt !== null) {
+      const ex = rawBool(form.tax_exempt);
+      const v = ex ? 0 : 0.1 * Math.max(pbt, 0);
+      return { ...f, suggest: { calc: true, value: v,
+        short: ex ? 'авто: 0 — компания освобождена от налога' : 'авто: 10% × прибыль до налогообложения (п. 4)',
+        note: (ex ? 'Компания освобождена от налога на прибыль — программа берёт налог 0.' : 'Оба поля налога пусты — программа сама берёт налог 10% от прибыли до налогообложения (поле 4); при убытке — 0.') + ' Если в отчётности есть сумма налога, введите её: она заменит расчёт.' } };
+    }
+  }
+  if (f.key === 'liabeq_end') {
+    const lt = pn(form.liab_total), eq = pn(form.equity_end);
+    if (pn(form.liabeq_end) === null && lt !== null && eq !== null) {
+      return { ...f, suggest: { value: lt + eq, short: 'можно подставить: обязательства + капитал', note: 'Итого обязательства + собственный капитал. Нажмите, чтобы подставить; лучше сверить с итогом пассива баланса (стр. 599).' } };
+    }
+  }
+  if (f.key === 'm12_share' && pn(form.m12_share) === null) {
+    const cv = pn(form.m12_cvol), mv = pn(form.m12_mvol);
+    if (cv !== null && mv !== null && mv > 0) {
+      const v = (cv / mv) * 100;
+      return { ...f, suggest: { calc: true, value: v, short: 'авто: объём компании / объём рынка × 100',
+        note: 'Готовой доли нет — программа считает её сама: объём продаж компании в сегменте / объём рынка Кыргызстана × 100. Если источник даёт готовую долю, введите её: она заменит расчёт.' } };
+    }
+  }
+  const m = /^r21_need_([A-Z]{3})$/.exec(f.key);
+  if (m && NEED_FROM_NAT[m[1]] && pn(form[f.key]) === null) {
+    const ks = NEED_FROM_NAT[m[1]].filter((k) => pn(form[k]) !== null);
+    if (ks.length) {
+      const v = ks.reduce((a, k) => a + pn(form[k]), 0);
+      const u = (FIELDS[ks[0]] || {}).unit || '';
+      return { ...f, suggest: { value: v, short: `можно подставить из п. 1.6: ${fmtNum(v, 0)} ${u}`, note: `Сырьё на входе за 12 месяцев из подфактора 1.6 (${u}). Нажмите, чтобы подставить; собственное сырьё и закупки по договорам вводите в тех же единицах.` } };
+    }
+  }
+  return f;
+}
+// Форма собственности по началу наименования
+export function guessOrgForm(name) {
+  const t = String(name || '').trim().replace(/^[«"']+/, '').toUpperCase();
+  if (/^(ОСОО|ООО|ОСОО\b)/.test(t) || t.startsWith('ОБЩЕСТВО С ОГРАНИЧЕННОЙ')) return 'osoo';
+  if (/^(ОАО|ЗАО|АО|ПАО)(\s|«|"|$)/.test(t) || t.startsWith('АКЦИОНЕРНОЕ ОБЩЕСТВО') || t.startsWith('ОТКРЫТОЕ АКЦИОНЕРНОЕ')) return 'oao';
+  return null;
+}
+
+// Раскладка полей:
+// · поле (с подпунктами «из них») и его «Источник» — одна строка: значения слева, источник справа;
+// · поля без своего источника — ряды на всю ширину блока (ячейки растягиваются, пустот справа нет);
+// · переключатели «да/нет» — список; общий источник к нескольким пунктам — строка на всю ширину.
 export function FieldList({ fields, form, set, search, wide, start = 1 }) {
+  // поля, которые не нужны для расчёта при выбранном подсекторе, блокируются (need)
+  const lctx = useMemo(() => (fields.some((f) => f.need && f.need.length) ? inputContext(form) : null), [fields, form]);
+  fields = fields.map((f) => suggestFor(f, form));
   const { map } = numberFields(fields, start);
-  const items = [];
-  let sub = '';
-  let bools = null;
-  const flush = () => { if (bools) { items.push(<div key={'b_' + bools[0].key} className="bool-list span-all">{bools.map(render)}</div>); bools = null; } };
-  function render(f) {
-    const m = map[f.key] || {};
-    return <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} num={m.num} refNote={m.ref} scale={scaleOf(f)}
-      className={[f.type === 'source' ? 'src-field' : '', f.role ? 'role-' + f.role : '', f.type === 'bool' && f.parent ? 'bool-solo' : ''].join(' ').trim()} />;
-  }
   const keys = new Set(fields.map((x) => x.key));
-  for (const f of fields) {
-    if (f.sub && f.sub !== sub) { flush(); sub = f.sub; items.push(<div key={'s_' + f.key} className="fsub span-all">{f.sub}</div>); }
-    // подпункт («из них», подтверждение) стоит рядом со своим полем, а не в общем списке переключателей
-    if (f.type === 'bool' && !(f.parent && keys.has(f.parent))) { (bools = bools || []).push(f); continue; }
-    flush();
-    items.push(render(f));
+  const byKey = Object.fromEntries(fields.map((f) => [f.key, f]));
+  function render(f, extraCls = '') {
+    const m = map[f.key] || {};
+    return <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} num={m.num} scale={scaleOf(f)} locked={lctx ? fieldLocked(lctx, f) : null}
+      className={[f.type === 'source' ? 'src-field' : '', f.role ? 'role-' + f.role : '', f.type === 'bool' && f.parent ? 'bool-solo' : '', extraCls].join(' ').trim()} />;
   }
-  flush();
-  return <div className={'fgrid' + (wide ? ' wide' : '')}>{items}</div>;
+  const isListBool = (f) => f.type === 'bool' && !(f.parent && keys.has(f.parent));
+  const out = [];
+  let flow = [], bools = [];
+  // число колонок ряда подбирается так, чтобы ряды были ровными (5 полей → 3 + 2, 7 → 4 + 3), последний ряд растягивается
+  const colsFor = (n) => (n <= 4 ? n : [4, 3].reduce((b, c) => ((n % c || c) > (n % b || b) ? c : b), 4));
+  const flushFlow = () => {
+    if (flow.length) {
+      const n = flow.filter((f) => f.type !== 'bool' || f.parent).length || 1;
+      out.push(<div key={'w_' + flow[0].key} className="fflow" style={{ '--cols': colsFor(n) }}>{flow.map((f) => render(f))}</div>);
+      flow = [];
+    }
+  };
+  const flushBools = () => { if (bools.length) { out.push(<div key={'b_' + bools[0].key} className="bool-list">{bools.map((f) => render(f))}</div>); bools = []; } };
+  let sub = '';
+  for (let i = 0; i < fields.length; i++) {
+    const f = fields[i];
+    if (f.sub && f.sub !== sub) { flushFlow(); flushBools(); sub = f.sub; out.push(<div key={'s_' + f.key} className="fsub">{f.sub}</div>); }
+    if (f.type === 'source') {
+      // источник к одному полю (вместе с его подпунктами) — в одну строку с этим полем
+      const cov = (map[f.key].covers || []).map((k) => byKey[k]);
+      const tops = cov.filter((x) => !(x.parent && keys.has(x.parent)));
+      const inFlow = cov.length > 0 && cov.length <= 3 && tops.length >= 1 && cov.every((x) => flow.includes(x)) && cov.every((x) => x.type !== 'bool' || (x.parent && keys.has(x.parent)));
+      if (inFlow) {
+        flow = flow.filter((x) => !cov.includes(x));
+        flushFlow();
+        out.push(
+          <div key={'p_' + f.key} className={'fpair n' + cov.length}>
+            {cov.map((x) => render(x))}
+            {render(f)}
+          </div>,
+        );
+      } else {
+        flushFlow(); flushBools();
+        out.push(<div key={'r_' + f.key} className="fsrc-row">{render(f)}</div>);
+      }
+      continue;
+    }
+    if (isListBool(f)) { flushFlow(); bools.push(f); continue; }
+    flushBools();
+    flow.push(f);
+  }
+  flushFlow(); flushBools();
+  return <div className={'flist' + (wide ? ' wide' : '')}>{out}</div>;
 }
 
 // «Один источник для всех»: копирует первый заполненный источник (и его документы) в пустые поля группы
@@ -181,7 +274,9 @@ function SfBox({ code, result, children, extra, tools }) {
 // ── Таблица «по годам»
 function YearTable({ form, set, ctx, result }) {
   const ry = parseNum(form.report_year);
-  const rows = cfg.year_rows.filter((r) => !r.when || r.when.every((t) => (t === 'garden' ? ctx.garden : true)));
+  const of = rawStr(form.org_form);
+  const rows = cfg.year_rows.filter((r) => !r.when || r.when.every((t) => (t === 'garden' ? ctx.garden : true)))
+    .map((r) => (of && r['label_' + of] ? { ...r, label: r['label_' + of] } : r));
   const colLabel = (y) => {
     const base = isN(ry) ? String(ry - y) : cfg.year_labels[y];
     if (y === 0 && ctx.fy_type === 'interim') return base + ' (промежут.)';
@@ -198,9 +293,9 @@ function YearTable({ form, set, ctx, result }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.key}>
-              <RowLabel r={r} n={rows.indexOf(r) + 1} />
+              <RowLabel r={r} n={rows.indexOf(r) + 1} locked={fieldLocked(ctx, FIELDS[r.key + '_0'])} />
               {[0, 1, 2, 3, 4].map((y) => (
-                <td key={y}>{y < r.years ? <Field bare def={FIELDS[r.key + '_' + y]} value={form[r.key + '_' + y]} onChange={(v) => set(r.key + '_' + y, v)} noUnit placeholder="" /> : <span className="muted small">—</span>}</td>
+                <td key={y}>{y < r.years ? <Field bare def={FIELDS[r.key + '_' + y]} value={form[r.key + '_' + y]} onChange={(v) => set(r.key + '_' + y, v)} noUnit placeholder="" locked={fieldLocked(ctx, FIELDS[r.key + '_' + y])} /> : <span className="muted small">—</span>}</td>
               ))}
             </tr>
           ))}
@@ -219,11 +314,11 @@ function YearTable({ form, set, ctx, result }) {
   );
 }
 
-function RowLabel({ r, n }) {
+function RowLabel({ r, n, locked }) {
   const [hover, setHover] = useState(false);
   return (
-    <td className="yt-lbl" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="field"><span className="lbl"><LabelText def={r} num={String(n)} /></span>{hover && <HintBox def={r} />}</div>
+    <td className={'yt-lbl' + (locked ? ' is-locked' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="field"><span className="lbl"><LabelText def={r} num={String(n)} /></span>{locked && <div className="lock-note"><Icon name="lock" size={12} />не нужно для подсектора</div>}{hover && <HintBox def={locked ? { ...r, hint: '🔒 ' + locked + (r.hint ? ' ' + r.hint : '') } : r} />}</div>
     </td>
   );
 }
@@ -268,10 +363,14 @@ function SubsectorGroup({ form, set, ctx, settings, search }) {
 // ── Таблица со строками
 function TableEditor({ name, form, set, ctx, rowExtra }) {
   const t = cfg.tables[name];
-  const rows = Array.isArray(form[name]) ? form[name] : [];
+  const stored = Array.isArray(form[name]) ? form[name] : [];
+  // таблица с минимальным числом строк (кредиты): пустая строка показывается сразу, запись появляется при вводе
+  const minRows = t.min_rows || 0;
+  const rows = stored.length >= minRows ? stored : [...stored, ...Array.from({ length: minRows - stored.length }, () => ({}))];
   const upd = (i, k, v) => { const next = rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)); set(name, next); };
   const add = () => set(name, [...rows, {}]);
   const del = (i) => set(name, rows.filter((_, j) => j !== i));
+  const canDel = rows.length > minRows;
   return (
     <div className="tedit">
       <div className="small muted" style={{ marginBottom: 6 }}>{t.hint}</div>
@@ -292,13 +391,13 @@ function TableEditor({ name, form, set, ctx, rowExtra }) {
                   </td>
                 ))}
                 {rowExtra && <td className="small">{rowExtra(r, i)}</td>}
-                <td><button className="icon-btn" title="Удалить строку" onClick={() => del(i)}><Icon name="trash" size={15} /></button></td>
+                <td>{canDel ? <button className="icon-btn" title="Удалить строку" onClick={() => del(i)}><Icon name="trash" size={15} /></button> : null}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <button className="btn sm" onClick={add} style={{ marginTop: 6 }}><Icon name="plus" size={14} />Добавить строку</button>
+      <button className="btn sm" id={'add-' + name} onClick={add} style={{ marginTop: 6 }} title={t.add_label || 'Добавить строку'}><Icon name="plus" size={14} />{t.add_label || 'Добавить строку'}</button>
     </div>
   );
 }
@@ -452,7 +551,14 @@ function Block5({ form, set, setMany, result, ctx, search }) {
     <>
       <SfBox code="5.1" result={result} tools={<SourceFill keys={srcKeysSf('5.1')} form={form} setMany={setMany} />}
         extra={<div className="calcline small">Выплаты владельцам и чистая прибыль за 3 года берутся из таблицы «по годам». {result.sf['5.1'].equity_cut > 0 ? `Из капитала исключена переоценка насаждений ${mlnSom(result.sf['5.1'].equity_cut)}.` : ''}</div>}>
-        {groups.filter((g) => sfOfGroup(g) === '5.1').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.1 Финансовая политика и собственность: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
+        <div className={'callout small' + (rawStr(form.org_form) ? '' : ' warn')} id="org-form-note">
+          {ctx.org_form === 'osoo'
+            ? <>Форма — <b>ОсОО</b>. Вопросы формализации политики составлены по Закону КР «О хозяйственных товариществах и обществах»: общее собрание участников, Совет директоров, служба внутреннего аудита, распределение прибыли, выход участника. Баллы и веса те же, что для акционерного общества.</>
+            : rawStr(form.org_form)
+              ? <>Форма — <b>ОАО / ЗАО</b>. Вопросы формализации политики составлены по Закону КР «Об акционерных обществах».</>
+              : <>Форма собственности не выбрана — показаны вопросы для акционерного общества. Выберите форму в профиле компании (поле «Организационно-правовая форма»); для ОсОО вопросы другие.</>}
+        </div>
+        {groups.filter((g) => sfOfGroup(g) === '5.1').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.1 Финансовая политика и собственность: ', '').replace(/^формализация политики$/, ctx.org_form === 'osoo' ? 'формализация политики (ОсОО)' : 'формализация политики (ОАО / ЗАО)')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
       </SfBox>
       <SfBox code="5.2" result={result} extra={
         <div className="calcline">Категория по таблице решений: <b>{s52.cat || 'нет данных'}</b>{s52.why ? ` — ${s52.why}` : ''}. Тесты целостности: {s52.tests.map((t) => <span key={t.id} title={cfg.integrity_tests[t.id - 1].criterion + '. Допуск: ' + cfg.integrity_tests[t.id - 1].tol + '.'} className={'chip ' + (t.result === 'pass' ? 'green' : t.result === 'fail' ? 'red' : '')}>№{t.id} {cfg.integrity_tests[t.id - 1].name}: {t.result === 'pass' ? 'пройден' : t.result === 'fail' ? 'не пройден' : t.result === 'explain' ? 'требует пояснений' : 'не проверен'}{t.auto ? ` (авто${isN(t.diff) ? `: расхождение ${num(t.diff, 2)}%` : ''}; допуск ${t.id === 1 ? '0,5% активов' : '1%'})` : ''}</span>)}
@@ -461,7 +567,7 @@ function Block5({ form, set, setMany, result, ctx, search }) {
         <div className="small muted">Тесты 1 (баланс сходится: расхождение активов и пассивов до 0,5% активов) и 2 (движение денег совпадает с балансом: расхождение до 1%) программа проверяет сама по данным раздела «Финансовая отчётность».</div>
       </SfBox>
       <SfBox code="5.3" result={result} extra={<div className="calcline small">Баллы проверки: {(s53.points_list || []).map((p) => <span key={p.key} className={'chip ' + (p.ok ? 'green' : '')}>{POINT_LABELS[p.key]}</span>)}</div>}>
-        {groups.filter((g) => sfOfGroup(g) === '5.3').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.3 ПОД/ФТ и санкции: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
+        {groups.filter((g) => sfOfGroup(g) === '5.3').map((g) => <div key={g} className="group"><div className="group-t">{g.replace('5.3 ПФПД/ЛПД и санкции: ', '')}</div><FieldList fields={fieldsG(g)} form={form} set={set} search={search} /></div>)}
         {result.stops && result.stops.length > 0 && <div className="capnote bad"><Icon name="warn" size={14} /> Стоп-фактор: {result.stops.join('; ')} — оценка не присваивается.</div>}
       </SfBox>
     </>
@@ -531,7 +637,7 @@ function GroupTitle({ g, children }) {
   return <div className="group-t">{children || g}{code && <PeriodChip code={code} />}</div>;
 }
 
-function PlainCard({ card, form, set, ctx, result, search, settings, onNextYear }) {
+function PlainCard({ card, form, set, ctx, result, search, settings, onNextYear, onLoadBulletin }) {
   const groups = groupsOf(card);
   const out = groups.map((g) => {
     if (card === 'profile' && g === 'Отчётный период') return <div key={g} className="group"><div className="group-t">{g}</div><PeriodGroup form={form} set={set} ctx={ctx} search={search} onNextYear={onNextYear} /></div>;
@@ -541,9 +647,32 @@ function PlainCard({ card, form, set, ctx, result, search, settings, onNextYear 
       return <div key={g} className="group"><div className="group-t">{ctx.sub_selected === 'INT' ? 'Доли выручки агрохолдинга по видам деятельности' : g}</div><Shares form={form} set={set} ctx={ctx} search={search} /></div>;
     }
     if (card === 'profile' && g === 'Валюта, ключевая и рыночная ставки') {
-      const fs = cfg.fields.filter((f) => f.card === card && f.group === g && fieldVisible(ctx, f))
-        .map((f) => (f.key === 'mkt_rate' && ctx.settings ? { ...f, placeholder: 'по настройкам: ' + fmtPct(ctx.settings.market_rate) } : f));
-      return <div key={g} className="group"><GroupTitle g={g} /><FieldList fields={fs} form={form} set={set} search={search} /><RateNote result={result} ctx={ctx} /></div>;
+      // ставка по таблице кредитов: с источником она сама подставляется в поле рыночной ставки
+      const LL = ctx && ctx.raw ? loansRate({ ...ctx, warnings: [] }) : null;
+      const all = cfg.fields.filter((f) => f.card === card && f.group === g && fieldVisible(ctx, f))
+        .map((f) => {
+          if (f.key === 'mkt_rate') {
+            if (LL && LL.used) return { ...f, auto: { value: LL.rate, short: 'авто: из таблицы кредитов', note: `Подставлено из таблицы кредитов: средневзвешенная ставка по кредитам компании (${LL.n} кред., ${fmtNum(LL.total, 0)} сом). Чтобы изменить — измените таблицу кредитов ниже.` } };
+            if (LL && LL.n) return { ...f, placeholder: `по таблице кредитов: ${fmtPct(LL.rate)} — нужен источник данных о кредитах` };
+            return ctx.settings ? { ...f, placeholder: 'по настройкам: ' + fmtPct(ctx.settings.market_rate) } : f;
+          }
+          if (f.key === 's_mkt_rate' && LL && LL.used) { const { imp, ...rest } = f; return { ...rest, optional: true, placeholder: 'не нужен: ставка взята из таблицы кредитов (источник — ниже)' }; }
+          return f;
+        });
+      const fs = all.filter((f) => f.key !== 's_loans');
+      const fl = all.filter((f) => f.key === 's_loans');
+      return (
+        <div key={g} className="group">
+          <GroupTitle g={g} />
+          <FieldList fields={fs} form={form} set={set} search={search} />
+          <BulletinBox settings={settings} ctx={ctx} onLoadBulletin={onLoadBulletin} />
+          <div className="fsub" id="loans-title">Кредиты и кредитные линии компании — средневзвешенная ставка</div>
+          <TableEditor name="loans" form={form} set={set} ctx={ctx} />
+          <LoansLine ctx={ctx} />
+          <FieldList fields={fl} form={form} set={set} search={search} start={fs.length + 1} />
+          <RateNote result={result} ctx={ctx} />
+        </div>
+      );
     }
     if (card === 'fin' && g === 'Данные по годам') return <div key={g} className="group"><GroupTitle g={g}>Данные по годам — сначала последний год, затем прошлые</GroupTitle><YearTable form={form} set={set} ctx={ctx} result={result} /></div>;
     const fs = cfg.fields.filter((f) => f.card === card && f.group === g && fieldVisible(ctx, f));
@@ -563,6 +692,47 @@ function PlainCard({ card, form, set, ctx, result, search, settings, onNextYear 
 }
 
 // Какая рыночная ставка действует и пересчитаны ли проценты
+// Бюллетень НБКР прямо в профиле: загрузка файла и ставка за отчётный период компании
+function BulletinBox({ settings, ctx, onLoadBulletin }) {
+  const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const nb = settings && settings.nbkr;
+  const st = ctx && ctx.settings;
+  const pick = async (f) => {
+    if (!onLoadBulletin) return;
+    setBusy(true); setErr(null);
+    const e = await onLoadBulletin(f);
+    if (e) setErr(e);
+    setBusy(false);
+  };
+  return (
+    <div className="calcline" id="nbkr-profile">
+      <input ref={ref} type="file" id="nbkr-file-profile" accept=".xls,.xlsx" style={{ display: 'none' }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) pick(f); e.target.value = ''; }} />
+      {nb
+        ? <>Бюллетень НБКР: <b>{nb.title}</b>. {st && st.market_src === 'nbkr' ? <>За отчётный период компании программа сама взяла ставку <b>{fmtPct(st.market_rate)}%</b> ({st.market_note}).</> : st ? <>Сейчас действует {MARKET_SRC[st.market_src]} — {fmtPct(st.market_rate)}%{st.market_src === 'all' ? ' (в бюллетене нет ставки за отчётный период или не выбран подсектор)' : ''}.</> : null}{' '}</>
+        : <>Бюллетень НБКР не загружен — действует ставка из «Настроек» ({st ? fmtPct(st.market_rate) : '16'}%). Загрузите файл бюллетеня с сайта НБКР: программа сама найдёт ставку по новым кредитам в сомах для отрасли компании за её отчётный период.{' '}</>}
+      <button type="button" className="btn sm" id="btn-nbkr-profile" onClick={() => ref.current && ref.current.click()} disabled={busy || !onLoadBulletin}>{busy ? 'Читаю файл…' : nb ? 'Загрузить другой бюллетень' : 'Загрузить бюллетень НБКР'}</button>
+      {err && <div className="callout warn small" style={{ marginTop: 8 }}>✕ {err}</div>}
+    </div>
+  );
+}
+
+// Средневзвешенная ставка по таблице кредитов (тот же расчёт, что в движке)
+function LoansLine({ ctx }) {
+  const L = ctx && ctx.raw ? loansRate({ ...ctx, warnings: [] }) : null;
+  if (!L || !L.n) return <div className="calcline small muted" id="loans-calc">Средневзвешенная ставка = Σ (сумма × ставка) / Σ сумм — появится, когда введены сумма и ставка хотя бы одного кредита.</div>;
+  return (
+    <div className="calcline" id="loans-calc">
+      Средневзвешенная ставка по кредитам: <b>{fmtPct(L.rate)}%</b> = Σ (сумма × ставка) / Σ сумм; кредитов: {L.n}, сумма {fmtNum(L.total, 0)} сом, льготных {fmtNum(L.soft_share, 1)}%
+      {L.mode === 'market' && L.soft_share > 0 ? `; льготные — по рыночной ставке ${fmtPct(L.base)}% (по своим ставкам было бы ${fmtPct(L.rate_own)}%)` : ''}.{' '}
+      {L.used ? <b>Используется как рыночная ставка для пересчёта процентов (4.2–4.4) и процентов прогноза.</b>
+        : L.rate < 0.1 ? 'Ниже 0,1% — не учитывается.' : 'Не учитывается, пока не записан источник (поле ниже).'}
+      {L.bad ? ` Не учтено строк: ${L.bad} (нет суммы или ставки).` : ''}
+    </div>
+  );
+}
+
 function RateNote({ result, ctx }) {
   const I = result && result.b4 ? result.b4.int : null;
   if (!I && !(ctx && ctx.settings)) return null;
@@ -648,7 +818,7 @@ export function ResultPanel({ result, onGo }) {
 
 const CARD_IDS = cfg.cards.filter((c) => c.id !== 'fc').map((c) => c.id);
 
-export default function InputView({ form, set, setMany, result, ctx, settings, onNextYear }) {
+export default function InputView({ form, set, setMany, result, ctx, settings, onNextYear, onLoadBulletin }) {
   const [open, setOpen] = useState(() => Object.fromEntries(CARD_IDS.map((c) => [c, c === 'profile' || c === 'fin'])));
   const [search, setSearch] = useState('');
   const q = search.trim().toLowerCase();
@@ -664,7 +834,15 @@ export default function InputView({ form, set, setMany, result, ctx, settings, o
     setOpen((o) => ({ ...o, [target]: true }));
     setTimeout(() => { const el = document.getElementById('sf-' + code); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   };
-  const props = { form, set, setMany, result, ctx, settings, search: q, onNextYear };
+  // наименование компании → форма собственности (только при вводе наименования и если форма ещё не выбрана)
+  const setX = (k, v) => {
+    if (k === 'company' && !rawStr(form.org_form)) {
+      const g = guessOrgForm(v);
+      if (g) { setMany({ company: v, org_form: g }); return; }
+    }
+    set(k, v);
+  };
+  const props = { form, set: setX, setMany, result, ctx, settings, search: q, onNextYear, onLoadBulletin };
   const [hlEmpty, setHlEmpty] = useHlEmpty();
   const mainRef = useRef(null);
   const body = (id) => {

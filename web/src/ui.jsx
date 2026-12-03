@@ -17,6 +17,7 @@ const P = {
   moon: 'M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   upload: 'M12 20V9M7 14l5-5 5 5M5 4h14',
+  lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
   printer: 'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   play: 'M7 4l12 8-12 8z',
@@ -72,13 +73,13 @@ export function Toggle({ value, onChange, label, id }) {
   );
 }
 
-export function HintBox({ def, extra, title, refNote, scale }) {
+export function HintBox({ def, extra, title, refNote, scale, imp }) {
   const syn = def.syn || [];
   if (!def.hint && !def.doc && !extra && !syn.length && !def.imp && !def.calc && !scale && !def.lim) return null;
   return (
     <div className="hint" role="tooltip">
       {title && <div className="hint-title">{title}</div>}
-      {def.imp && <div className="hint-imp"><span className="imp-mark">!</span><div><b>Важно для итога.</b> {def.imp}</div></div>}
+      {def.imp && <div className="hint-imp"><span className={'imp-mark' + (imp && imp.ok ? ' ok' : '')}>!</span><div><b>Важно для итога.</b> {def.imp}{imp && imp.text ? <div className={imp.ok ? 'imp-ok-t' : 'imp-bad-t'}>{imp.text}</div> : null}</div></div>}
       {syn.length > 0 && <div className="hint-syn"><span>Как может называться в отчётности:</span><div>{syn.map((x) => <i key={x}>{x}</i>)}</div></div>}
       {def.hint && <div className="hint-txt">{def.hint}</div>}
       {def.calc && <div className="hint-calc"><em>Как считается</em>{def.calc}</div>}
@@ -96,17 +97,21 @@ export function splitLabel(label) {
   const m = /^(.{12,}?)\s*\(([^()]+)\)$/.exec(label || '');
   return m && m[2].length >= 14 ? [m[1], m[2]] : [label, ''];
 }
-export function LabelText({ def, num, refNote }) {
+export function LabelText({ def, num, refNote, imp }) {
   const [main, note] = splitLabel(def.label);
   return (
     <span className="lbl-t">
-      {num && <span className={'fnum' + (def.parent ? ' sub' : '')}>{num}</span>}
+      {def.type === 'source'
+        ? <span className="fnum src" title={num ? 'Документ к полю ' + num : 'Документ-источник'}><Icon name="clip" size={11} />{num}</span>
+        : num && <span className={'fnum' + (def.parent ? ' sub' : '')}>{num}</span>}
       <span className="lbl-body">
         <span className="lbl-main">{main}{def.per && <PeriodChip code={def.per} />}</span>
         {(note || refNote) && <span className="lbl-note">{[note, refNote].filter(Boolean).join(' · ')}</span>}
+        {def.auto && def.auto.short && <span className="lbl-note auto-t">{def.auto.short}</span>}
+        {def.suggest && def.suggest.short && <span className={'lbl-note ' + (def.suggest.calc ? 'auto-t' : 'sugg-t')}>{def.suggest.short}</span>}
         {def.lim && <span className="lbl-lim">{def.lim}</span>}
       </span>
-      {def.imp && <span className="imp-mark" title={'Важно для итога: ' + def.imp}>!</span>}
+      {def.imp && <span className={'imp-mark' + (imp && imp.ok ? ' ok' : '')} data-imp={imp && imp.ok ? 'ok' : 'need'} title={(imp && imp.text ? imp.text + '\n' : '') + 'Важно для итога: ' + def.imp}>!</span>}
       {(def.hint || def.doc || def.calc || (def.syn && def.syn.length > 0)) ? <span className="info" aria-hidden="true">i</span> : null}
     </span>
   );
@@ -151,6 +156,23 @@ export function DocChips({ k, list }) {
   );
 }
 
+// Счётчик прикреплённых документов: по нажатию — список файлов поверх формы (высота поля не меняется)
+export function DocsPop({ k, list }) {
+  const docs = useContext(DocsContext);
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useOutside(ref, () => setOpen(false));
+  if (!list.length) return null;
+  const miss = docs && docs.present ? list.filter((m) => !docs.present.has(m.id)).length : 0;
+  return (
+    <span className="src-pop-wrap" ref={ref}>
+      <button type="button" className={'src-count' + (open ? ' on' : '') + (miss ? ' miss' : '')} title={'Прикреплено: ' + list.map((m) => m.name).join(', ') + (miss ? `. Не найдено в хранилище этого компьютера: ${miss}` : '') + '. Нажмите, чтобы открыть или открепить'}
+        aria-label={'Прикреплённые документы: ' + list.length} aria-expanded={open} onClick={() => setOpen(!open)}>{list.length}</button>
+      {open && <div className="doc-pop"><div className="small muted">Прикреплённые документы</div><DocChips k={k} list={list} /></div>}
+    </span>
+  );
+}
+
 export function AttachButton({ k, label, children, className = 'clip-btn', title }) {
   const docs = useContext(DocsContext);
   const ref = useRef(null);
@@ -186,7 +208,9 @@ export function DocsPanel({ k, hint }) {
   );
 }
 
-export function Field({ def, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn, num, refNote, scale }) {
+export function Field({ def: def0, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn, num, refNote, scale, locked }) {
+  // locked — причина, по которой поле не нужно для расчёта при выбранном подсекторе: поле недоступно для ввода
+  const def = locked ? { ...def0, imp: '', lim: '', calc: '', hint: '🔒 ' + locked + (def0.hint ? ' ' + def0.hint : '') } : def0;
   const docs = useContext(DocsContext);
   const [focus, setFocus] = useState(false);
   const [hover, setHover] = useState(false);
@@ -198,17 +222,48 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
   const unit = noUnit ? '' : def.unit;
   const filled = value !== null && value !== undefined && value !== '' && value !== false;
   const invalid = isNumT && typeof value === 'string' && value.trim() !== '' && parseNum(value) === null;
+  // «!» у поля «Источник»: зелёный, когда файл прикреплён и источник записан — введённые аналитиком данные учитываются в расчёте
+  const nDocs = def.type === 'source' && docs && docs.docs && Array.isArray(docs.docs[def.key]) ? docs.docs[def.key].length : 0;
+  const imp = !locked && def.imp && def.type === 'source'
+    ? (nDocs > 0 && filled ? { ok: true, text: `Файл прикреплён (${nDocs}) — данные, введённые аналитиком, учитываются в расчёте.` }
+      : nDocs > 0 ? { ok: false, text: 'Файл прикреплён, но поле «Источник» пустое — данные не учитываются. Запишите документ: название, №, дату.' }
+      : filled ? { ok: false, text: 'Источник записан, файл не прикреплён — прикрепите документ, чтобы подтвердить данные.' }
+      : { ok: false, text: 'Источник не записан и файл не прикреплён — данные не учитываются (индикатор без данных).' })
+    : null;
   // незаполненное поле (кроме необязательных) — подсвечивается, если включена «Подсветка пустых полей»
-  const emptyCls = !filled && def.placeholder !== 'необязательно' ? ' is-empty' : '';
+  const emptyCls = !filled && def.placeholder !== 'необязательно' && !def.optional && !def.auto ? ' is-empty' : '';
 
   let control;
-  if (isNumT) {
-    const shown = focus ? text : fmtInput(value, money);
+  if (locked) {
+    const shown = filled ? (isNumT ? fmtInput(value, money) : String(value)) : '';
     control = (
       <div className="inp-wrap">
-        <input id={id} className={'inp num' + (filled ? ' filled' : '') + emptyCls + (invalid ? ' err' : '')}
+        <input id={id} className="inp locked" disabled value={shown} placeholder={bare ? 'не нужно' : 'не нужно для подсектора'} title={locked}
+          aria-label={bare ? def.label : undefined} />
+        <span className="lock-ic" aria-hidden="true"><Icon name="lock" size={13} /></span>
+      </div>
+    );
+  } else if (isNumT && def.auto) {
+    // значение подставлено программой (например, рыночная ставка из таблицы кредитов): только для чтения
+    control = (
+      <div className="inp-wrap">
+        <input id={id} className="inp num filled auto" readOnly value={fmtInput(def.auto.value, money)} title={def.auto.note}
+          style={unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined} />
+        {unit && <span className="unit">{unit}</span>}
+      </div>
+    );
+  } else if (isNumT) {
+    // def.suggest: значение, которое программа берёт сама (calc) или предлагает подставить (offer), пока поле пустое
+    const sg = def.suggest && !filled && isN(def.suggest.value) ? def.suggest : null;
+    const showCalc = sg && sg.calc && !focus;
+    const shown = focus ? text : showCalc ? fmtInput(sg.value, money) : fmtInput(value, money);
+    const sgCls = showCalc ? ' sugg-calc' : '';
+    control = (
+      <div className="inp-wrap">
+        {sg && !sg.calc && !focus && <button type="button" className="sugg-btn" title={sg.note} onMouseDown={(e) => e.preventDefault()} onClick={() => onChange(sg.value)}>↵ {fmtInput(sg.value, money)}</button>}
+        <input id={id} title={sg ? sg.note : undefined} className={'inp num' + (filled ? ' filled' : '') + (sg && sg.calc ? '' : emptyCls) + sgCls + (invalid ? ' err' : '')}
           style={unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined}
-          inputMode="decimal" autoComplete="off" placeholder={placeholder ?? (def.placeholder || 'введите число')} value={shown}
+          inputMode="decimal" autoComplete="off" placeholder={sg && !sg.calc ? '' : placeholder ?? (def.placeholder || 'введите число')} value={shown}
           onFocus={() => { setFocus(true); setText(fmtInput(value, money)); }}
           onChange={(e) => { setText(e.target.value); onChange(e.target.value); }}
           onBlur={() => { setFocus(false); const x = parseNum(text); if (x !== null) onChange(x); else if (text.trim() === '') onChange(null); }} />
@@ -224,8 +279,7 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
       const list = (docs.docs && docs.docs[def.key]) || [];
       control = (
         <div className="src-wrap" {...dropProps(docs, def.key)}>
-          <div className={'src-row' + (docs.readOnly ? '' : ' has-clip')}>{control}<AttachButton k={def.key} label={def.label} />{list.length > 0 && <span className="src-count" title="прикреплено документов">{list.length}</span>}</div>
-          <DocChips k={def.key} list={list} />
+          <div className={'src-row' + (docs.readOnly ? '' : ' has-clip') + (list.length ? ' has-docs' : '')}>{control}<AttachButton k={def.key} label={def.label} /><DocsPop k={def.key} list={list} /></div>
         </div>
       );
     }
@@ -260,9 +314,9 @@ export function Field({ def, value, onChange, extra, highlight, className = '', 
   }
   return (
     <div className={'field ' + className + (def.parent ? ' child' : '') + (def.imp ? ' is-imp' : '') + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <label htmlFor={id} className="lbl"><LabelText def={def} num={num} refNote={refNote} /></label>
+      <label htmlFor={id} className="lbl"><LabelText def={def} num={num} refNote={refNote} imp={imp} /></label>
       {control}
-      {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} />}
+      {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} imp={imp} />}
     </div>
   );
 }

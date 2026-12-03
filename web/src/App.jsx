@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { cfg, compute, inputContext, normalizeSettings, defaultSettings, settingsChanged, inputHash, rawStr, canonical } from './engine.js';
+import { cfg, compute, inputContext, normalizeSettings, defaultSettings, settingsChanged, inputHash, rawStr, canonical, nbkrExtract } from './engine.js';
+import { xlsxSheets } from './xlsx.js';
+import { readAnketa, applyAnketa, TABLE_TITLES } from './anketa.js';
+import { ANKETA as ANK_XLSX, PERECHEN as ANK_DOCX } from './anketa_templates.js';
 import { Icon, Menu, Modal, DocsContext, PeriodContext } from './ui.jsx';
 import { periodInfo, nextYearInputs, syncPeriod } from './period.js';
 import { num, isN, ratingTone, download } from './format.js';
@@ -363,6 +366,17 @@ export default function App() {
       catch (e) { setToast(<span><b>Ошибка:</b> настройки не записаны в файл на сервере.</span>); }
     }
   };
+  // Бюллетень НБКР: файл читается и сразу применяется (ставка за отчётный период подбирается автоматически)
+  const loadBulletinApply = async (file) => {
+    try {
+      const sheets = await xlsxSheets(await file.arrayBuffer(), ['Титул', 'IV.2.19', 'IV.2.22']);
+      const nb = nbkrExtract(sheets, file.name);
+      const [next] = normalizeSettings({ ...settings, nbkr: nb });
+      await persistSettings(next);
+      setToast(<span><b>Бюллетень НБКР загружен и применён:</b> {nb.title}. Ставка за отчётный период компании подбирается автоматически.</span>);
+      return null;
+    } catch (e) { return String(e && e.message ? e.message : e); }
+  };
   const applySettings = (next) => { persistSettings(next); setToast(<span><b>Настройки применены</b> ко всем новым расчётам. Сохранённые оценки пересчитываются по своим настройкам.</span>); };
   const resetSettings = () => setConfirm({
     title: 'Вернуть настройки методологии для всех подсекторов?', text: <>Изменённые веса и пороги всех подсекторов и рыночная ставка будут заменены значениями методологии. Оценки в архиве не изменятся.</>,
@@ -391,6 +405,42 @@ export default function App() {
     setTab('input');
     setToast(<span><b>Новая компания.</b> Форма очищена; аналитик и отчётный период сохранены, дата оценки — сегодня. Прошлые результаты — во вкладке «Архив оценок».</span>);
   });
+  // ── Анкета компании (Excel): шаблоны и загрузка заполненной анкеты
+  const ankRef = useRef(null);
+  const downloadTemplate = (b64, name, type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') => {
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([u8], { type }));
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  const openAnketa = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let an;
+    try { an = await readAnketa(await file.arrayBuffer()); } catch (err) { setToast(<span><b>Анкета не загружена:</b> {String(err && err.message ? err.message : err)}</span>); return; }
+    const name = rawStr(an.values.company) || file.name;
+    const tabs = Object.entries(an.stats.tables).map(([k, n]) => `${TABLE_TITLES[k] || k}: ${n}`).join(', ');
+    const keep = ['analyst', 'key_rate', 'mkt_rate', 's_mkt_rate'];
+    const done = (msg) => { setTab('input'); setToast(<span><b>Анкета загружена:</b> {msg} Проверьте значения и источники; поля агентства (курсы, ставки, кредитное бюро, санкционные перечни, тесты) заполняются аналитиком.</span>); };
+    setConfirm({
+      title: 'Анкета компании: ' + name,
+      text: <>
+        <div id="anketa-summary">Форма собственности: <b>{an.orgForm === 'osoo' ? 'ОсОО' : an.orgForm === 'oao' ? 'ОАО / ЗАО' : 'не указана в анкете'}</b>. Значений: <b>{an.stats.fields}</b>, источников с документом: <b>{an.stats.sources}</b>
+          {an.stats.buyers ? <>, покупателей: <b>{an.stats.buyers}</b> (→ 1.4.А–Г)</> : null}{an.stats.products ? <>, видов продукции: <b>{an.stats.products}</b> (→ 1.3.А, 1.3.Б, 1.5)</> : null}{tabs ? <>; таблицы — {tabs}</> : null}.</div>
+        {an.warnings.length ? <ul className="choice-list" id="anketa-warn">{an.warnings.slice(0, 12).map((w, i) => <li key={i}>{w}</li>)}{an.warnings.length > 12 ? <li>… и ещё {an.warnings.length - 12}</li> : null}</ul> : <p>Замечаний нет.</p>}
+        <p><b>Новая оценка</b> — форма очищается и заполняется анкетой (аналитик и ставки сохраняются, дата оценки — сегодня). <b>Дополнить текущую</b> — значения анкеты заменяют совпадающие поля, остальное остаётся.</p>
+      </>,
+      actions: [
+        { label: 'Дополнить текущую', fn: () => { setForm((f) => applyAnketa(f, an, false)); done('значения добавлены в текущую оценку.'); } },
+        { label: 'Новая оценка из анкеты', kind: 'green', fn: () => guard(() => { setForm((f) => ({ ...applyAnketa(f, an, true, keep), eval_date: today() })); done('создана новая оценка.'); }) },
+      ],
+    });
+  };
   const saveCase = () => download(`dannye_${(rawStr(form.company) || 'company').replace(/[^\wа-яёөүң\-]+/gi, '_')}.json`,
     JSON.stringify({ model: cfg.model_version, saved_at: new Date().toISOString(), inputs: form, settings, input_hash: result.input_hash, result_hash: result.result_hash }, null, 1));
   const openCase = async (e) => {
@@ -484,12 +534,18 @@ export default function App() {
               <button onClick={downloadDossier}>Скачать досье (ZIP)<small>отчёт, данные, документы по разделам и опись</small></button>
               <button onClick={() => exportArchive('csv')}>Выгрузить архив в Excel (CSV)<small>все сохранённые оценки</small></button>
             </Menu>
+            <Menu label="Анкета" icon="upload">
+              <button id="btn-anketa-load" onClick={() => ankRef.current && ankRef.current.click()}>Загрузить заполненную анкету (Excel)<small>значения, таблицы и документы-источники переносятся в поля</small></button>
+              <button id="btn-anketa-xlsx" onClick={() => downloadTemplate(ANK_XLSX, 'Шаблоны_анкеты_компании.xlsx')}>Скачать шаблоны анкеты (Excel)<small>один лист: шаблоны 1–24 для ОсОО и ОАО / ЗАО — выдаётся компании</small></button>
+              <button id="btn-anketa-docx" onClick={() => downloadTemplate(ANK_DOCX, 'Перечень_данных_и_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}>Скачать перечень данных и документов (Word)<small>пункт программы → шаблон и строка, единица, документ</small></button>
+            </Menu>
+            <input ref={ankRef} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style={{ display: 'none' }} onChange={openAnketa} />
             <input ref={fileRef} type="file" accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={openCase} />
           </div>
         </header>
 
         <div className="content">
-          {tab === 'input' && <InputView form={form} set={set} setMany={setMany} result={result} ctx={ctx} settings={settings} onNextYear={nextYearCurrent} />}
+          {tab === 'input' && <InputView form={form} set={set} setMany={setMany} result={result} ctx={ctx} settings={settings} onNextYear={nextYearCurrent} onLoadBulletin={loadBulletinApply} />}
           {tab === 'forecast' && <ForecastView form={form} set={set} result={result} ctx={ctx} />}
           {tab === 'report' && <ReportView result={result} form={form} onSave={() => setSaveOpen(true)} savedEntry={savedEntry} saved={saved} onDossier={downloadDossier} />}
           {tab === 'rules' && <RulesView settings={settings} ctx={ctx} />}
@@ -499,7 +555,7 @@ export default function App() {
             onCommittee={(e) => { setFocusId(e.id); setTab('committee'); }} />}
           {tab === 'committee' && <ProcessView entries={archive.entries} onCommit={commit} onOpen={(e) => openEntry(e)} onReport={(e) => openEntry(e, 'report')} onReeval={reevalEntry}
             focusId={focusId} setFocusId={setFocusId} setToast={setToast} />}
-          {tab === 'settings' && <SettingsView settings={settings} mode={settingsMode} onApply={applySettings} onReset={resetSettings} onExport={exportSettings} onImport={importSettings} currentSub={ctx.sub_selected || ctx.main || 'DAI'} ctx={ctx} />}
+          {tab === 'settings' && <SettingsView settings={settings} mode={settingsMode} onApply={applySettings} onBulletin={loadBulletinApply} onReset={resetSettings} onExport={exportSettings} onImport={importSettings} currentSub={ctx.sub_selected || ctx.main || 'DAI'} ctx={ctx} />}
           {tab === 'check' && <SelfCheckView py={py} result={result} />}
           {tab === 'help' && <HelpView onGo={setTab} />}
           {tab === 'demo' && <DemoView settings={settings} onLoad={loadDemo} />}

@@ -32,6 +32,10 @@ for i in range(n):
         elif r < 0.82:
             k = random.choice(src_keys)
             base[k] = random.choice(["", "Документ № 1"])
+        elif r < 0.835:
+            y = random.randint(0, 4)
+            rv = base.get("rev_%d" % y)
+            base["resale_%d" % y] = (rv * random.choice([0.05, 0.1, 0.15, 0.4, 1.2])) if isinstance(rv, (int, float)) else random.choice([1e6, "", None])
         elif r < 0.85:
             c = random.choice(K.SEGMENT_SUBS)
             base["sh_" + c] = random.choice([0, 5, 10, 15, 30, 60, 100])
@@ -84,6 +88,23 @@ for i in range(n):
             base["fin_int"] = random.choice([0, 1e6, 4e6, ""])
         if random.random() < 0.25:
             base.pop("key_rate", None)
+    if random.random() < 0.35:
+        # кредиты и кредитные линии компании: средневзвешенная ставка
+        rows = []
+        for _ in range(random.randint(0, 5)):
+            r = {}
+            if random.random() < 0.9:
+                r["amount"] = random.choice([5e6, 30e6, 50e6, 120e6, "80 000 000", 0, -1, "", "x"])
+            if random.random() < 0.9:
+                r["rate"] = random.choice([0, 0.05, 6, 9.5, 16, "17,35", 24, 150, "", "x"])
+            if random.random() < 0.4:
+                r["soft"] = random.choice([True, False, "да"])
+            rows.append(r)
+        base["loans"] = rows
+        if random.random() < 0.75:
+            base["s_loans"] = random.choice(["кредитные договоры, справки банков", " ", ""])
+        if random.random() < 0.4:
+            base["fin_int"] = random.choice([0, 1e6, 4e6, ""])
     st = None
     if random.random() < 0.3:
         if random.random() < 0.2:
@@ -98,6 +119,8 @@ for i in range(n):
                 st["nat"]["DAI"] = [400, 250, 150, 90, 50, 20, 8, 2, 0]
         else:
             st = {"subsectors": {}, "market_rate": random.choice([14, 16, 20, "x"]), "low_rate_share": random.choice([50, 40, 0])}
+            if random.random() < 0.4:
+                st["soft_loans"] = random.choice(["market", "own", "x"])
             for c in random.sample(K.SUBSECTOR_ORDER, random.randint(1, 4)):
                 ov = {}
                 if random.random() < 0.6:
