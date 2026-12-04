@@ -38,9 +38,15 @@ async function inflate(u8) {
   const buf = await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer();
   return new Uint8Array(buf);
 }
+// Имя файла: UTF-8 (флаг или без флага — macOS, 7-Zip), иначе кодировка DOS 866 (Проводник Windows);
+// форма NFC — macOS раскладывает «й», «ё» на две буквы; обратная косая черта Windows → «/».
 function decodeName(bytes, utf8) {
-  if (utf8) return new TextDecoder('utf-8').decode(bytes);
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { return new TextDecoder('ibm866').decode(bytes); }
+  let n;
+  if (utf8) n = new TextDecoder('utf-8').decode(bytes);
+  else {
+    try { n = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { n = new TextDecoder('ibm866').decode(bytes); }
+  }
+  return n.normalize('NFC').replace(/\\/g, '/');
 }
 export async function readZip(buffer) {
   const u8 = new Uint8Array(buffer);

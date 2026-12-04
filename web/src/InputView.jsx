@@ -95,7 +95,9 @@ export function suggestFor(f, form) {
   if (m && NEED_FROM_NAT[m[1]] && pn(form[f.key]) === null) {
     const ks = NEED_FROM_NAT[m[1]].filter((k) => pn(form[k]) !== null);
     if (ks.length) {
-      const v = ks.reduce((a, k) => a + pn(form[k]), 0);
+      // покупное масло и сахар-сырец пересчитываются в эквивалент сырья, как в 1.6: масло × 2,5; сахар-сырец × 8
+      const K = { nat_OIL_oil: 2.5, nat_SUG_raw: 8 };
+      const v = ks.reduce((a, k) => a + pn(form[k]) * (K[k] || 1), 0);
       const u = (FIELDS[ks[0]] || {}).unit || '';
       return { ...f, suggest: { value: v, short: `можно подставить из п. 1.6: ${fmtNum(v, 0)} ${u}`, note: `Сырьё на входе за 12 месяцев из подфактора 1.6 (${u}). Нажмите, чтобы подставить; собственное сырьё и закупки по договорам вводите в тех же единицах.` } };
     }

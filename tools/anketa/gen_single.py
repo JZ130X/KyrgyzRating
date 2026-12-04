@@ -69,8 +69,8 @@ def build_templates():
             gb = [r for r in b['rows'] if r['t'] in ('f', 'note') and (r['t'] == 'note' or r['key'].startswith('f51_'))][:7]
             ga = [dict(r, when='только ОсОО') if r['t'] == 'f' else r for r in ga]
             gb = [dict(r, when='только ОАО / ЗАО') if r['t'] == 'f' else r for r in gb]
-            add('Корпоративное управление — для ОсОО', 'Заполняют только общества с ограниченной ответственностью (Закон КР «О хозяйственных товариществах и обществах»). ОАО и ЗАО заполняют следующий шаблон.', ga)
-            add('Корпоративное управление — для ОАО / ЗАО', 'Заполняют только акционерные общества (Закон КР «Об акционерных обществах»). ОсОО заполняют предыдущий шаблон.', gb)
+            add('Корпоративное управление — для ОсОО', 'Заполняют только общества с ограниченной ответственностью (Закон КР «О хозяйственных товариществах и обществах»). ОАО и ЗАО заполняют пункт для акционерных обществ.', ga)
+            add('Корпоративное управление — для ОАО / ЗАО', 'Заполняют только акционерные общества (Закон КР «Об акционерных обществах»). ОсОО заполняют пункт для ОсОО.', gb)
             rest_a = [r for r in a['rows'] if not (r['t'] == 'f' and r['key'].startswith('f51o_')) and not (r['t'] == 'note' and r in ga) and not (r['t'] == 'h' and 'Финансовая политика' in r['text'])]
             rest_b = [r for r in b['rows'] if not (r['t'] == 'f' and r['key'].startswith('f51_')) and not (r['t'] == 'note' and r in gb) and not (r['t'] == 'h' and 'Финансовая политика' in r['text'])]
             a = dict(a, rows=rest_a, title='Связанные стороны, отчётность и аудит', note='Связанные стороны, раскрытие владельцев, финансовая отчётность и аудит.')
@@ -117,7 +117,7 @@ def build_templates():
     t1 = T[0]
     i = [j for j, r in enumerate(t1['rows']) if r['t'] == 'x' and r['label'].startswith('Организационно-правовая форма')][0]
     t1['rows'][i] = spec.Fr('org_form', 'Организационно-правовая форма', doc='Устав; справка о государственной регистрации', nosrc=True)
-    t1['rows'][i]['when'] = 'все компании; от выбора зависит, какой шаблон «Корпоративное управление» заполнять'
+    t1['rows'][i]['when'] = 'все компании; от выбора зависит, какой пункт «Корпоративное управление» заполнять'
     return T
 
 
@@ -194,6 +194,16 @@ class Book:
                 if d.strip():
                     self.docs.append((d.strip().rstrip('.'), self.cur))
 
+    # ── обозначения (переопределяются в заявке-анкете)
+    def code(self, t, code):
+        return '%03d' % code
+
+    def where(self, t, cs):
+        return ('Шаблон %s, стр. %s' % (t['n'], cs)) if cs else 'Шаблон %s' % t['n']
+
+    def tpl_title(self, t):
+        return 'Шаблон %s. %s' % (t['n'], t['title'])
+
     def abs(self, coord):
         m = re.match(r'([A-Z]+)(\d+)', coord)
         return '$%s$%s' % (m.group(1), m.group(2))
@@ -242,7 +252,7 @@ class Book:
         if self.r > 3:
             ws.row_breaks.append(Break(id=self.r - 1))
         t['_row'] = self.r
-        self.put(2, 'Шаблон %d. %s' % (t['n'], t['title']), f_tpl, FILL_TPL, Alignment(vertical='center')); self.merge(2, NC)
+        self.put(2, self.tpl_title(t), f_tpl, FILL_TPL, Alignment(vertical='center')); self.merge(2, NC)
         for j in range(3, NC + 1):
             ws.cell(row=self.r, column=j).fill = FILL_TPL
         ws.row_dimensions[self.r].height = 24
@@ -299,7 +309,7 @@ class Book:
             if tp not in ('f', 'y', 'x'):
                 continue
             code += 10
-            cs = '%03d' % code
+            cs = self.code(t, code)
             self.put(2, cs, f_norm, align=WRAPC)
             self.put(3, row['label'])
             self.put(4, row['unit'], align=WRAPC)
@@ -337,7 +347,7 @@ class Book:
                     self.cells[row['key']] = c.coordinate
                     self.loc[row['key']] = (t['n'], cs)
             if cells:
-                self.spec_cell('m=%s|s=%s|d=J|n=%d|r=%s' % (','.join(cells), row.get('src') or '', t['n'], cs))
+                self.spec_cell('m=%s|s=%s|d=J|n=%s|r=%s|w=%s' % (','.join(cells), row.get('src') or '', t['n'], cs, self.where(t, cs)))
             lines = max(len(row['label']) // 50 + 1, len(row.get('when') or '') // 36 + 1, len(row['unit']) // 12 + 1)
             ws.row_dimensions[self.r].height = max(18, 15 * lines)
             self.r += 1
@@ -361,7 +371,7 @@ class Book:
         ws.row_dimensions[self.r].height = 54
         self.r += 1
         first = self.r
-        sp = 't=%s|c=C|k=%s|y=%s|s=%s|d=%s|n=%d' % (row['into'], ','.join(c['key'] for c in cols), ','.join(c['kind'] for c in cols), row.get('src') or '', dcell or '', t['n'])
+        sp = 't=%s|c=C|k=%s|y=%s|s=%s|d=%s|n=%s|w=%s' % (row['into'], ','.join(c['key'] for c in cols), ','.join(c['kind'] for c in cols), row.get('src') or '', dcell or '', t['n'], self.where(t, None))
         for i in range(row['rows']):
             self.put(2, i + 1, f_small, align=WRAPC)
             for j, c in enumerate(cols):
@@ -404,7 +414,7 @@ class Book:
         code = 0
         for s in row['rows']:
             code += 10
-            cs = '%03d' % code
+            cs = self.code(t, code)
             self.put(2, cs, align=WRAPC)
             self.put(3, spec.SUBS[s]['name'])
             srcs = [k for k in (('%s_%s' % (p, s)) for p in (('s21A', 's21B', 's21V', 's21G') if row['name'] == 'raw' else ('s21G',))) if k in spec.FIELDS]
@@ -425,7 +435,7 @@ class Book:
                 self.put(j, None, fill=FILL_OFF)
             self.put(10, None, fill=FILL_IN)
             self.put(11, 'если есть этот вид деятельности', f_small)
-            self.spec_cell('m=%s|s=%s|d=J|n=%d|r=%s' % (','.join(cells), ','.join(srcs), t['n'], cs))
+            self.spec_cell('m=%s|s=%s|d=J|n=%s|r=%s|w=%s' % (','.join(cells), ','.join(srcs), t['n'], cs, self.where(t, cs)))
             ws.row_dimensions[self.r].height = 30
             self.r += 1
 

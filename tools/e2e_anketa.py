@@ -9,7 +9,7 @@ import kg_agro_rating as K
 from openpyxl import load_workbook
 from playwright.async_api import async_playwright
 HTML = 'file://' + _os.path.join(ROOT, 'web', 'dist', 'index.html')
-TPL1 = _os.path.join(ROOT, 'templates', 'Шаблоны_анкеты_компании.xlsx')
+TPL1 = _os.path.join(ROOT, 'templates', 'Заявка_анкета_на_рейтинг.xlsx')
 TPL = {'osoo': TPL1, 'oao': TPL1}
 FIELDS = {f['key']: f for f in K.FIELDS}
 fails = []
@@ -32,7 +32,7 @@ def cell_value(f, v):
 
 def read_map(wb):
     """Карта из скрытой колонки A единственного листа — в том же виде, что строит программа (web/src/anketa.js)."""
-    ws = wb['Анкета']
+    ws = wb.active
     out, tbl = [['meta']], {}
     from openpyxl.utils import get_column_letter
     for r in range(1, ws.max_row + 1):
@@ -43,7 +43,7 @@ def read_map(wb):
         if 'm' in kv:
             for it in [x for x in kv['m'].split(',') if x]:
                 col, key, typ = it.split(':')
-                out.append(['f', 'Анкета', '%s%d' % (col, r), key, typ, kv.get('s', ''), ('%s%d' % (kv['d'], r)) if kv.get('d') else ''])
+                out.append(['f', ws.title, '%s%d' % (col, r), key, typ, kv.get('s', ''), ('%s%d' % (kv['d'], r)) if kv.get('d') else ''])
         else:
             idk = kv['t'] + '|' + kv.get('d', '')
             if idk not in tbl:
@@ -52,7 +52,7 @@ def read_map(wb):
                 tbl[idk][2] = r
     for kv, a, b in tbl.values():
         cols = kv['k'].split(',')
-        out.append(['tbl', 'Анкета', 'C%d:%s%d' % (a, get_column_letter(2 + len(cols)), b), kv['t'], kv['k'], kv.get('s', ''), kv.get('d', ''), kv['y']])
+        out.append(['tbl', ws.title, 'C%d:%s%d' % (a, get_column_letter(2 + len(cols)), b), kv['t'], kv['k'], kv.get('s', ''), kv.get('d', ''), kv['y']])
     return out
 
 def fill(form, inputs, path, buyers=None, products=None):
@@ -138,8 +138,8 @@ async def main():
         await pg.goto(HTML); await pg.wait_for_timeout(700)
         # шаблоны скачиваются из меню «Анкета»
         from openpyxl import load_workbook as _lw
-        ok('Образцы шаблонов — один лист', _lw(TPL1).sheetnames == ['Анкета'], _lw(TPL1).sheetnames)
-        for bid, fn in (('#btn-anketa-xlsx', 'Шаблоны_анкеты_компании.xlsx'), ('#btn-anketa-docx', 'Перечень_данных_и_документов.docx')):
+        ok('Заявка-анкета — один лист', _lw(TPL1).sheetnames == ['Заявка'], _lw(TPL1).sheetnames)
+        for bid, fn in (('#btn-anketa-xlsx', 'Заявка_анкета_на_рейтинг.xlsx'), ('#btn-anketa-docx', 'Перечень_данных_и_документов.docx')):
             await pg.click('button:has-text("Анкета")')
             async with pg.expect_download() as dl:
                 await pg.click(bid)
@@ -196,7 +196,7 @@ async def main():
         exp = {'i14A': 30, 'i14B': 80, 'i14V': 30, 'i14G': 20, 'i14G_top': 75, 'i13A': 60, 'i13B': 60}
         ok('Продажи по покупателям и продукции → 1.4.А–Г и 1.3.А/Б', all(same(f.get(k), v) for k, v in exp.items()), {k: f.get(k) for k in exp})
         ok('Сегменты 1.5 из продукции: одна товарная группа', f.get('seg15') == [{'group': 'milk', 'name': 'Йогурт, Молоко сырое', 'rev': 100_000_000, 'cogs': 75_000_000}], f.get('seg15'))
-        ok('Новая оценка из анкеты: ОсОО, наименование, источник 1.4 из документа', f.get('org_form') == 'osoo' and f.get('company') == 'ОсОО «Тест продаж»' and 'анкета компании, шаблон 6' in (f.get('s14A') or ''), (f.get('org_form'), f.get('s14A')))
+        ok('Новая оценка из анкеты: ОсОО, наименование, источник 1.4 из документа', f.get('org_form') == 'osoo' and f.get('company') == 'ОсОО «Тест продаж»' and 'анкета компании, п. 3.1' in (f.get('s14A') or ''), (f.get('org_form'), f.get('s14A')))
         ok('Данные прошлой компании не остались', f.get('rev_1') is None and f.get('i21V_DAI') is None, (f.get('rev_1'), f.get('i21V_DAI')))
         r = K.compute(f, st)
         ok('Код расчёта после загрузки = Python', code == r['result_hash'][:10], (code, r['result_hash'][:10]))
@@ -207,7 +207,7 @@ async def main():
         bad = _os.path.join(TMPD, 'anketa_bad.xlsx'); wb.save(bad)
         await pg.locator('input[type=file][accept*="spreadsheetml"]').first.set_input_files(bad); await pg.wait_for_timeout(600)
         warn = await pg.locator('#anketa-warn').inner_text() if await pg.locator('#anketa-warn').count() else ''
-        ok('Нераспознанное значение → предупреждение с номером шаблона, строки и ячейкой', 'не распознано' in warn and 'Шаблон 3, стр. 010' in warn, warn)
+        ok('Нераспознанное значение → предупреждение с номером шаблона, строки и ячейкой', 'не распознано' in warn and 'П. 4.1.1' in warn, warn)
         await pg.click('.modal-f button:has-text("Отмена")')
         notx = _os.path.join(TMPD, 'not_anketa.xlsx')
         from openpyxl import Workbook

@@ -3,14 +3,14 @@
 import sys, os, re, json, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 import spec
-from gen_single import Book
+from gen_zayavka import Zayavka as Book
 
 C = spec.C
 FIELDS = spec.FIELDS
 
 # Один файл шаблонов: расположение одинаково для ОсОО и ОАО / ЗАО (кроме шаблонов корпоративного управления)
 _B = Book()
-_T = _B.build(os.path.join(tempfile.gettempdir(), 'perechen_single.xlsx'))
+_T = _B.build(os.path.join(tempfile.gettempdir(), 'perechen_zayavka.xlsx'))
 LOC1 = _B.loc
 LAB1, DOCS1 = {}, {}
 for t in _T:
@@ -28,15 +28,15 @@ LOC = {spec.FORMS_OSOO: LOC1, spec.FORMS_OAO: LOC1}
 LAB = {spec.FORMS_OSOO: LAB1, spec.FORMS_OAO: LAB1}
 DOCS = {spec.FORMS_OSOO: DOCS1, spec.FORMS_OAO: DOCS1}
 BOOKS = {spec.FORMS_OSOO: _B, spec.FORMS_OAO: _B}
-TITLES = {t['n']: t['title'] for t in _T}
+TITLES = {t['num']: t['title'] for t in _T}
 
 def where(form, key):
     x = LOC[form].get(key)
     if not x:
         return None
     if x[1] is None:
-        return 'Шаблон %d (таблица)' % x[0]
-    return 'Шаблон %d, стр. %s' % (x[0], x[1])
+        return 'п. %s (таблица)' % x[0]
+    return 'п. %s' % x[1]
 
 AG = {k: (who, src) for k, who, src in spec.AGENCY}
 COMP = spec.COMPUTED
@@ -128,16 +128,16 @@ def build():
                 if not locs_o:
                     continue
                 n = locs_o[0][0]
-                codes = sorted({x[1] for x in locs_o})
+                codes = sorted({x[1] for x in locs_o}, key=lambda c: [int(v) for v in c.split('.')])
                 rng = codes[0] if len(codes) == 1 else '%s–%s' % (codes[0], codes[-1])
                 if pre == 'sh':
-                    item, loc, src = 'Доля вида деятельности в выручке (по каждому из %d видов)' % len(subs), 'Шаблон %s, стр. %s' % (n, rng), 'Расшифровка выручки по видам продукции'
+                    item, loc, src = 'Доля вида деятельности в выручке (по каждому из %d видов)' % len(subs), 'п. %s' % rng, 'Расшифровка выручки по видам продукции'
                 elif pre == 'seg_raw':
-                    item, loc, src = 'Покупное ключевое сырьё сегмента агрохолдинга за последний год (по каждому сегменту)', 'Шаблон %s, стр. %s' % (n, rng), 'Расшифровка себестоимости сегмента'
+                    item, loc, src = 'Покупное ключевое сырьё сегмента агрохолдинга за последний год (по каждому сегменту)', 'п. %s' % rng, 'Расшифровка себестоимости сегмента'
                 elif pre.startswith('f21Gi'):
                     lab = FIELDS['%s_%s' % (pre, spec.IMPORT_SUBS[0])]['label']
                     item = '2.1.Г* Импортный риск, пункт %s: %s (мукомольное, масложировое, сахарное производство, комбикорма)' % (pre[-1], lab)
-                    loc = 'Шаблон %s, стр. %s, графа %s' % (n, rng, pre[-1])
+                    loc = 'п. %s, графа %s' % (rng, pre[-1])
                     src = DOCS['osoo'].get('g:' + pre, '')
                 else:
                     base = FIELDS['%s_%s' % (pre, subs[0])]
@@ -145,7 +145,7 @@ def build():
                     col = ['r21_need', 'r21_own', 'r21_contr', 'i21B', 'i21V', 'i21G'].index(pre) + 1
                     extra = ' (кроме мукомольного, масложирового, сахарного производства и комбикормов — для них 2.1.Г*)' if pre == 'i21G' else ''
                     item = (base.get('ind') or '2.1') + ' ' + lab + extra
-                    loc = 'Шаблон %s, стр. %s (строка своего вида деятельности), графа %d' % (n, rng, col)
+                    loc = 'п. %s (строка своего вида деятельности), графа %d' % (rng, col)
                     src = {'r21_need': 'Производственный план; нормы расхода сырья; журнал приёмки сырья',
                            'r21_own': 'Учёт собственного производства сырья (поголовье, посевы, урожай) компании и группы',
                            'r21_contr': 'Договоры поставки сырья на 12 месяцев и дольше с фиксированным объёмом',
@@ -166,7 +166,7 @@ def build():
                 continue
             if k in COMP:
                 n, how = COMP[k]
-                loc = 'Расчёт программы по шаблону %s: %s' % (LOC['osoo']['tbl:' + ('buyers' if n == '4' else 'products')][0], how)
+                loc = 'Расчёт программы по таблице п. %s: %s' % (LOC['osoo']['tbl:' + ('buyers' if n == '4' else 'products')][0], how)
                 src = 'Оборотно-сальдовая ведомость по счёту 62; книга продаж; реестр ЭСФ; экспортные ГТД' if n == '4' else 'Продажи по номенклатуре; свидетельства на товарные знаки'
                 sec['rows'].append(row(item, loc, loc, unit, src))
                 continue
@@ -196,24 +196,21 @@ def build():
             fk = TABLE_FORM[t]
             wo = where('osoo', 'tbl:' + fk); wa = where('oao', 'tbl:' + fk)
             if t == 'seg15':
-                wo = wa = 'Расчёт программы по шаблону %s: выручка и себестоимость, сложенные по товарным группам' % LOC['osoo']['tbl:products'][0]
+                wo = wa = 'Расчёт программы по таблице п. %s: выручка и себестоимость, сложенные по товарным группам' % LOC['osoo']['tbl:products'][0]
             cols = ', '.join(re.sub(r',\s*(сом|%)$', '', c['label']) for c in T['cols'])
             sec['rows'].append(row('Таблица «%s»: %s' % (T['title'], cols), wo, wa, 'таблица (сом, %, годы, да / нет)', TABLE_SRC[t]))
     return [s for s in sections if s['rows']]
 
 def forms_list():
-    return [{'n': str(t['n']), 'title': t['title'], 'note': t.get('note') or ''} for t in _T]
+    out = []
+    for n, title, items in _B.S:
+        out.append({'n': str(n), 'title': title, 'items': [{'n': t['num'], 'title': t['title']} for t in items]})
+    out.append({'n': str(len(_B.S) + 1), 'title': 'Перечень прилагаемых документов', 'items': []})
+    out.append({'n': str(len(_B.S) + 2), 'title': 'Заявления, согласия и подписи', 'items': []})
+    return out
 
 def docs_list():
-    b = BOOKS['osoo']
-    seen, order = {}, []
-    for d, n in b.docs:
-        k = d.lower()
-        if k not in seen:
-            seen[k] = [d, []]; order.append(k)
-        if n not in seen[k][1]:
-            seen[k][1].append(n)
-    return [{'doc': seen[k][0][0].upper() + seen[k][0][1:], 'forms': ', '.join(str(x) for x in seen[k][1])} for k in order]
+    return [{'group': g, 'n': i, 'doc': d, 'forms': pts, 'who': who} for g, i, d, pts, who in _B.doclist]
 
 if __name__ == '__main__':
     data = {'sections': build(), 'forms': forms_list(), 'docs': docs_list(), 'agency': [{'key': k, 'label': FIELDS[k]['label'], 'who': w, 'src': s} for k, w, s in spec.AGENCY]}

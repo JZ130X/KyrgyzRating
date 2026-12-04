@@ -31,6 +31,20 @@ const MANUAL = new Set(cfg.archive_statuses.filter((x) => x.manual).map((x) => x
 const docsKey = (d) => canonical(Object.fromEntries(Object.entries(d && typeof d === 'object' ? d : {}).filter(([, v]) => Array.isArray(v) && v.length)));
 const fileSafe = (s) => (s || 'company').replace(/[^\wа-яёөүң\-]+/gi, '_');
 const DOCS_DIR = 'документы/';
+// Имя файла в ZIP без папок, в одной форме Юникода и без регистра: архив, распакованный и заново
+// упакованный в Windows или macOS, кладёт файлы во вложенную папку и может менять форму букв.
+const zipPath = (n) => String(n || '').replace(/\\/g, '/').normalize('NFC').toLowerCase();
+const zipBase = (n) => zipPath(n).split('/').pop();
+function findZipJson(files, want, other, otherMsg) {
+  const ok = files.filter((f) => !zipPath(f.name).includes('__macosx/'));
+  const hit = ok.find((f) => zipBase(f.name) === want);
+  if (hit) return hit;
+  if (ok.some((f) => zipBase(f.name) === other)) throw new Error(otherMsg);
+  const jsons = ok.filter((f) => zipBase(f.name).endsWith('.json'));
+  if (jsons.length === 1) return jsons[0];
+  const names = ok.map((f) => f.name).slice(0, 6).join(', ');
+  throw new Error(`в ZIP не найден файл «${want}». В архиве: ${names || 'нет файлов'}${ok.length > 6 ? '…' : ''}. Загрузите ZIP, который сохранила программа, без распаковки и повторной упаковки.`);
+}
 const INVENTORY = 'опись документов.csv';
 // Записи из файла: сохраняем протокол и перепроверяем решение
 function withProcess(e, x) {
@@ -289,7 +303,8 @@ export default function App() {
   const importZipDocs = async (files) => {
     let n = 0;
     for (const f of files) {
-      if (!f.name.startsWith(DOCS_DIR) || f.name.split('/').pop() === INVENTORY) continue;
+      const nm = zipPath(f.name);
+      if (!(nm.startsWith(DOCS_DIR) || nm.includes('/' + DOCS_DIR)) || nm.split('/').pop() === INVENTORY) continue;
       await putBytes(f.data.buffer.slice(f.data.byteOffset, f.data.byteOffset + f.data.byteLength), f.name.split('/').pop());
       n += 1;
     }
@@ -302,8 +317,7 @@ export default function App() {
       let text, ndocs = 0;
       if (/\.zip$/i.test(file.name)) {
         const files = await readZip(await file.arrayBuffer());
-        const j = files.find((f) => f.name === 'архив.json');
-        if (!j) throw new Error('в ZIP нет файла «архив.json»');
+        const j = findZipJson(files, 'архив.json', 'данные.json', 'Это досье одной компании — откройте его кнопкой «Открыть» на экране ввода данных, а не через импорт архива.');
         text = new TextDecoder().decode(j.data);
         ndocs = await importZipDocs(files);
       } else text = await file.text();
@@ -451,8 +465,7 @@ export default function App() {
       let text, ndocs = 0;
       if (/\.zip$/i.test(file.name)) {
         const files = await readZip(await file.arrayBuffer());
-        const j = files.find((f) => f.name === 'данные.json');
-        if (!j) throw new Error('в ZIP нет файла «данные.json» — это не досье компании');
+        const j = findZipJson(files, 'данные.json', 'архив.json', 'Это архив оценок — загрузите его на экране «Архив» (кнопка «Импорт»), а не через «Открыть».');
         text = new TextDecoder().decode(j.data);
         ndocs = await importZipDocs(files);
       } else text = await file.text();
@@ -536,8 +549,8 @@ export default function App() {
             </Menu>
             <Menu label="Анкета" icon="upload">
               <button id="btn-anketa-load" onClick={() => ankRef.current && ankRef.current.click()}>Загрузить заполненную анкету (Excel)<small>значения, таблицы и документы-источники переносятся в поля</small></button>
-              <button id="btn-anketa-xlsx" onClick={() => downloadTemplate(ANK_XLSX, 'Шаблоны_анкеты_компании.xlsx')}>Скачать шаблоны анкеты (Excel)<small>один лист: шаблоны 1–24 для ОсОО и ОАО / ЗАО — выдаётся компании</small></button>
-              <button id="btn-anketa-docx" onClick={() => downloadTemplate(ANK_DOCX, 'Перечень_данных_и_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}>Скачать перечень данных и документов (Word)<small>пункт программы → шаблон и строка, единица, документ</small></button>
+              <button id="btn-anketa-xlsx" onClick={() => downloadTemplate(ANK_XLSX, 'Заявка_анкета_на_рейтинг.xlsx')}>Скачать заявку-анкету (Excel)<small>по образцу кредитной заявки: разделы 1–9, для ОсОО и ОАО / ЗАО — выдаётся компании</small></button>
+              <button id="btn-anketa-docx" onClick={() => downloadTemplate(ANK_DOCX, 'Перечень_данных_и_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}>Скачать перечень данных и документов (Word)<small>пункт программы → пункт заявки, единица, документ</small></button>
             </Menu>
             <input ref={ankRef} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style={{ display: 'none' }} onChange={openAnketa} />
             <input ref={fileRef} type="file" accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={openCase} />

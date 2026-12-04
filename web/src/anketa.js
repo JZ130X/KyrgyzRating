@@ -75,6 +75,7 @@ const formNo = (sheet) => { const m = /^Ф(\d+)/.exec(sheet || ''); return m ? m
 const colName = (n) => { let s = ''; n += 1; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
 const SINGLE = 'Анкета';
 // Один лист «Анкета»: служебная разметка в скрытой колонке A → строки карты в прежнем виде
+let SHEETNAME = SINGLE;
 function inlineMap(grid) {
   const out = [];
   const tbl = {};
@@ -83,11 +84,11 @@ function inlineMap(grid) {
     if (typeof spec !== 'string' || !/^[mt]=/.test(spec)) return;
     const kv = Object.fromEntries(spec.split('|').map((x) => { const j = x.indexOf('='); return [x.slice(0, j), x.slice(j + 1)]; }));
     const row = i + 1;
-    const where = 'Шаблон ' + (kv.n || '?') + (kv.r ? ', стр. ' + kv.r : '');
+    const where = kv.w || ('Шаблон ' + (kv.n || '?') + (kv.r ? ', стр. ' + kv.r : ''));
     if (kv.m !== undefined) {
       for (const it of kv.m.split(',').filter(Boolean)) {
         const [col, key, type] = it.split(':');
-        out.push(['f', SINGLE, col + row, key, type, kv.s || '', kv.d ? kv.d + row : '', where]);
+        out.push(['f', SHEETNAME, col + row, key, type, kv.s || '', kv.d ? kv.d + row : '', where]);
       }
     } else if (kv.t !== undefined) {
       const id = kv.t + '|' + (kv.d || '');
@@ -98,13 +99,16 @@ function inlineMap(grid) {
     const cols = kv.k.split(',');
     const c0 = kv.c || 'C';
     const ci = c0.charCodeAt(0) - 65;
-    out.push(['tbl', SINGLE, `${c0}${first}:${colName(ci + cols.length - 1)}${last}`, kv.t, kv.k, kv.s || '', kv.d || '', kv.y, 'Шаблон ' + (kv.n || '?')]);
+    out.push(['tbl', SHEETNAME, `${c0}${first}:${colName(ci + cols.length - 1)}${last}`, kv.t, kv.k, kv.s || '', kv.d || '', kv.y, kv.w || ('Шаблон ' + (kv.n || '?'))]);
   }
   return out;
 }
 
 export async function readAnketa(buffer) {
-  const first = await xlsxSheets(buffer, ['_map', SINGLE]);
+  const first = await xlsxSheets(buffer, ['_map', SINGLE, 'Заявка']);
+  if (!first[SINGLE] && first['Заявка']) first[SINGLE] = first['Заявка'];
+  SHEETNAME = first['Заявка'] ? 'Заявка' : SINGLE;
+  if (first['Заявка']) first['Заявка'] = first['Заявка'];
   let map, orgForm = null, single = false;
   if (first._map && first._map.length && first._map[0][0] === 'meta' && first._map[0][3] === 'anketa') {
     map = first._map.slice(1);
