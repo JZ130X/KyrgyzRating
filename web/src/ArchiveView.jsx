@@ -40,7 +40,7 @@ export default function ArchiveView({ archive, legacy, localOnly, currentHash, o
         <button className="btn sm" onClick={onExportJson}><Icon name="download" size={14} />Скачать JSON</button>
         <button className="btn sm" onClick={onExportZip} title="Архив и все прикреплённые документы одним ZIP-файлом — для переноса на другой компьютер"><Icon name="clip" size={14} />Скачать с документами (ZIP)</button>
         <button className="btn sm" onClick={() => fileRef.current && fileRef.current.click()}><Icon name="upload" size={14} />Загрузить JSON / ZIP</button>
-        <input ref={fileRef} type="file" accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={(e) => { onImport(e); e.target.value = ''; }} />
+        <input ref={fileRef} type="file" multiple accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={(e) => { onImport(e); e.target.value = ''; }} />
       </div>
       {archive.entries.length === 0 ? (
         <div className="empty">Архив пуст. Введите данные компании и нажмите «Сохранить результат» вверху страницы.</div>

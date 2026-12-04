@@ -310,27 +310,43 @@ export default function App() {
     }
     return n;
   };
+  // Импорт в архив: архив оценок (архив.json) или досье компаний (данные.json) — ZIP или JSON, можно несколько файлов сразу
   const importArchive = async (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    try {
-      let text, ndocs = 0;
-      if (/\.zip$/i.test(file.name)) {
-        const files = await readZip(await file.arrayBuffer());
-        const j = findZipJson(files, 'архив.json', 'данные.json', 'Это досье одной компании — откройте его кнопкой «Открыть» на экране ввода данных, а не через импорт архива.');
-        text = new TextDecoder().decode(j.data);
-        ndocs = await importZipDocs(files);
-      } else text = await file.text();
-      const o = JSON.parse(text);
-      const list = Array.isArray(o) ? o : o.entries;
-      if (!Array.isArray(list)) throw new Error('нет списка записей');
-      const items = list.filter((x) => x && typeof x.inputs === 'object' && x.inputs !== null && !(x.model === undefined && x.model_version !== undefined)).map((x) => {
-        const st = x.settings ? normalizeSettings(x.settings)[0] : defaultSettings();
-        return withProcess(makeEntry(compute(x.inputs, st), x.inputs, st, x.status || 'draft', x.note || '', x.saved_at || null, x.id || null), x);
-      });
-      const skipped = list.length - items.length;
-      await commit(items, <span><b>Загружено записей:</b> {items.length}{ndocs ? `, файлов документов: ${ndocs}` : ''}{skipped ? ` (пропущено ${skipped}: записи прежней версии программы)` : ''}</span>);
-    } catch (err) { setToast(<span><b>Ошибка загрузки:</b> {String(err.message || err)}</span>); }
+    const fl = Array.from((ev.target.files) || []);
+    if (!fl.length) return;
+    const all = [];
+    let ndocs = 0, skipped = 0, dossiers = 0;
+    const errors = [];
+    const toEntry = (x) => {
+      const st = x.settings ? normalizeSettings(x.settings)[0] : defaultSettings();
+      return withProcess(makeEntry(compute(x.inputs, st), x.inputs, st, x.status || 'draft', x.note || '', x.saved_at || null, x.id || null), x);
+    };
+    for (const file of fl) {
+      try {
+        let text;
+        if (/\.zip$/i.test(file.name)) {
+          const files = (await readZip(await file.arrayBuffer())).filter((f) => !zipPath(f.name).includes('__macosx/'));
+          const a = files.find((f) => zipBase(f.name) === 'архив.json');
+          const d = files.find((f) => zipBase(f.name) === 'данные.json');
+          const j = a || d || (() => { const js = files.filter((f) => zipBase(f.name).endsWith('.json')); if (js.length === 1) return js[0]; throw new Error('в ZIP нет файла «архив.json» или «данные.json»'); })();
+          text = new TextDecoder().decode(j.data);
+          ndocs += await importZipDocs(files);
+        } else text = await file.text();
+        const o = JSON.parse(text);
+        const list = Array.isArray(o) ? o : Array.isArray(o.entries) ? o.entries : null;
+        if (list) {
+          const ok = list.filter((x) => x && typeof x.inputs === 'object' && x.inputs !== null && !(x.model === undefined && x.model_version !== undefined));
+          skipped += list.length - ok.length;
+          all.push(...ok.map(toEntry));
+        } else if (o && typeof o.inputs === 'object' && o.inputs !== null) {
+          // досье одной компании → одна запись архива (черновик)
+          all.push(toEntry({ ...o, status: o.status || 'draft', note: o.note || '', id: null, saved_at: o.saved_at || null }));
+          dossiers += 1;
+        } else throw new Error('нет данных оценки');
+      } catch (err) { errors.push(`${file.name}: ${String(err.message || err)}`); }
+    }
+    if (!all.length) { setToast(<span><b>Ошибка загрузки:</b> {errors.join('; ') || 'нет записей'}</span>); return; }
+    await commit(all, <span><b>Загружено записей:</b> {all.length}{dossiers ? ` (из них досье компаний: ${dossiers})` : ''}{ndocs ? `, файлов документов: ${ndocs}` : ''}{skipped ? ` (пропущено ${skipped}: записи прежней версии программы)` : ''}{errors.length ? `. Не загружено: ${errors.join('; ')}` : ''}</span>);
   };
   const migrateLocal = async () => { const ok = await commit(localOnly, <span><b>Перенесено в файл архива:</b> {localOnly.length}</span>); if (ok) setLocalOnly([]); };
   const batchReports = (entries) => {
