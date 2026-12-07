@@ -3,6 +3,7 @@
 import sys, os, re, json, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 import spec
+from kg_sources import kg_src, where_doc
 from gen_zayavka import Zayavka as Book
 
 C = spec.C
@@ -56,8 +57,8 @@ TABLE_SRC = {
 }
 TABLE_FORM = {'loans': 'loans', 'seg15': 'products', 'gardens': 'gardens', 'equip': 'equip', 'restr': 'restr'}
 
-def row(item, osoo, oao, unit, src):
-    return {'item': item, 'osoo': osoo or '—', 'oao': oao or '—', 'unit': unit or '—', 'src': src or '—'}
+def row(item, osoo, oao, unit, src, key=None):
+    return {'item': item, 'osoo': osoo or '—', 'oao': oao or '—', 'unit': unit or '—', 'src': src or '—', 'key': key, 'kg': kg_src(key) or '—'}
 
 def build():
     sections = []
@@ -113,7 +114,7 @@ def build():
                 item = '%s (по годам: %d %s)' % (yr['label'], yr['years'], 'лет' if yr['years'] == 5 else 'года')
                 if lo != la:
                     wo = '%s: «%s»' % (wo, lo); wa = '%s: «%s»' % (wa, la)
-                sec['rows'].append(row(item, wo, wa, 'сом', DOCS['osoo'].get('y:' + yk) or yr.get('doc')))
+                sec['rows'].append(row(item, wo, wa, 'сом', DOCS['osoo'].get('y:' + yk) or yr.get('doc'), 'y:' + yk))
                 continue
             # доли видов деятельности, покупное сырьё сегментов, 2.1 по видам — одной строкой на показатель
             m = re.match(r'^(sh|seg_raw|r21_need|r21_own|r21_contr|i21B|i21V|i21G|f21Gi\d)_([A-Z]{3})$', k)
@@ -150,9 +151,9 @@ def build():
                            'r21_own': 'Учёт собственного производства сырья (поголовье, посевы, урожай) компании и группы',
                            'r21_contr': 'Договоры поставки сырья на 12 месяцев и дольше с фиксированным объёмом',
                            'i21B': 'Квартальные балансы (запасы сырья); складской учёт',
-                           'i21V': 'Оборотно-сальдовая ведомость по счёту 60 «Расчёты с поставщиками»; реестр закупок сырья',
-                           'i21G': 'Таможенные декларации (ГТД) на ввоз сырья; реестр закупок по странам'}[pre]
-                sec['rows'].append(row(item, loc, loc, '%' if pre in ('sh', 'i21V', 'i21G') else ('да / нет' if pre.startswith('f21Gi') else ('мес.' if pre == 'i21B' else ('сом' if pre == 'seg_raw' else 'натур. ед./год'))), src))
+                           'i21V': 'Оборотно-сальдовая ведомость по счёту 3110 «Счета к оплате»; реестр полученных ЭСФ',
+                           'i21G': 'Декларации на товары (ДТ) на ввоз сырья; реестр закупок по странам'}[pre]
+                sec['rows'].append(row(item, loc, loc, '%' if pre in ('sh', 'i21V', 'i21G') else ('да / нет' if pre.startswith('f21Gi') else ('мес.' if pre == 'i21B' else ('сом' if pre == 'seg_raw' else 'натур. ед./год'))), src, 'p:' + pre))
                 continue
             done.add(k)
             label = f['label']
@@ -162,16 +163,16 @@ def build():
                 unit = 'год (ГГГГ)'
             if k in AG:
                 who, src = AG[k]
-                sec['rows'].append(row(item, who, who, unit, src))
+                sec['rows'].append(row(item, who, who, unit, src, k))
                 continue
             if k in COMP:
                 n, how = COMP[k]
                 loc = 'Расчёт программы по таблице п. %s: %s' % (LOC['osoo']['tbl:' + ('buyers' if n == '4' else 'products')][0], how)
-                src = 'Оборотно-сальдовая ведомость по счёту 62; книга продаж; реестр ЭСФ; экспортные ГТД' if n == '4' else 'Продажи по номенклатуре; свидетельства на товарные знаки'
-                sec['rows'].append(row(item, loc, loc, unit, src))
+                src = 'Оборотно-сальдовая ведомость по счёту 1410 «Счета к получению»; реестр выставленных ЭСФ; декларации на товары (ДТ) на вывоз' if n == '4' else 'Продажи по номенклатуре; свидетельства на товарные знаки'
+                sec['rows'].append(row(item, loc, loc, unit, src, k))
                 continue
             if k == 'org_form':
-                sec['rows'].append(row(item, where('osoo', 'org_form') + ': «ОсОО»', where('oao', 'org_form') + ': «ОАО / ЗАО»', 'выбор из списка', 'Устав; справка о государственной регистрации'))
+                sec['rows'].append(row(item, where('osoo', 'org_form') + ': «ОсОО»', where('oao', 'org_form') + ': «ОАО / ЗАО»', 'выбор из списка', 'Устав; справка о государственной регистрации', k))
                 continue
             if k.startswith('f51o_') or k.startswith('f51_'):
                 i = k[-1]
@@ -181,7 +182,7 @@ def build():
                 lo, la = FIELDS['f51o_' + i]['label'], FIELDS['f51_' + i]['label']
                 item = '5.1.А Формализация политики и собственности, пункт %s' % i
                 sec['rows'].append(row(item, '%s: «%s»' % (where('osoo', 'f51o_' + i), lo), '%s: «%s»' % (where('oao', 'f51_' + i), la), 'да / нет',
-                                       'ОсОО: решения общего собрания участников (единственного участника), устав, положения. ОАО / ЗАО: решения совета директоров и общего собрания акционеров, устав, положения, публикации'))
+                                       'ОсОО: решения общего собрания участников (единственного участника), устав, положения. ОАО / ЗАО: решения совета директоров и общего собрания акционеров, устав, положения, публикации', 'f51'))
                 continue
             wo, wa = where('osoo', k), where('oao', k)
             lo, la = LAB['osoo'].get(k), LAB['oao'].get(k)
@@ -190,7 +191,7 @@ def build():
             src = DOCS['osoo'].get(k) or DOCS['oao'].get(k) or f.get('doc') or ''
             if k in ('debt_st', 'debt_ltb', 'debt_lto', 'debt_lease', 'debt_begin', 'cash_end', 'cash_begin', 'assets_end', 'liabeq_end', 'liab_total', 'equity_end', 'oth_st') and not src:
                 src = 'Бухгалтерский баланс (форма №1)'
-            sec['rows'].append(row(item, wo, wa, unit, src))
+            sec['rows'].append(row(item, wo, wa, unit, src, k))
         for t in tables_by_group.get(g, []):
             T = C['tables'][t]
             fk = TABLE_FORM[t]
@@ -198,7 +199,7 @@ def build():
             if t == 'seg15':
                 wo = wa = 'Расчёт программы по таблице п. %s: выручка и себестоимость, сложенные по товарным группам' % LOC['osoo']['tbl:products'][0]
             cols = ', '.join(re.sub(r',\s*(сом|%)$', '', c['label']) for c in T['cols'])
-            sec['rows'].append(row('Таблица «%s»: %s' % (T['title'], cols), wo, wa, 'таблица (сом, %, годы, да / нет)', TABLE_SRC[t]))
+            sec['rows'].append(row('Таблица «%s»: %s' % (T['title'], cols), wo, wa, 'таблица (сом, %, годы, да / нет)', TABLE_SRC[t], 't:' + t))
     return [s for s in sections if s['rows']]
 
 def forms_list():
@@ -210,10 +211,12 @@ def forms_list():
     return out
 
 def docs_list():
-    return [{'group': g, 'n': i, 'doc': d, 'forms': pts, 'who': who} for g, i, d, pts, who in _B.doclist]
+    return [{'group': g, 'n': i, 'doc': d, 'forms': pts, 'who': who, 'where': where_doc(d)} for g, i, d, pts, who in _B.doclist]
 
 if __name__ == '__main__':
-    data = {'sections': build(), 'forms': forms_list(), 'docs': docs_list(), 'agency': [{'key': k, 'label': FIELDS[k]['label'], 'who': w, 'src': s} for k, w, s in spec.AGENCY]}
+    import kg_sources
+    data = {'sections': build(), 'forms': forms_list(), 'docs': docs_list(), 'agency': [{'key': k, 'label': FIELDS[k]['label'], 'who': w, 'src': s} for k, w, s in spec.AGENCY],
+            'kg_forms': [{'group': g, 'items': [list(x) for x in it]} for g, it in kg_sources.FORMS], 'kg_accounts': [list(x) for x in kg_sources.ACCOUNTS]}
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(tempfile.gettempdir(), 'perechen.json')
     json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('разделов', len(data['sections']), 'строк', sum(len(s['rows']) for s in data['sections']), 'документов', len(data['docs']))

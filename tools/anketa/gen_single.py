@@ -11,6 +11,7 @@ from openpyxl.comments import Comment
 from openpyxl.utils import get_column_letter as L
 sys.path.insert(0, os.path.dirname(__file__))
 import spec
+from kg_sources import kg_src
 
 FONT = 'Times New Roman'
 f_norm = Font(name=FONT, size=11)
@@ -187,9 +188,10 @@ class Book:
     def spec_cell(self, text):
         self.ws.cell(row=self.r, column=1, value=text).font = Font(name=FONT, size=8, color='999999')
 
-    def note_doc(self, cell, doc):
-        if doc:
-            cell.comment = Comment('Где взять: ' + doc, 'Кыргыз Рейтинг', width=320, height=110)
+    def note_doc(self, cell, doc, kg=''):
+        if doc or kg:
+            txt = ('Документ: ' + doc if doc else '') + (('\n' if doc else '') + 'Где взять (форма, счёт, госорган): ' + kg if kg else '')
+            cell.comment = Comment(txt, 'Кыргыз Рейтинг', width=360, height=150 if kg else 110)
             for d in re.split(r';\s*', doc):
                 if d.strip():
                     self.docs.append((d.strip().rstrip('.'), self.cur))
@@ -315,7 +317,7 @@ class Book:
             self.put(4, row['unit'], align=WRAPC)
             dc = self.put(10, None, fill=FILL_IN)
             self.put(11, row.get('when') or 'все компании', f_small)
-            self.note_doc(dc, row.get('doc') or '')
+            self.note_doc(dc, row.get('doc') or '', kg_src(('y:' + row['key']) if tp == 'y' else row.get('key')))
             cells = []
             if tp == 'y':
                 for j in range(5):

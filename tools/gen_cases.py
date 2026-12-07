@@ -10,7 +10,7 @@ for k in K.DEMO_ORDER:
 num_keys = [f["key"] for f in K.FIELDS if f["type"] == "num"]
 bool_keys = [f["key"] for f in K.FIELDS if f["type"] == "bool"]
 sel_keys = [f for f in K.FIELDS if f["type"] == "select"]
-src_keys = [f["key"] for f in K.FIELDS if f["type"] == "source"]
+src_keys = [f["key"] for f in K.FIELDS if f["type"] == "source"] + [k for v in K.SRC_LEGACY.values() for k in v]
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 400
 for i in range(n):
     base = copy.deepcopy(K.DEMO_CASES[random.choice(K.DEMO_ORDER)]["inputs"])
@@ -32,6 +32,43 @@ for i in range(n):
         elif r < 0.82:
             k = random.choice(src_keys)
             base[k] = random.choice(["", "Документ № 1"])
+        elif r < 0.815:
+            # процент из суммы
+            for f in K.FIELDS:
+                if not f.get("pct") or random.random() < 0.4:
+                    continue
+                base.pop(f["key"], None)
+                rv = base.get("rev_0") or 1000000000
+                base[f["pct"]["num"]] = random.choice([rv * random.random(), rv * 0.1, 0, -5, None, "", rv * 1.2])
+                if f["pct"]["den"].get("t") == "field" and random.random() < 0.5:
+                    base[f["pct"]["den"]["key"]] = random.choice([rv, rv * 2, 0, None, 1500])
+                if f["pct"].get("sel"):
+                    base[f["pct"]["sel"]] = random.choice(["0", "1", "2", "4", "7", "", None])
+        elif r < 0.82:
+            # единицы измерения
+            for f in K.FIELDS:
+                if f.get("units") and random.random() < 0.6:
+                    base[f["key"] + "_u"] = random.choice([x["value"] for x in f["units"]] + ["", "zz", None])
+                    if random.random() < 0.5:
+                        base[f["key"]] = random.choice([1000, 45000, 1.5, 0, None, "12 000"])
+        elif r < 0.825:
+            base.pop("i23_plan", None)
+            if random.random() < 0.4:
+                base["i23_stop"] = random.choice([0, 720, 2160, 4000, 8760, 9000, "", None])
+            else:
+                base.pop("i23_stop", None)
+                base["w23_sched"] = random.choice(["d5", "d6", "d7", "custom", "", "x"])
+                base["w23_shifts"] = random.choice([1, 2, 3, 4, None, 0])
+                base["w23_hours"] = random.choice([8, 12, 7.5, None, 10])
+                base["w23_days"] = random.choice([200, 250, 400, None])
+                base["w23_season"] = random.choice(["", "6,7,8", "январь, февраль", "май", "12 1 2", "мая", "март"])
+                base["w23_holwork"] = random.random() < 0.3
+                base["w23_ppr"] = random.choice([None, 0, 10, 30])
+                base["w23_extra"] = random.choice([None, 0, 3])
+                base["w23_chg"] = random.choice([None, 0, 2, 6])
+                base["report_year"] = random.choice([2021, 2023, 2024, 2025, 2026, 2028, base.get("report_year")])
+                if random.random() < 0.3:
+                    base["bal_date"] = random.choice(["30.06.2025", "31.03.2024", "29.02.2024", "15.10.2025", ""])
         elif r < 0.835:
             y = random.randint(0, 4)
             rv = base.get("rev_%d" % y)

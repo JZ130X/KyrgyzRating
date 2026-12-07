@@ -29,7 +29,7 @@ const dot = (x) => String(x || '').replace(/[.\s]+$/, '') + '.';
 const pl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
 const daysText = (d) => (d < 0 ? `просрочен на ${-d} ${pl(-d, 'день', 'дня', 'дней')}` : d === 0 ? 'сегодня' : `через ${d} ${pl(d, 'день', 'дня', 'дней')}`);
 
-export default function ProcessView({ entries, onCommit, onOpen, onReport, onReeval, focusId, setFocusId, setToast }) {
+export default function ProcessView({ entries, onCommit, onOpen, onReport, onMemo, onReeval, focusId, setFocusId, setToast }) {
   const [view, setView] = useState(focusId ? 'review' : 'monitor');
   useEffect(() => { if (focusId) setView('review'); }, [focusId]);
   const today = todayIso();
@@ -58,7 +58,7 @@ export default function ProcessView({ entries, onCommit, onOpen, onReport, onRee
         <button className={view === 'actions' ? 'on' : ''} onClick={() => setView('actions')}>Рейтинговые действия{mon.actions.length ? ` · ${mon.actions.length}` : ''}</button>
       </div>
       {view === 'monitor' && <Monitor mon={mon} entries={entries} onReeval={onReeval} onProtocol={(id) => { setFocusId(id); setView('review'); }} />}
-      {view === 'review' && <Review entries={entries} focusId={focusId} setFocusId={setFocusId} onCommit={onCommit} onOpen={onOpen} onReport={onReport} setToast={setToast} mon={mon} />}
+      {view === 'review' && <Review entries={entries} focusId={focusId} setFocusId={setFocusId} onCommit={onCommit} onOpen={onOpen} onReport={onReport} onMemo={onMemo} setToast={setToast} mon={mon} />}
       {view === 'actions' && <Actions mon={mon} onProtocol={(id) => { setFocusId(id); setView('review'); }} />}
     </div>
   );
@@ -151,7 +151,7 @@ function Actions({ mon, onProtocol }) {
 }
 
 // ── Рассмотрение: список оценок и протокол выбранной
-function Review({ entries, focusId, setFocusId, onCommit, onOpen, onReport, setToast, mon }) {
+function Review({ entries, focusId, setFocusId, onCommit, onOpen, onReport, onMemo, setToast, mon }) {
   const [q, setQ] = useState('');
   const [all, setAll] = useState(false);
   const s = q.trim().toLowerCase();
@@ -173,7 +173,7 @@ function Review({ entries, focusId, setFocusId, onCommit, onOpen, onReport, setT
         ))}
       </div>
       <div className="proc-main">
-        {cur ? <Protocol key={cur.id + (cur.updated_at || '')} entry={cur} onCommit={onCommit} onOpen={onOpen} onReport={onReport} setToast={setToast} mon={mon} />
+        {cur ? <Protocol key={cur.id + (cur.updated_at || '')} entry={cur} onCommit={onCommit} onOpen={onOpen} onReport={onReport} onMemo={onMemo} setToast={setToast} mon={mon} />
           : <div className="empty">Выберите оценку слева. Порядок: 1) второй аналитик проверяет расчёт и источники; 2) комитет голосует и принимает решение; 3) программа формирует протокол.</div>}
       </div>
     </div>
@@ -190,7 +190,7 @@ function ErrList({ errors, warnings, okText }) {
   );
 }
 
-function Protocol({ entry, onCommit, onOpen, onReport, setToast, mon }) {
+function Protocol({ entry, onCommit, onOpen, onReport, onMemo, setToast, mon }) {
   const p0 = entry.process && typeof entry.process === 'object' ? entry.process : {};
   const final = p0.decision && typeof p0.decision === 'object' ? p0.decision : null;
   const [chk, setChk] = useState(() => ({ by: '', date: todayRu(), result: 'ok', comment: '', ...(p0.check || {}) }));
@@ -234,6 +234,7 @@ function Protocol({ entry, onCommit, onOpen, onReport, setToast, mon }) {
           <div><span>Балл скоркарда</span><b>{isN(entry.agg) ? num(entry.agg, 2) : '—'}</b></div>
           <div className="proc-sum-btns">
             <button className="btn sm" onClick={() => onOpen(entry)}>Открыть данные</button>
+            {onMemo && <button className="btn sm" onClick={() => onMemo(entry)}>Аналитическая записка</button>}
             <button className="btn sm" onClick={() => onReport(entry)}>Отчёт для комитета</button>
             <button className="btn sm" onClick={() => printProtocol(entry)}><Icon name="printer" size={14} />{final ? 'Протокол' : 'Проект протокола'}</button>
           </div>
@@ -266,6 +267,7 @@ function Protocol({ entry, onCommit, onOpen, onReport, setToast, mon }) {
                     <label className="field"><span className="lbl">Дата заседания</span><input id="com-date" className="inp" value={com.date} onChange={(e) => setCom({ ...com, date: e.target.value })} placeholder="ДД.ММ.ГГГГ" /></label>
                   </div>
                   <div className="group-t" style={{ marginTop: 10 }}>Состав и голосование</div>
+                  <div className="small muted" style={{ margin: '2px 0 6px' }}>Докладчик — {entry.analyst || 'аналитик'}: представляет аналитическую записку и данные компании; членом комитета не является, права голоса не имеет.</div>
                   <div className="small muted" style={{ marginBottom: 6 }}>Кворум — не меньше {C.quorum} голосующих. Член комитета с конфликтом интересов не голосует. Аналитик, подготовивший оценку, только докладывает. Решение принято, если «за» больше половины голосующих.</div>
                   <div className="tbl-wrap">
                     <table className="tbl te proc-members">
@@ -445,7 +447,7 @@ export function ProtocolDoc({ entry }) {
         <tr><td>Компания</td><td><b>{entry.company || '—'}</b>{entry.inn ? ` · ИНН ${entry.inn}` : ''}</td></tr>
         <tr><td>Подсектор</td><td>{subLabel(entry)}</td></tr>
         <tr><td>Последний полный финансовый год</td><td>{entry.report_year || '—'}</td></tr>
-        <tr><td>Аналитик (докладчик)</td><td>{entry.analyst || '—'}, дата оценки {entry.eval_date || '—'}</td></tr>
+        <tr><td>Аналитик (докладчик)</td><td>{entry.analyst || '—'}, дата оценки {entry.eval_date || '—'}; представил аналитическую записку, членом комитета не является, права голоса не имеет</td></tr>
         <tr><td>Результат программы</td><td>{entry.calc_status === 'rated' ? <>балл {num(entry.agg, 2)} → {entry.base_national}; итоговая <b>{entry.final_national}</b> ({entry.final_internal}), прогноз «{entry.outlook_label}»</> : entry.message}</td></tr>
         <tr><td>Код расчёта</td><td className="mono small">{(entry.result_hash || '').slice(0, 16)}</td></tr>
       </tbody></table>

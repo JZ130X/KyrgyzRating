@@ -15,7 +15,7 @@ export function runChecks() {
   const chk = (name, ok, detail = '') => out.push({ name, ok: !!ok, detail: String(detail) });
   let r = compute({ sh_DAI: 100, rev_0: 1600 * M, op_0: 1 });
   chk('В.1: выручка 1 600 млн сом → 11,03', r.sf['1.1'].score === 11.03, r.sf['1.1'].score);
-  r = compute({ ...base(), i14A: 18, s14A: 'x', i14B: 52, s14B: 'x', i14V: 64, s14V: 'x', i14G: 22, s14G: 'x' });
+  r = compute({ ...base(), i14A: 18, s14A: 'x', i14B: 52, i14V: 64, i14G: 22 });
   chk('В.2: пример 1.4 → 10,05', r.sf['1.4'].score === 10.05, r.sf['1.4'].score);
   const g = compute(demo('garden'));
   chk('2.1.7: балл 2.1.2 = 7,05', g.sf['2.1'].parts[1].score === 7.05, g.sf['2.1'].parts[1].score);

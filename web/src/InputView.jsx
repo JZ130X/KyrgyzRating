@@ -1,7 +1,7 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
 import { cfg, fieldVisible, fieldLocked, inputContext, parseNum, gardenPhase, isNum, fmtPct, fmtNum, rawStr, rawBool, MARKET_SRC, loansRate } from './engine.js';
 import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
-import { periodChecks } from './engine.js';
+import { periodChecks, downPlanHours, workTime, MONTH_SHORT, pctAutoRaw, pctAutoValue, pctDen } from './engine.js';
 import { periodText, groupPeriod } from './period.js';
 import { isoRu } from './process.js';
 import { num, isN, catTone, ratingTone } from './format.js';
@@ -84,12 +84,37 @@ export function suggestFor(f, form) {
     }
   }
   if (f.key === 'm12_share' && pn(form.m12_share) === null) {
-    const cv = pn(form.m12_cvol), mv = pn(form.m12_mvol);
+    const ur = pctAutoRaw(form);
+    const cv = pn(ur.m12_cvol), mv = pn(ur.m12_mvol);
     if (cv !== null && mv !== null && mv > 0) {
       const v = (cv / mv) * 100;
       return { ...f, suggest: { calc: true, value: v, short: 'авто: объём компании / объём рынка × 100',
         note: 'Готовой доли нет — программа считает её сама: объём продаж компании в сегменте / объём рынка Кыргызстана × 100. Если источник даёт готовую долю, введите её: она заменит расчёт.' } };
     }
+  }
+  if (f.pct && pn(form[f.key]) === null) {
+    const v = pctAutoRaw(form)[f.key];
+    if (isNum(v)) return { ...f, suggest: { calc: true, value: Math.round(v * 100) / 100, short: 'авто: из суммы', note: 'Процент посчитан из суммы, введённой под полем: ' + f.pct.label.toLowerCase() + ' / ' + f.pct.den_text + '. Введённый вручную процент заменит расчёт.' } };
+  }
+  if (f.key === 'i23_plan' && pn(form.i23_plan) === null) {
+    const [v, auto] = downPlanHours(form);
+    if (auto) {
+      const byStop = pn(form.i23_stop) !== null;
+      return { ...f, suggest: { calc: true, value: v, short: byStop ? 'авто: 8 760 ч − плановые остановки' : 'авто: по режиму работы',
+        note: byStop ? 'Плановые рабочие часы не введены — программа считает их сама: 8 760 ч в году минус плановые остановки. Аварийные простои делятся на эти часы. Если есть свой расчёт по графику, введите его: он заменит расчёт.'
+          : 'Посчитано по режиму работы: рабочие дни по календарю × смены × часы в смене, минус ремонты, дополнительные нерабочие дни и переналадки. Введённое вручную значение заменит расчёт.' } };
+    }
+  }
+  if (f.key === 'i23_stop' && pn(form.i23_stop) === null && pn(form.i23_plan) === null) {
+    const wt = workTime(form);
+    if (wt && isNum(wt.stop)) {
+      return { ...f, suggest: { calc: true, value: wt.stop, short: 'авто: по режиму работы',
+        note: 'Все часы периода (' + fmtNum(wt.cal_days * 24, 0) + ' ч) минус плановые рабочие часы по режиму работы: выходные, праздники, нерабочие смены, сезонная остановка, ремонты, переналадки.' } };
+    }
+  }
+  if ((f.key === 'w23_shifts' || f.key === 'w23_hours') && pn(form[f.key]) === null && ['d5', 'd6', 'd7', 'custom'].includes(rawStr(form.w23_sched))) {
+    const v = f.key === 'w23_shifts' ? 1 : 8;
+    return { ...f, suggest: { calc: true, value: v, short: 'авто: ' + v, note: f.key === 'w23_shifts' ? 'Не заполнено — программа берёт одну смену.' : 'Не заполнено — программа берёт смену 8 часов.' } };
   }
   const m = /^r21_need_([A-Z]{3})$/.exec(f.key);
   if (m && NEED_FROM_NAT[m[1]] && pn(form[f.key]) === null) {
@@ -117,6 +142,8 @@ export function guessOrgForm(name) {
 // · поля без своего источника — ряды на всю ширину блока (ячейки растягиваются, пустот справа нет);
 // · переключатели «да/нет» — список; общий источник к нескольким пунктам — строка на всю ширину.
 export function FieldList({ fields, form, set, search, wide, start = 1 }) {
+  // поля сумм («или суммой») показываются под своим процентом, отдельной строкой не выводятся
+  fields = fields.filter((f) => !f.amt_of && !f.unit_of);
   // поля, которые не нужны для расчёта при выбранном подсекторе, блокируются (need)
   const lctx = useMemo(() => (fields.some((f) => f.need && f.need.length) ? inputContext(form) : null), [fields, form]);
   fields = fields.map((f) => suggestFor(f, form));
@@ -125,7 +152,11 @@ export function FieldList({ fields, form, set, search, wide, start = 1 }) {
   const byKey = Object.fromEntries(fields.map((f) => [f.key, f]));
   function render(f, extraCls = '') {
     const m = map[f.key] || {};
-    return <Field key={f.key} def={f} value={form[f.key]} onChange={(v) => set(f.key, v)} highlight={matches(f, search)} num={m.num} scale={scaleOf(f)} locked={lctx ? fieldLocked(lctx, f) : null}
+    const lk = lctx ? fieldLocked(lctx, f) : null;
+    const onCh = f.pct ? (v) => { set(f.key, v); if (!isBlank(v) && FIELD_BY_KEY[f.pct.num] && FIELD_BY_KEY[f.pct.num].amt_of && !isBlank(form[f.pct.num])) set(f.pct.num, null); } : (v) => set(f.key, v);
+    return <Field key={f.key} def={f} value={form[f.key]} onChange={onCh} highlight={matches(f, search)} num={m.num} scale={scaleOf(f)} locked={lk}
+      unitSel={f.units ? { value: form[f.key + '_u'], options: f.units, onChange: (v) => set(f.key + '_u', v || null) } : undefined}
+      below={f.pct && !lk ? <PctAmount f={f} form={form} set={set} /> : f.units ? <UnitConv f={f} form={form} /> : undefined}
       className={[f.type === 'source' ? 'src-field' : '', f.role ? 'role-' + f.role : '', f.type === 'bool' && f.parent ? 'bool-solo' : '', extraCls].join(' ').trim()} />;
   }
   const isListBool = (f) => f.type === 'bool' && !(f.parent && keys.has(f.parent));
@@ -165,6 +196,7 @@ export function FieldList({ fields, form, set, search, wide, start = 1 }) {
       }
       continue;
     }
+    if (f.type === 'months') { flushFlow(); flushBools(); out.push(<div key={'m_' + f.key} className="fsrc-row">{render(f)}</div>); continue; }
     if (isListBool(f)) { flushFlow(); bools.push(f); continue; }
     flushBools();
     flow.push(f);
@@ -173,27 +205,69 @@ export function FieldList({ fields, form, set, search, wide, start = 1 }) {
   return <div className={'flist' + (wide ? ' wide' : '')}>{out}</div>;
 }
 
-// «Один источник для всех»: копирует первый заполненный источник (и его документы) в пустые поля группы
-function SourceFill({ keys, form, setMany }) {
-  const firstKey = keys.find((k) => typeof form[k] === 'string' && form[k].trim() !== '');
-  const first = firstKey ? form[firstKey] : null;
-  const empty = keys.filter((k) => !(typeof form[k] === 'string' && form[k].trim() !== ''));
-  if (keys.length < 2 || !first || empty.length === 0) return null;
-  const apply = () => {
-    const upd = Object.fromEntries(empty.map((k) => [k, first]));
-    const docs = form.docs && typeof form.docs === 'object' ? form.docs : {};
-    const src = Array.isArray(docs[firstKey]) ? docs[firstKey] : [];
-    if (src.length) {
-      const d = { ...docs };
-      for (const k of empty) if (!(Array.isArray(d[k]) && d[k].length)) d[k] = src.map((m) => ({ ...m }));
-      upd.docs = d;
-    }
-    setMany(upd);
-  };
+const FIELD_BY_KEY = Object.fromEntries(cfg.fields.map((x) => [x.key, x]));
+const isBlank = (v) => v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+// Пересчёт объёма в единицу шкалы (если выбрана другая единица); строка есть всегда — поля не сдвигаются
+function UnitConv({ f, form }) {
+  const u = rawStr(form[f.key + '_u']);
+  const x = (f.units || []).find((y) => y.value === u);
+  const v = pn(form[f.key]);
+  const base = f.units[0];
+  const txt = x && x.f !== 1 && v !== null ? `= ${fmtNum(v * x.f, v * x.f < 10 ? 3 : 1)} ${base.label} в шкале${x.note ? ' (' + x.note + ')' : ''}` : '';
+  return <div className="u-conv" title={txt}>{txt || '\u00a0'}</div>;
+}
+
+// «или суммой»: под процентом — поле суммы (и год, если нужен); программа сама переводит сумму в процент
+function PctAmount({ f, form, set }) {
+  const sp = f.pct;
+  const ad = FIELD_BY_KEY[sp.num];
+  if (!ad) return null;
+  const sd = sp.sel ? FIELD_BY_KEY[sp.sel] : null;
+  const amt = pn(form[sp.num]);
+  const raw = pctAutoRaw(form);
+  const den = pctDen(raw, sp.den);
+  const manual = pn(form[f.key]) !== null;
+  const v = amt !== null ? pctAutoValue(raw, f) : null;
+  const denTxt = den === null ? '' : sp.unit === 'сом' ? mlnSom(den) : fmtNum(den, Number.isInteger(den) ? 0 : 1) + (sp.unit && sp.unit !== 'сом' ? ' ' + sp.unit : '');
+  const onAmt = (val) => { set(sp.num, val); if (!isBlank(val) && ad.amt_of && pn(form[f.key]) !== null) set(f.key, null); };
+  const res = amt === null ? <span className="muted">процент посчитается сам</span>
+    : manual ? <span className="muted">процент введён вручную — сумма не используется</span>
+    : v === null ? <span className="warn-t">нет базы: {sp.den_text}</span>
+    : <>= <b>{fmtNum(v, 1)}%</b> от {sp.den_text}</>;
+  const tip = sp.label + (sp.unit ? ', ' + sp.unit : '') + '. Процент = сумма / ' + sp.den_text + (denTxt ? ' (' + denTxt + ')' : '') + '.';
   return (
-    <button className="btn sm" onClick={apply} title="Подставить первый указанный источник и его документы во все пустые поля «Источник» этого подфактора">
-      <Icon name="copy" size={14} />Один источник для всех ({empty.length})
-    </button>
+    <div className="pct-amt" title={tip}>
+      <div className="pct-amt-h">↳ или суммой: <span>{sp.label.charAt(0).toLowerCase() + sp.label.slice(1)}</span></div>
+      <div className="pct-amt-row">
+        <div className="pct-amt-in"><Field def={{ ...ad, label: sp.label, hint: '', imp: '' }} value={form[sp.num]} onChange={onAmt} bare
+          unitSel={ad.units ? { value: form[sp.num + '_u'], options: ad.units, onChange: (x) => set(sp.num + '_u', x || null) } : undefined} /></div>
+        {sd && <div className="pct-amt-in sel"><Field def={{ ...sd, hint: '', imp: '' }} value={form[sp.sel]} onChange={(x) => set(sp.sel, x)} bare /></div>}
+      </div>
+      <div className="pct-amt-r">{res}</div>
+    </div>
+  );
+}
+
+// Итог калькулятора режима работы (2.3.Г)
+function WorkTimeSummary({ form }) {
+  const wt = workTime(form);
+  if (!wt) return <div className="wt-sum muted">Выберите рабочую неделю — расчёт появится здесь.</div>;
+  if (wt.plan === null || wt.plan === undefined) return <div className="wt-sum"><span className="warn-t">{wt.note}</span></div>;
+  const ru = (iso) => iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '';
+  const ppr = pn(form.w23_ppr) || 0, ext = pn(form.w23_extra) || 0;
+  const manual = pn(form.i23_plan) !== null ? 'плановые рабочие часы введены вручную' : pn(form.i23_stop) !== null ? 'плановые остановки введены вручную' : null;
+  return (
+    <div className="wt-sum" id="wt-sum">
+      {wt.from && <div>Период: {ru(wt.from)}–{ru(wt.to)} ({wt.cal_days} дн.).</div>}
+      {wt.sched === 'custom'
+        ? <div>Рабочих дней по своему графику: <b>{fmtNum(wt.days_cal, 0)}</b>.</div>
+        : <div>Рабочих дней по календарю: <b>{fmtNum(wt.days_cal, 0)}</b>{wt.holidays ? <> (без {wt.holidays} праздничных)</> : null}{wt.season.length ? <>; сезонная остановка: {wt.season.map((m) => MONTH_SHORT[m - 1]).join(', ')} ({wt.season_days} дн.)</> : null}.</div>}
+      {(ppr > 0 || ext > 0) && <div>Минус остановка на плановый ремонт и техобслуживание {fmtNum(ppr, 0)} дн. и дополнительные нерабочие дни {fmtNum(ext, 0)} → <b>{fmtNum(wt.days, 0)}</b> дн.</div>}
+      <div>{fmtNum(wt.days, 0)} дн. × {fmtNum(wt.hpd, 1)} ч в сутки{wt.chg_hours > 0 ? <> − переналадки {fmtNum(wt.chg_hours, 0)} ч</> : null} = плановые рабочие часы <b>{fmtNum(wt.plan, 0)} ч</b>; плановые остановки <b>{fmtNum(wt.stop, 0)} ч</b>.</div>
+      {wt.over24 && <div className="warn-t">Смены × часы больше 24 — взято 24 часа в сутки.</div>}
+      {wt.note && <div className="warn-t">{wt.note}</div>}
+      {manual && <div className="muted">Расчёт не используется: {manual} (введённое вручную важнее расчёта).</div>}
+    </div>
   );
 }
 
@@ -327,15 +401,33 @@ function RowLabel({ r, n, locked }) {
 
 // ── Доли выручки по видам деятельности
 function Shares({ form, set, ctx, search }) {
-  const tot = cfg.segment_subs.reduce((a, c) => a + (parseNum(form['sh_' + c]) || 0), 0);
+  const raw = pctAutoRaw(form);
+  const tot = cfg.segment_subs.reduce((a, c) => a + (parseNum(raw['sh_' + c]) || 0), 0);
+  // ввод суммами (сом): доли считаются от суммы выручки по видам деятельности
+  const [byAmt, setByAmt] = useState(() => cfg.segment_subs.some((c) => parseNum(form['sh_' + c + '_amt']) !== null));
+  const amtDef = (c) => FIELDS['sh_' + c + '_amt'];
   return (
     <div>
+      <div className="seg-mode" role="group" aria-label="Как вводить доли">
+        <button type="button" className={'btn sm' + (!byAmt ? ' primary' : '')} onClick={() => setByAmt(false)}>Доли, %</button>
+        <button type="button" id="btn-shares-amt" className={'btn sm' + (byAmt ? ' primary' : '')} onClick={() => setByAmt(true)}>Суммами, сом</button>
+        <span className="small muted">{byAmt ? 'Введите выручку каждого вида деятельности — программа сама посчитает доли от их суммы.' : 'Можно ввести и суммами выручки — доли посчитаются сами.'}</span>
+      </div>
       <div className="shares">
         {cfg.segment_subs.map((c) => (
           <div key={c} className={'share-cell' + (ctx.segs.includes(c) ? ' on' : '')}>
             <span className="share-ic">{cfg.subsectors[c].icon}</span>
             <span className="share-name">{cfg.subsectors[c].name}</span>
-            <Field bare def={FIELDS['sh_' + c]} value={form['sh_' + c]} onChange={(v) => set('sh_' + c, v)} placeholder="0" highlight={matches(FIELDS['sh_' + c], search)} />
+            {byAmt && amtDef(c) ? (
+              <div className="share-amt">
+                <Field bare def={{ ...amtDef(c), hint: '' }} value={form['sh_' + c + '_amt']} placeholder="0"
+                  onChange={(v) => { set('sh_' + c + '_amt', v); if (!isBlank(v) && pn(form['sh_' + c]) !== null) set('sh_' + c, null); }} />
+                <span className="small muted">{pn(form['sh_' + c]) !== null ? `${fmtNum(pn(form['sh_' + c]), 1)}% (вручную)` : isNum(raw['sh_' + c]) ? `= ${fmtNum(raw['sh_' + c], 1)}%` : ''}</span>
+              </div>
+            ) : (
+              <Field bare def={FIELDS['sh_' + c]} value={form['sh_' + c]} placeholder={isNum(raw['sh_' + c]) && pn(form['sh_' + c]) === null ? fmtNum(raw['sh_' + c], 1) : '0'}
+                onChange={(v) => { set('sh_' + c, v); if (!isBlank(v) && pn(form['sh_' + c + '_amt']) !== null) set('sh_' + c + '_amt', null); }} highlight={matches(FIELDS['sh_' + c], search)} />
+            )}
           </div>
         ))}
       </div>
@@ -426,13 +518,12 @@ const equipExtra = (form) => {
 function Block1({ form, set, setMany, result, ctx, search }) {
   const vis = (f) => fieldVisible(ctx, f);
   const fieldsOf = (code) => cfg.fields.filter((f) => f.card === 'b1' && sfOfGroup(f.group) === code && vis(f));
-  const srcKeys = (code) => fieldsOf(code).filter((f) => f.type === 'source').map((f) => f.key);
   const s16 = result.sf['1.6'];
   return (
     <>
       <SfBox code="1.1" result={result} extra={<div className="calcline">Выручка последнего года из раздела «Финансовая отчётность»: <b>{isN(result.sf['1.1'].value) ? num(result.sf['1.1'].value, 0) + ' млн сом' : 'не введена'}</b>. Балл — линейная интерполяция между границами шкалы (вкладка «Шкалы и правила»).</div>} />
       {['1.2', '1.3', '1.4'].map((c) => (
-        <SfBox key={c} code={c} result={result} tools={<SourceFill keys={srcKeys(c)} form={form} setMany={setMany} />}>
+        <SfBox key={c} code={c} result={result}>
           <FieldList fields={fieldsOf(c)} form={form} set={set} search={search} />
           {c === '1.2' && result.sf['1.2'].note && <div className="capnote"><Icon name="warn" size={14} /> {result.sf['1.2'].note}</div>}
         </SfBox>
@@ -460,7 +551,6 @@ function Block2({ form, set, setMany, result, ctx, search }) {
   const vis = (f) => fieldVisible(ctx, f);
   const groups = groupsOf('b2');
   const fieldsG = (g) => cfg.fields.filter((f) => f.card === 'b2' && f.group === g && vis(f));
-  const srcKeysSf = (code) => cfg.fields.filter((f) => f.card === 'b2' && sfOfGroup(f.group) === code && f.type === 'source' && vis(f)).map((f) => f.key);
   const s22 = result.sf['2.2'];
   const gardenPart = (() => {
     const s = result.sf['2.1'];
@@ -470,7 +560,7 @@ function Block2({ form, set, setMany, result, ctx, search }) {
   })();
   return (
     <>
-      <SfBox code="2.1" result={result} tools={<SourceFill keys={srcKeysSf('2.1')} form={form} setMany={setMany} />}>
+      <SfBox code="2.1" result={result}>
         {groups.filter((g) => sfOfGroup(g) === '2.1').map((g) => {
           const fs = fieldsG(g);
           const tb = cfg.table_order.filter((t) => cfg.tables[t].group === g && (cfg.tables[t].when || []).every((w) => fieldVisible(ctx, { when: [w] })));
@@ -490,7 +580,7 @@ function Block2({ form, set, setMany, result, ctx, search }) {
         )}
         {ctx.crp && <div className="small muted">Однолетние и многолетние направления: доля многолетних {num(ctx.crp_p, 0)}% выручки. Если каждое направление даёт 15% и больше, балл 2.1 взвешивается по долям; иначе применяется вариант большего направления.</div>}
       </SfBox>
-      <SfBox code="2.2" result={result} tools={<SourceFill keys={srcKeysSf('2.2')} form={form} setMany={setMany} />}
+      <SfBox code="2.2" result={result}
         extra={<div className="calcline small">Защита: {(s22.g_points || []).map((p) => <span key={p.key} className={'chip ' + (p.ok ? 'green' : '')}>{POINT_LABELS[p.key]}</span>)}
           <div className="muted">Шкала сезонности: {ctx.g3 >= 1 ? 'первичное производство (сдвинута на 15 п.п.)' : ctx.g3 > 0 ? `смешанная (доля первичного производства ${num(ctx.g3 * 100, 0)}%)` : 'переработка'}.</div></div>}>
         {groups.filter((g) => sfOfGroup(g) === '2.2').map((g) => {
@@ -499,9 +589,40 @@ function Block2({ form, set, setMany, result, ctx, search }) {
           return <div key={g} className="group"><div className="group-t">{g.replace('2.2 Производственные риски: ', '')}</div><FieldList fields={fs} form={form} set={set} search={search} /></div>;
         })}
       </SfBox>
-      <SfBox code="2.3" result={result} tools={<SourceFill keys={srcKeysSf('2.3')} form={form} setMany={setMany} />}>
-        <FieldList fields={fieldsG(groups.find((g) => sfOfGroup(g) === '2.3'))} form={form} set={set} search={search} />
-        <TableEditor name="equip" form={form} set={set} ctx={ctx} rowExtra={equipExtra(form)} />
+      <SfBox code="2.3" result={result}>
+        {(() => {
+          // 2.3.А–В: стоимость, износ, обновление и перечень оборудования подтверждаются одним источником (ведомость ОС);
+          // 2.3.Г (простои) — отдельный блок со своим источником (журнал простоев, график плановых остановок)
+          const fs = fieldsG(groups.find((g) => sfOfGroup(g) === '2.3'));
+          const k = fs.findIndex((f) => f.key === 's23A');
+          if (k < 0) return <><FieldList fields={fs} form={form} set={set} search={search} /><TableEditor name="equip" form={form} set={set} ctx={ctx} rowExtra={equipExtra(form)} /></>;
+          const a = fs.slice(0, k + 1), rest = fs.slice(k + 1);
+          const n1 = numberFields(a).next;
+          return (
+            <>
+              <FieldList fields={a} form={form} set={set} search={search} />
+              <TableEditor name="equip" form={form} set={set} ctx={ctx} rowExtra={equipExtra(form)} />
+              {rest.length > 0 && (() => {
+                const calc = rest.filter((f) => f.key.startsWith('w23_'));
+                const down = rest.filter((f) => !f.key.startsWith('w23_'));
+                const n2 = numberFields(calc, n1).next;
+                return (
+                  <div className="group"><div className="group-t">Простои основного оборудования (2.3.Г)</div>
+                    {calc.length > 0 && (
+                      <div className="wt-box" id="wt-box">
+                        <div className="wt-t">Режим работы оборудования — калькулятор</div>
+                        <div className="small muted">Настройте график: программа сама посчитает рабочие дни по календарю Кыргызстана (выходные и праздники), плановые рабочие часы и плановые остановки и подставит их в поля ниже. Аварийные простои вводятся вручную.</div>
+                        <FieldList fields={calc} form={form} set={set} search={search} start={n1} />
+                        <WorkTimeSummary form={form} />
+                      </div>
+                    )}
+                    <FieldList fields={down} form={form} set={set} search={search} start={n2} />
+                  </div>
+                );
+              })()}
+            </>
+          );
+        })()}
       </SfBox>
     </>
   );
@@ -547,11 +668,10 @@ function Block4({ form, set, result, ctx, search }) {
 function Block5({ form, set, setMany, result, ctx, search }) {
   const groups = groupsOf('b5');
   const fieldsG = (g) => cfg.fields.filter((f) => f.card === 'b5' && f.group === g && fieldVisible(ctx, f));
-  const srcKeysSf = (code) => cfg.fields.filter((f) => f.card === 'b5' && sfOfGroup(f.group) === code && f.type === 'source').map((f) => f.key);
   const s52 = result.sf['5.2'], s53 = result.sf['5.3'];
   return (
     <>
-      <SfBox code="5.1" result={result} tools={<SourceFill keys={srcKeysSf('5.1')} form={form} setMany={setMany} />}
+      <SfBox code="5.1" result={result}
         extra={<div className="calcline small">Выплаты владельцам и чистая прибыль за 3 года берутся из таблицы «по годам». {result.sf['5.1'].equity_cut > 0 ? `Из капитала исключена переоценка насаждений ${mlnSom(result.sf['5.1'].equity_cut)}.` : ''}</div>}>
         <div className={'callout small' + (rawStr(form.org_form) ? '' : ' warn')} id="org-form-note">
           {ctx.org_form === 'osoo'
@@ -592,7 +712,7 @@ function Block6({ form, set, setMany, result, ctx, search }) {
       <SfBox code="6.2" result={result} extra={<div className="calcline">{result.sf['6.2'].note || <>Просрочено {isN(result.sf['6.2'].value) ? num(result.sf['6.2'].value, 1) + '%' : '—'} всей кредиторской задолженности ({mlnSom(result.sf['6.2'].total)}).</>}</div>}>
         <FieldList fields={fieldsG(groups.find((g) => sfOfGroup(g) === '6.2'))} form={form} set={set} search={search} />
       </SfBox>
-      <SfBox code="6.3" result={result} tools={<SourceFill keys={['s63A', 's63B', 's63V', 's63G']} form={form} setMany={setMany} />}>
+      <SfBox code="6.3" result={result}>
         <FieldList fields={fieldsG(groups.find((g) => sfOfGroup(g) === '6.3'))} form={form} set={set} search={search} />
       </SfBox>
     </>

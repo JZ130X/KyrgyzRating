@@ -6,6 +6,7 @@ import { groupPeriod } from './period.js';
 import { num, isN, ratingTone } from './format.js';
 import { mlnSom, fmtVal, subName, FIELDS } from './labels.js';
 import { FieldList } from './InputView.jsx';
+import { ScenarioBlock, scenarioSeries } from './charts.jsx';
 
 const ROLE_TEXT = {
   base: ['Влияет на базовый прогноз', 'прогноз 4.1–4.4 и прогнозная оценка'],
@@ -85,6 +86,7 @@ export default function ForecastView({ form, set, result, ctx }) {
     ['4.3 RCF / чистый долг', isN(fa.v43) ? fmtVal(fa.v43, '%') : fa.n43 || '—', isN(fs.v43) ? fmtVal(fs.v43, '%') : fs.n43 || '—', `баллы ${sc(fa.s43)} и ${sc(fs.s43)}`],
     ['4.4 Покрытие ликвидности', '—', isN(fc.liq.value) ? fmtVal(fc.liq.value, 'x') : fc.liq.note || '—', `балл ${sc(fc.liq.score)}; прогнозный по построению`],
   ] : [];
+  const scn = ok ? scenarioSeries(result, form) : null;
   const [hlEmpty, setHlEmpty] = useHlEmpty();
   const mainRef = useRef(null);
   return (
@@ -136,6 +138,12 @@ export default function ForecastView({ form, set, result, ctx }) {
       <aside className="work-side">
         {ok && (
           <div className="result-col">
+            {scn && (
+              <div className="card" id="scn-card"><div className="card-b">
+                <div className="eyebrow">Сценарии: EBITDA, млн сом</div>
+                <ScenarioBlock scn={scn} result={result} />
+              </div></div>
+            )}
             <div className="card"><div className="card-b">
               <div className="eyebrow">Прогноз по оценке</div>
               <div className="big-rating" style={{ fontSize: 26 }}>{result.outlook.label}</div>

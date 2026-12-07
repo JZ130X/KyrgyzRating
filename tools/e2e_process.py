@@ -79,20 +79,20 @@ async def main(url, server):
         await pg.set_input_files('input[data-doc-key="_general"]', XLS); await pg.wait_for_timeout(600)
         f1 = await form(pg)
         ok('Общий документ компании прикреплён', len(f1['docs'].get('_general', [])) == 1)
-        # «Один источник для всех» копирует и документы
-        await pg.fill('#f_s14B', ''); await pg.fill('#f_s14V', ''); await pg.fill('#f_s14G', ''); await pg.wait_for_timeout(100)
+        # один источник на подфактор: в 1.4 одно поле «Источник» (без повторов для 1.4.Б–Г)
+        ok('В 1.4 одно поле «Источник» на все индикаторы', await pg.locator('#f_s14A').count() == 1 and await pg.locator('#f_s14B, #f_s14V, #f_s14G').count() == 0)
+        ok('Кнопки «Один источник для всех» больше нет', await pg.locator('button:has-text("Один источник для всех")').count() == 0)
+        await pg.fill('#f_s14A', ''); await pg.wait_for_timeout(100)
         await pg.set_input_files('input[data-doc-key="s14A"]', PDF); await pg.wait_for_timeout(600)
-        btn = pg.locator('#sf-1\\.4 button:has-text("Один источник для всех")')
-        if await btn.count():
-            await btn.click(); await pg.wait_for_timeout(200)
         f1 = await form(pg)
-        ok('«Один источник для всех» копирует и документ', all(f1['docs'].get(k) for k in ('s14B', 's14V', 's14G')), list(f1['docs']))
+        ok('Документ прикреплён к общему источнику 1.4', len(f1['docs'].get('s14A', [])) >= 1, list(f1['docs']))
         # открепление
-        await pg.click('.field:has(#f_s14G) .src-count'); await pg.wait_for_timeout(150)
-        await pg.locator('.field:has(#f_s14G) .doc-chip:has-text("Письмо") .doc-x').last.click(); await pg.wait_for_timeout(200)
+        await pg.click('.field:has(#f_s14A) .src-count'); await pg.wait_for_timeout(150)
+        await pg.locator('.field:has(#f_s14A) .doc-chip:has-text("Письмо") .doc-x').last.click(); await pg.wait_for_timeout(200)
         f1 = await form(pg)
-        ok('Файл откреплён → «!» у источника снова красный', await pg.locator('.field:has(#f_s14G) .imp-mark[data-imp="need"]').count() == 1)
-        ok('Открепление убирает файл из поля', len(f1['docs'].get('s14G', [])) == 0 and 's14G' not in f1['docs'], list(f1['docs']))
+        ok('Файл откреплён → «!» у источника снова красный', await pg.locator('.field:has(#f_s14A) .imp-mark[data-imp="need"]').count() == 1)
+        ok('Открепление убирает файл из поля', len(f1['docs'].get('s14A', [])) == 0 and 's14A' not in f1['docs'], list(f1['docs']))
+        await pg.set_input_files('input[data-doc-key="s14A"]', PDF); await pg.wait_for_timeout(600)
         # открыть PDF в новой вкладке
         async with ctx.expect_page() as newp:
             await pg.click('.field:has(#f_s12) .src-count'); await pg.wait_for_timeout(150)

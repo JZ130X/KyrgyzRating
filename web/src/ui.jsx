@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, createContext, useContext } from 'react';
-import { parseNum } from './engine.js';
+import { parseNum, parseMonths, MONTH_SHORT } from './engine.js';
 import { catTone, isN } from './format.js';
 import { fmtSize } from './docstore.js';
 import { periodText } from './period.js';
@@ -108,7 +108,6 @@ export function LabelText({ def, num, refNote, imp }) {
         <span className="lbl-main">{main}{def.per && <PeriodChip code={def.per} />}</span>
         {(note || refNote) && <span className="lbl-note">{[note, refNote].filter(Boolean).join(' · ')}</span>}
         {def.auto && def.auto.short && <span className="lbl-note auto-t">{def.auto.short}</span>}
-        {def.suggest && def.suggest.short && <span className={'lbl-note ' + (def.suggest.calc ? 'auto-t' : 'sugg-t')}>{def.suggest.short}</span>}
         {def.lim && <span className="lbl-lim">{def.lim}</span>}
       </span>
       {def.imp && <span className={'imp-mark' + (imp && imp.ok ? ' ok' : '')} data-imp={imp && imp.ok ? 'ok' : 'need'} title={(imp && imp.text ? imp.text + '\n' : '') + 'Важно для итога: ' + def.imp}>!</span>}
@@ -148,7 +147,7 @@ export function DocChips({ k, list }) {
           <span key={m.id} className={'doc-chip' + (miss ? ' miss' : '')} title={miss ? 'Файл не найден в хранилище документов этого компьютера' : `${m.name} · ${fmtSize(m.size || 0)} · добавлен ${m.added || ''}`}>
             <button type="button" className="doc-open" onClick={() => docs.open(m)}><Icon name={miss ? 'warn' : 'doc'} size={13} /><span className="nm">{m.name}</span></button>
             <span className="sz">{fmtSize(m.size || 0)}</span>
-            {!docs.readOnly && <button type="button" className="doc-x" onClick={() => docs.remove(k, m.id)} aria-label={'Открепить ' + m.name} title="Открепить документ">×</button>}
+            {!docs.readOnly && <button type="button" className="doc-x" onClick={() => docs.remove(k, m.id, m.line || 0)} aria-label={'Открепить ' + m.name} title="Открепить документ">×</button>}
           </span>
         );
       })}
@@ -157,6 +156,16 @@ export function DocChips({ k, list }) {
 }
 
 // Счётчик прикреплённых документов: по нажатию — список файлов поверх формы (высота поля не меняется)
+// строки поля «Источник» (несколько документов-источников в одном поле)
+export function srcLines(v) {
+  const t = v === null || v === undefined ? '' : String(v);
+  const ls = t.split('\n');
+  return ls.length ? ls : [''];
+}
+export function srcText(v) {
+  return (v === null || v === undefined ? '' : String(v)).split('\n').map((x) => x.trim()).filter(Boolean).join('; ');
+}
+
 export function DocsPop({ k, list }) {
   const docs = useContext(DocsContext);
   const [open, setOpen] = useState(false);
@@ -173,24 +182,24 @@ export function DocsPop({ k, list }) {
   );
 }
 
-export function AttachButton({ k, label, children, className = 'clip-btn', title }) {
+export function AttachButton({ k, label, children, className = 'clip-btn', title, line }) {
   const docs = useContext(DocsContext);
   const ref = useRef(null);
   if (!docs || docs.readOnly) return null;
   const busy = docs.busy === k;
   return (
     <>
-      <button type="button" className={className + (busy ? ' busy' : '')} title={title || 'Прикрепить документ: PDF, скан, Excel, Word'} aria-label={'Прикрепить документ: ' + label}
+      <button type="button" className={className + (busy ? ' busy' : '')} title={title || 'Прикрепить документы: PDF, скан, Excel, Word — можно выбрать несколько файлов сразу'} aria-label={'Прикрепить документ: ' + label}
         onClick={() => ref.current && ref.current.click()} disabled={busy}><Icon name="clip" size={15} />{children}</button>
-      <input ref={ref} type="file" multiple style={{ display: 'none' }} data-doc-key={k} onChange={(e) => { const f = Array.from(e.target.files || []); e.target.value = ''; if (f.length) docs.attach(k, f); }} />
+      <input ref={ref} type="file" multiple style={{ display: 'none' }} data-doc-key={k} data-doc-line={line || 0} onChange={(e) => { const f = Array.from(e.target.files || []); e.target.value = ''; if (f.length) docs.attach(k, f, line || 0); }} />
     </>
   );
 }
 
-const dropProps = (docs, k) => (docs && !docs.readOnly ? {
+const dropProps = (docs, k, line = 0) => (docs && !docs.readOnly ? {
   onDragOver: (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { e.preventDefault(); e.currentTarget.classList.add('drop'); } },
   onDragLeave: (e) => e.currentTarget.classList.remove('drop'),
-  onDrop: (e) => { e.currentTarget.classList.remove('drop'); const f = Array.from((e.dataTransfer && e.dataTransfer.files) || []); if (f.length) { e.preventDefault(); docs.attach(k, f); } },
+  onDrop: (e) => { e.currentTarget.classList.remove('drop'); const f = Array.from((e.dataTransfer && e.dataTransfer.files) || []); if (f.length) { e.preventDefault(); docs.attach(k, f, line); } },
 } : {});
 
 export function DocsPanel({ k, hint }) {
@@ -208,7 +217,7 @@ export function DocsPanel({ k, hint }) {
   );
 }
 
-export function Field({ def: def0, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn, num, refNote, scale, locked }) {
+export function Field({ def: def0, value, onChange, extra, highlight, className = '', bare, inputId, noUnit, placeholder, warn, num, refNote, scale, locked, below, unitSel }) {
   // locked — причина, по которой поле не нужно для расчёта при выбранном подсекторе: поле недоступно для ввода
   const def = locked ? { ...def0, imp: '', lim: '', calc: '', hint: '🔒 ' + locked + (def0.hint ? ' ' + def0.hint : '') } : def0;
   const docs = useContext(DocsContext);
@@ -220,7 +229,7 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
   const money = isMoney(def);
   const id = inputId || 'f_' + def.key;
   const unit = noUnit ? '' : def.unit;
-  const filled = value !== null && value !== undefined && value !== '' && value !== false;
+  const filled = value !== null && value !== undefined && value !== '' && value !== false && !(def.type === 'source' && typeof value === 'string' && value.trim() === '');
   const invalid = isNumT && typeof value === 'string' && value.trim() !== '' && parseNum(value) === null;
   // «!» у поля «Источник»: зелёный, когда файл прикреплён и источник записан — введённые аналитиком данные учитываются в расчёте
   const nDocs = def.type === 'source' && docs && docs.docs && Array.isArray(docs.docs[def.key]) ? docs.docs[def.key].length : 0;
@@ -248,7 +257,7 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
     control = (
       <div className="inp-wrap">
         <input id={id} className="inp num filled auto" readOnly value={fmtInput(def.auto.value, money)} title={def.auto.note}
-          style={unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined} />
+          style={unitSel ? { paddingRight: 80 } : unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined} />
         {unit && <span className="unit">{unit}</span>}
       </div>
     );
@@ -260,14 +269,21 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
     const sgCls = showCalc ? ' sugg-calc' : '';
     control = (
       <div className="inp-wrap">
+        {/* пометка «авто» / «подсказка» — на рамке поля, чтобы поля не сдвигались, когда она появляется */}
+        {sg && sg.short && <span className={'inp-tag ' + (sg.calc ? 'auto' : 'sugg')} title={sg.note}>{sg.short}</span>}
         {sg && !sg.calc && !focus && <button type="button" className="sugg-btn" title={sg.note} onMouseDown={(e) => e.preventDefault()} onClick={() => onChange(sg.value)}>↵ {fmtInput(sg.value, money)}</button>}
         <input id={id} title={sg ? sg.note : undefined} className={'inp num' + (filled ? ' filled' : '') + (sg && sg.calc ? '' : emptyCls) + sgCls + (invalid ? ' err' : '')}
-          style={unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined}
+          style={unitSel ? { paddingRight: 80 } : unit ? { paddingRight: 16 + unit.length * 6.6 } : undefined} aria-label={bare ? def.label : undefined}
           inputMode="decimal" autoComplete="off" placeholder={sg && !sg.calc ? '' : placeholder ?? (def.placeholder || 'введите число')} value={shown}
           onFocus={() => { setFocus(true); setText(fmtInput(value, money)); }}
           onChange={(e) => { setText(e.target.value); onChange(e.target.value); }}
           onBlur={() => { setFocus(false); const x = parseNum(text); if (x !== null) onChange(x); else if (text.trim() === '') onChange(null); }} />
-        {unit && <span className="unit">{unit}</span>}
+        {unitSel ? (
+          <select className="usel" aria-label="Единица измерения" title="Единица измерения: программа переведёт в единицу шкалы" value={unitSel.options.some((o) => o.value === unitSel.value) ? unitSel.value : unitSel.options[0].value}
+            onChange={(e) => unitSel.onChange(e.target.value === unitSel.options[0].value ? null : e.target.value)}>
+            {unitSel.options.map((o) => <option key={o.value} value={o.value} title={o.note || undefined}>{o.label}</option>)}
+          </select>
+        ) : unit && <span className="unit">{unit}</span>}
       </div>
     );
   } else if (def.type === 'text' || def.type === 'source' || def.type === 'date') {
@@ -276,13 +292,42 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
     control = <input id={id} className={'inp' + (filled ? ' filled' : '') + emptyCls + (badDate || warn ? ' err' : '') + (def.type === 'source' ? ' src-inp' : '')} placeholder={ph} value={value ?? ''}
       aria-label={bare ? def.label : undefined} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />;
     if (def.type === 'source' && docs) {
+      // несколько источников: каждая строка — свой документ (название, №, дата) и свои файлы; в данных — строки через перевод строки
       const list = (docs.docs && docs.docs[def.key]) || [];
+      const lines = srcLines(value);
+      const setLine = (i, t) => { const nx = [...lines]; nx[i] = t; onChange(nx.join('\n')); };
+      const addLine = () => { onChange([...lines, ''].join('\n')); setTimeout(() => { const el = document.getElementById(id + '__' + lines.length); if (el) el.focus(); }, 30); };
+      const delLine = (i) => { docs.dropLine && docs.dropLine(def.key, i); const nx = lines.filter((_, j) => j !== i); onChange(nx.join('\n')); };
+      const lineDocs = (i) => list.filter((m) => (m.line || 0) === i || (i === lines.length - 1 && (m.line || 0) >= lines.length));
       control = (
-        <div className="src-wrap" {...dropProps(docs, def.key)}>
-          <div className={'src-row' + (docs.readOnly ? '' : ' has-clip') + (list.length ? ' has-docs' : '')}>{control}<AttachButton k={def.key} label={def.label} /><DocsPop k={def.key} list={list} /></div>
+        <div className="src-wrap" {...dropProps(docs, def.key, lines.length - 1)}>
+          {lines.map((ln, i) => {
+            const ld = lineDocs(i);
+            const lid = i === 0 ? id : id + '__' + i;
+            return (
+              <div key={i} className={'src-row' + (docs.readOnly ? '' : ' has-clip') + (ld.length ? ' has-docs' : '') + (lines.length > 1 ? ' multi' : '')}>
+                <input id={lid} className={'inp src-inp' + (ln.trim() ? ' filled' : '') + (i === 0 ? emptyCls : '')} placeholder={i === 0 ? ph : 'ещё документ: название, №, дата'} value={ln}
+                  aria-label={def.label + (i ? ` (источник ${i + 1})` : '')} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => setLine(i, e.target.value)} readOnly={docs.readOnly} />
+                <AttachButton k={def.key} label={def.label} line={i} /><DocsPop k={def.key} list={ld} />
+                {lines.length > 1 && !docs.readOnly && <button type="button" className="src-del" title="Убрать этот источник (его файлы открепятся)" aria-label={'Убрать источник ' + (i + 1)} onClick={() => delLine(i)}>×</button>}
+              </div>
+            );
+          })}
+          {!docs.readOnly && <button type="button" className="src-add" onClick={addLine} title="Добавить ещё один документ-источник со своими файлами">+ Добавить источник</button>}
         </div>
       );
     }
+  } else if (def.type === 'months') {
+    // месяцы (например, сезонной остановки): 12 переключателей; значение — «6,7,8»
+    const sel = parseMonths(value);
+    const toggle = (m) => { const nx = sel.includes(m) ? sel.filter((x) => x !== m) : [...sel, m].sort((x, y) => x - y); onChange(nx.length ? nx.join(',') : null); };
+    control = (
+      <div id={id} className="months-pick" role="group" aria-label={def.label} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
+        {MONTH_SHORT.map((nm, i) => (
+          <button key={i} type="button" className={'mchip' + (sel.includes(i + 1) ? ' on' : '')} aria-pressed={sel.includes(i + 1)} onClick={() => toggle(i + 1)}>{nm}</button>
+        ))}
+      </div>
+    );
   } else if (def.type === 'select') {
     const opts = def.options || [];
     const cur = value === null || value === undefined ? '' : String(value);
@@ -316,6 +361,7 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
     <div className={'field ' + className + (def.parent ? ' child' : '') + (def.imp ? ' is-imp' : '') + (highlight ? ' hl-search' : '')} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <label htmlFor={id} className="lbl"><LabelText def={def} num={num} refNote={refNote} imp={imp} /></label>
       {control}
+      {below}
       {showHint && <HintBox def={def} extra={extra} refNote={refNote} scale={scale} imp={imp} />}
     </div>
   );

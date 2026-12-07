@@ -218,7 +218,7 @@ export async function readAnketa(buffer) {
       if (typeof rev0 === 'number' && rev0 > 0 && Math.abs(total - rev0) / rev0 > 0.01) {
         warnings.push(`${cap(B.where)}: сумма продаж по покупателям (${Math.round(total).toLocaleString('ru-RU')}) отличается от выручки последнего года (${Math.round(rev0).toLocaleString('ru-RU')}) больше чем на 1% — доли посчитаны от суммы таблицы.`);
       }
-      for (const s of ['s14A', 's14B', 's14V', 's14G']) addDoc(s, B.doc, B.where);
+      addDoc('s14A', B.doc, B.where);
     }
   }
   // ── продажи по продукции → 1.3.А, 1.3.Б, сегменты 1.5
@@ -248,7 +248,7 @@ export async function readAnketa(buffer) {
       if (typeof rev0 === 'number' && rev0 > 0 && Math.abs(total - rev0) / rev0 > 0.01) {
         warnings.push(`${cap(P.where)}: сумма продаж по продукции (${Math.round(total).toLocaleString('ru-RU')}) отличается от выручки последнего года (${Math.round(rev0).toLocaleString('ru-RU')}) больше чем на 1%.`);
       }
-      for (const s of ['s13A', 's13B', 's15']) addDoc(s, P.doc, P.where);
+      for (const s of ['s13A', 's15']) addDoc(s, P.doc, P.where);
     }
   }
   // ── источники: только из графы «Документ»; значение без документа не учитывается в расчёте

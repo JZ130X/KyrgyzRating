@@ -93,7 +93,7 @@ def fill(form, inputs, path, buyers=None, products=None):
                             v = 'да' if v else 'нет'
                         ws.cell(row=r0 + i, column=c0 + j, value=v)
                 if doc:
-                    sk = {'loans': 's_loans', 'gardens': 's21g', 'equip': 's23V', 'restr': None, 'buyers': 's14A', 'products': 's13A'}.get(key)
+                    sk = {'loans': 's_loans', 'gardens': 's21g', 'equip': 's23A', 'restr': None, 'buyers': 's14A', 'products': 's13A'}.get(key)
                     ws[doc] = inputs.get(sk) or 'Реестр продаж за 2025 г.'
     wb.save(path)
     return put

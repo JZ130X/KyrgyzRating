@@ -455,7 +455,84 @@ export function periodChecks(ctx) {
   if (bd !== null && ev !== null && dateGt(bd, ev)) w.push(`Дата баланса ${dmy(bd)} позже даты оценки ${dmy(ev)}.`);
 }
 
+// ── Процент из суммы (поля с атрибутом pct): пустой процент считается из введённой суммы и базы; введённый вручную процент важнее
+export function pctDen(r, d) {
+  const t = d.t;
+  if (t === 'rev') return parseNum(r.rev_0);
+  if (t === 'rev_sel') {
+    let y = parseNum(r[d.sel]);
+    y = y !== null && y === Math.trunc(y) && y >= 0 && y <= 4 ? y : 0;
+    return parseNum(r['rev_' + y]);
+  }
+  if (t === 'field') return parseNum(r[d.key]);
+  if (t === 'diff') {
+    const a = parseNum(r[d.a]);
+    if (a === null) return null;
+    const b = parseNum(r[d.b]);
+    return a - (b !== null ? b : 0);
+  }
+  if (t === 'sum') {
+    const vals = d.keys.map((k) => parseNum(r[k])).filter((v) => v !== null);
+    if (!vals.length) return null;
+    let s = 0;
+    for (const v of vals) s += v;
+    return s;
+  }
+  if (t === 'pct_of') {
+    const a = parseNum(r[d.amt]);
+    if (a !== null) return a;
+    const p = parseNum(r[d.pct]), rv = parseNum(r.rev_0);
+    return p !== null && rv !== null ? (rv * p) / 100.0 : null;
+  }
+  if (t === 'bp') {
+    const a = parseNum(r.bp_rev);
+    if (a !== null) return a;
+    const g = parseNum(r.bp_growth), rv = parseNum(r.rev_0);
+    return g !== null && rv !== null ? rv * (1 + g / 100.0) : null;
+  }
+  return null;
+}
+export function pctAutoValue(r, f) {
+  const sp = f.pct;
+  const num = parseNum(r[sp.num]);
+  if (num === null || num < 0) return null;
+  const den = pctDen(r, sp.den);
+  if (den === null || den <= 0) return null;
+  if (sp.how === 'absdiff') return (Math.abs(den - num) / den) * 100.0;
+  if (sp.how === 'growth') return (num / den - 1) * 100.0;
+  return (num / den) * 100.0;
+}
+// Множитель перевода в единицу шкалы по выбранной единице (поле «<ключ>_u»); не выбрано или неизвестно — 1
+export function unitFactor(raw, f) {
+  const u = rawStr(raw[f.key + '_u']);
+  for (const x of f.units || []) if (x.value === u) return x.f;
+  return 1;
+}
+// Копия входных данных: объёмы переведены в единицу шкалы, пустые проценты посчитаны из сумм
+export function pctAutoRaw(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  let r = null;
+  for (const f of C.fields) {
+    if (!f.units) continue;
+    const k = unitFactor(raw, f);
+    const v = parseNum(raw[f.key]);
+    if (k === 1 || v === null) continue;
+    if (r === null) r = { ...raw };
+    r[f.key] = v * k;
+  }
+  for (const f of C.fields) {
+    if (!f.pct) continue;
+    const src = r !== null ? r : raw;
+    if (parseNum(src[f.key]) !== null) continue;
+    const v = pctAutoValue(src, f);
+    if (v === null) continue;
+    if (r === null) r = { ...raw };
+    r[f.key] = v;
+  }
+  return r !== null ? r : raw;
+}
 export function buildCtx(raw, settings, haircut = null) {
+  raw = pctAutoRaw(raw);
   const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   const ctx = { raw: r, settings, errors: [], warnings: [], haircut };
   // организационно-правовая форма: «osoo» — ОсОО; пусто или «oao» — акционерное общество (как в прежних записях)
@@ -715,6 +792,8 @@ export function condOk(ctx, token) {
     case 'annual': return ctx.annual;
     case 'reval': return gbool(ctx, 'f23_reval');
     case 'noreval': return !gbool(ctx, 'f23_reval');
+    case 'w23custom': return rawStr(ctx.raw.w23_sched) === 'custom';
+    case 'w23cal': return ['d5', 'd6', 'd7'].includes(rawStr(ctx.raw.w23_sched));
     case 'osoo': return ctx.org_form === 'osoo';
     case 'oao': return ctx.org_form !== 'osoo';
     case 'group': return gbool(ctx, 'in_group');
@@ -786,7 +865,36 @@ function applyCap(res, level, name, text, exact = false) {
   } else res.caps.push({ name, text, level, inactive: true });
 }
 
-const srcOk = (ctx, key) => textOk(gstr(ctx, key));
+// Один источник на подфактор: прежние отдельные поля «Источник» (файлы старых версий) засчитываются в общий
+export const SRC_LEGACY = C.src_legacy || {};
+const srcOk = (ctx, key) => textOk(gstr(ctx, key)) || (SRC_LEGACY[key] || []).some((k) => textOk(gstr(ctx, k)));
+// Перенос текстов и документов из прежних полей «Источник» в общее поле подфактора (при открытии старых файлов)
+export function migrateSources(form) {
+  if (!form || typeof form !== 'object') return form;
+  let out = null;
+  for (const [key, olds] of Object.entries(SRC_LEGACY)) {
+    const has = olds.filter((k) => k in form || (form.docs && typeof form.docs === 'object' && k in form.docs));
+    if (!has.length) continue;
+    if (!out) out = { ...form, docs: form.docs && typeof form.docs === 'object' ? { ...form.docs } : form.docs };
+    const texts = [out[key], ...has.map((k) => out[k])].map((t) => (typeof t === 'string' ? t.trim() : '')).filter((t) => t !== '');
+    const uniq = texts.filter((t, i) => texts.indexOf(t) === i);
+    if (uniq.length) out[key] = uniq.join('; ');
+    if (out.docs && typeof out.docs === 'object') {
+      const list = Array.isArray(out.docs[key]) ? out.docs[key].slice() : [];
+      const seen = new Set(list.map((d) => (d && (d.hash || d.id || d.name)) || ''));
+      for (const k of has) {
+        for (const d of Array.isArray(out.docs[k]) ? out.docs[k] : []) {
+          const id = (d && (d.hash || d.id || d.name)) || '';
+          if (!seen.has(id)) { seen.add(id); list.push(d); }
+        }
+        delete out.docs[k];
+      }
+      if (list.length) out.docs[key] = list;
+    }
+    for (const k of has) delete out[k];
+  }
+  return out || form;
+}
 
 function quantResult(code, metric, value, bounds, dir, opt = {}) {
   const strict = !!opt.strict;
@@ -869,13 +977,13 @@ function sf12(ctx) {
   return res;
 }
 function sf13(ctx) {
-  const inds = [indEval('1.3.А', parseNum(ctx.raw.i13A), srcOk(ctx, 's13A')), indEval('1.3.Б', parseNum(ctx.raw.i13B), srcOk(ctx, 's13B'))];
+  const inds = [indEval('1.3.А', parseNum(ctx.raw.i13A), srcOk(ctx, 's13A')), indEval('1.3.Б', parseNum(ctx.raw.i13B), srcOk(ctx, 's13A'))];
   const res = metricScore(inds);
   res.indicators = inds;
   return res;
 }
 function sf14(ctx) {
-  const g = indEval('1.4.Г', parseNum(ctx.raw.i14G), srcOk(ctx, 's14G'));
+  const g = indEval('1.4.Г', parseNum(ctx.raw.i14G), srcOk(ctx, 's14A'));
   const top = parseNum(ctx.raw.i14G_top);
   if (!g.missing && top !== null && top > 70) {
     const i = CATS.indexOf(g.cat);
@@ -885,8 +993,8 @@ function sf14(ctx) {
       g.note = 'Более 70% экспорта в одну страну — на одну категорию ниже';
     }
   }
-  const inds = [indEval('1.4.А', parseNum(ctx.raw.i14A), srcOk(ctx, 's14A')), indEval('1.4.Б', parseNum(ctx.raw.i14B), srcOk(ctx, 's14B')),
-    indEval('1.4.В', parseNum(ctx.raw.i14V), srcOk(ctx, 's14V')), g];
+  const inds = [indEval('1.4.А', parseNum(ctx.raw.i14A), srcOk(ctx, 's14A')), indEval('1.4.Б', parseNum(ctx.raw.i14B), srcOk(ctx, 's14A')),
+    indEval('1.4.В', parseNum(ctx.raw.i14V), srcOk(ctx, 's14A')), g];
   const res = metricScore(inds);
   res.indicators = inds;
   return res;
@@ -1136,15 +1244,15 @@ function sf21g(ctx, c) {
     const pts = keys.filter((k) => gbool(ctx, k)).length;
     return indEval('2.1.Г*', pts, srcOk(ctx, 's21G_' + c));
   }
-  return indEval('2.1.Г', parseNum(ctx.raw['i21G_' + c]), srcOk(ctx, 's21G_' + c));
+  return indEval('2.1.Г', parseNum(ctx.raw['i21G_' + c]), srcOk(ctx, 's21A_' + c));
 }
 function sf21sub(ctx, c) {
   const need = gnum(ctx, 'r21_need_' + c), own = gnum(ctx, 'r21_own_' + c), con = gnum(ctx, 'r21_contr_' + c);
   let a = null;
   if (need !== null && need > 0 && (own !== null || con !== null)) a = ((nz(own) + 0.5 * nz(con)) / need) * 100;
   const inds = [indEval('2.1.А', a, srcOk(ctx, 's21A_' + c)),
-    indEval('2.1.Б', parseNum(ctx.raw['i21B_' + c]), srcOk(ctx, 's21B_' + c), { na: b21na(ctx, c) }),
-    indEval('2.1.В', parseNum(ctx.raw['i21V_' + c]), srcOk(ctx, 's21V_' + c)),
+    indEval('2.1.Б', parseNum(ctx.raw['i21B_' + c]), srcOk(ctx, 's21A_' + c), { na: b21na(ctx, c) }),
+    indEval('2.1.В', parseNum(ctx.raw['i21V_' + c]), srcOk(ctx, 's21A_' + c)),
     sf21g(ctx, c)];
   const res = metricScore(inds);
   res.indicators = inds;
@@ -1157,7 +1265,7 @@ function sf21crpAnnual(ctx) {
   const sec = gnum(ctx, 'crp_area_secure');
   const a = sec !== null && area > 0 ? (sec / area) * 100 : null;
   const inds = [indEval('2.1.А′', a, srcOk(ctx, 's21Ap')), indEval('2.1.Б′', parseNum(ctx.raw.i21Bp), srcOk(ctx, 's21Bp')),
-    indEval('2.1.В′', parseNum(ctx.raw.i21Vp), srcOk(ctx, 's21Vp')), indEval('2.1.Г′', parseNum(ctx.raw.i21Gp), srcOk(ctx, 's21Gp'))];
+    indEval('2.1.В′', parseNum(ctx.raw.i21Vp), srcOk(ctx, 's21Bp')), indEval('2.1.Г′', parseNum(ctx.raw.i21Gp), srcOk(ctx, 's21Bp'))];
   const res = metricScore(inds);
   res.indicators = inds;
   res.label = 'Однолетние культуры (2.1.1)';
@@ -1269,6 +1377,142 @@ export function equipmentAge(ctx) {
   }
   return [w > 0 ? s / w : null, chosen];
 }
+// Плановые рабочие часы для 2.3.Г: введённые или 8 760 − плановые остановки (сезонная остановка, ППР, переналадка, нерабочие смены)
+export const YEAR_HOURS = 8760;
+// ── Калькулятор рабочего времени оборудования (2.3.Г): график, смены, праздники КР, сезонная остановка, ремонты, переналадки
+// С 2025 г. — новый Трудовой кодекс (без переносов); до 2024 г. — прежний перечень с переносом выходного на следующий рабочий день
+const HOL_NEW = [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [3, 8], [3, 21], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9], [8, 31]];
+const HOL_OLD = [[1, 1], [1, 7], [2, 23], [3, 8], [3, 21], [4, 7], [5, 1], [5, 5], [5, 9], [8, 31], [11, 7], [11, 8]];
+export const HOL_AIT = { 2020: [[5, 24], [7, 31]], 2021: [[5, 13], [7, 20]], 2022: [[5, 2], [7, 9]], 2023: [[4, 21], [6, 28]], 2024: [[4, 10], [6, 16]],
+  2025: [[3, 30], [6, 6]], 2026: [[3, 20], [5, 27]], 2027: [[3, 10], [5, 17]] };
+const WORK_SCHED = { d5: 5, d6: 6, d7: 7 };
+const MONTHS_RU = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
+export const MONTH_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+export function parseMonths(v) {
+  const items = Array.isArray(v) ? v : rawStr(v).toLowerCase().split(/[\s,;]+/);
+  const out = [];
+  for (let it of items) {
+    it = String(it).trim().toLowerCase().replace(/\.+$/, '');
+    if (it === '') continue;
+    let n = null;
+    if (/^\d{1,2}$/.test(it)) n = parseInt(it, 10);
+    else {
+      for (let i = 11; i >= 0; i--) {
+        if (it.startsWith(MONTHS_RU[i]) && (i !== 4 || ['май', 'мая', 'мае'].includes(it))) { n = i + 1; break; }
+      }
+    }
+    if (n !== null && n >= 1 && n <= 12 && !out.includes(n)) out.push(n);
+  }
+  return out.sort((x, y) => x - y);
+}
+const _p2 = (n) => String(n).padStart(2, '0');
+function _mdays(y, m) { return m === 2 ? ((y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28) : ([4, 6, 9, 11].includes(m) ? 30 : 31); }
+function _dateIso(s) {
+  const m = /^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{4})$/.exec(rawStr(s));
+  if (!m) return null;
+  const d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+  if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > _mdays(y, mo)) return null;
+  return `${String(y).padStart(4, '0')}-${_p2(mo)}-${_p2(d)}`;
+}
+const _dno = (iso) => Math.round(Date.UTC(parseInt(iso.slice(0, 4), 10), parseInt(iso.slice(5, 7), 10) - 1, parseInt(iso.slice(8, 10), 10)) / 86400000);
+const _dnoYmd = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 86400000);
+function _wtPeriod(raw) {
+  const bal = _dateIso(raw.bal_date);
+  const ry = parseNum(raw.report_year);
+  const fy = rawStr(raw.fy_type) || 'year';
+  let end = bal;
+  if (end === null && ry !== null && ry >= 1990 && ry <= 2100 && (fy === 'year' || fy === '')) end = `${String(Math.trunc(ry)).padStart(4, '0')}-12-31`;
+  if (end === null) return [null, null];
+  // 12 месяцев до даты баланса; последний день месяца остаётся последним (как в period.js)
+  const y = parseInt(end.slice(0, 4), 10), m = parseInt(end.slice(5, 7), 10), d = parseInt(end.slice(8, 10), 10);
+  const t = y * 12 + (m - 1) - 12;
+  const y2 = Math.floor(t / 12), m2 = (t % 12) + 1;
+  const d2 = d === _mdays(y, m) ? _mdays(y2, m2) : Math.min(d, _mdays(y2, m2));
+  return [_dnoYmd(y2, m2, d2) + 1, _dno(end)];
+}
+const _isoOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+const _wday = (n) => { const w = new Date(n * 86400000).getUTCDay(); return w === 0 ? 7 : w; };
+export function kgHolidays(year, workdays) {
+  const hol = new Set();
+  const base = year >= 2025 ? HOL_NEW : HOL_OLD;
+  for (const [m, d] of base.concat(HOL_AIT[year] || [])) hol.add(_dnoYmd(year, m, d));
+  if (year < 2025 && workdays < 7) {
+    const extra = new Set();
+    for (const h of [...hol].sort((a, b) => a - b)) {
+      if (_wday(h) > workdays) {
+        let x = h + 1;
+        while (_wday(x) > workdays || hol.has(x) || extra.has(x)) x += 1;
+        extra.add(x);
+      }
+    }
+    for (const x of extra) hol.add(x);
+  }
+  return hol;
+}
+export function workTime(raw) {
+  const sched = rawStr(raw.w23_sched);
+  let shifts = parseNum(raw.w23_shifts), hours = parseNum(raw.w23_hours);
+  if (!['d5', 'd6', 'd7', 'custom'].includes(sched)) return null;
+  // не заполнено — одна смена по 8 часов
+  if (shifts === null) shifts = 1;
+  if (hours === null) hours = 8;
+  if (shifts <= 0 || hours <= 0) return null;
+  const [a, b] = _wtPeriod(raw);
+  const res = { sched, from: a !== null ? _isoOf(a) : null, to: b !== null ? _isoOf(b) : null, season: parseMonths(raw.w23_season), note: null };
+  const cal = a !== null ? b - a + 1 : 365;
+  res.cal_days = cal;
+  res.holidays = 0;
+  res.season_days = 0;
+  const holwork = rawBool(raw.w23_holwork);
+  let days, dpw;
+  if (sched === 'custom') {
+    const dd = parseNum(raw.w23_days);
+    if (dd === null || dd < 0) return null;
+    days = Math.min(dd, cal);
+    dpw = cal > 0 ? (days * 7.0) / cal : 7;
+  } else {
+    if (a === null) {
+      res.note = 'Укажите последний полный год или дату баланса — без них рабочие дни по календарю не считаются.';
+      res.plan = null;
+      res.stop = null;
+      return res;
+    }
+    const wd = WORK_SCHED[sched];
+    dpw = wd;
+    const hols = {};
+    const noAit = [];
+    days = 0;
+    for (let x = a; x <= b; x++) {
+      const iso = _isoOf(x);
+      const yy = parseInt(iso.slice(0, 4), 10), mm = parseInt(iso.slice(5, 7), 10);
+      if (res.season.includes(mm)) { res.season_days += 1; continue; }
+      if (_wday(x) > wd) continue;
+      if (!holwork) {
+        if (!(yy in hols)) { hols[yy] = kgHolidays(yy, wd); if (!(yy in HOL_AIT)) noAit.push(yy); }
+        if (hols[yy].has(x)) { res.holidays += 1; continue; }
+      }
+      days += 1;
+    }
+    if (noAit.length) res.note = 'Даты Орозо айт и Курман айт за ' + noAit.join(', ') + ' г. в программе нет — учтите их в «Дополнительных нерабочих днях».';
+  }
+  const ppr = parseNum(raw.w23_ppr) || 0, ext = parseNum(raw.w23_extra) || 0, chg = parseNum(raw.w23_chg) || 0;
+  res.days_cal = days;
+  const net = Math.max(0, days - Math.max(ppr, 0) - Math.max(ext, 0));
+  const hpd = Math.min(24.0, shifts * hours);
+  const weeks = dpw > 0 ? net / dpw : 0;
+  const plan = Math.max(0, net * hpd - Math.max(chg, 0) * weeks);
+  Object.assign(res, { days: net, hpd, weeks, chg_hours: Math.max(chg, 0) * weeks, plan, stop: cal * 24.0 - plan, over24: shifts * hours > 24 });
+  return res;
+}
+// Введённое вручную важнее расчёта: плановые часы → 8 760 − плановые остановки → калькулятор режима работы
+export function downPlanHours(raw) {
+  const pl = parseNum(raw.i23_plan), st = parseNum(raw.i23_stop);
+  if (pl !== null) return [pl, false];
+  if (st !== null && st >= 0 && st < YEAR_HOURS) return [YEAR_HOURS - st, true];
+  const wt = workTime(raw);
+  if (wt !== null && wt.plan !== null && wt.plan !== undefined) return [wt.plan, true];
+  return [null, false];
+}
 function sf23(ctx) {
   let wear;
   if (gbool(ctx, 'f23_reval')) {
@@ -1282,14 +1526,28 @@ function sf23(ctx) {
   const ren = cx !== null && dp !== null && dp > 0 ? (cx / dp) * 100 : null;
   const [age, chosen] = equipmentAge(ctx);
   const naG = ['CRP', 'PRM', 'API'].includes(ctx.main);
-  const dn = parseNum(ctx.raw.i23_down), pl = parseNum(ctx.raw.i23_plan);
+  const dn = parseNum(ctx.raw.i23_down);
+  const [pl, plAuto] = downPlanHours(ctx.raw);
   const dt = dn !== null && pl !== null && pl > 0 ? (dn / pl) * 100 : null;
-  const inds = [indEval('2.3.А', wear, srcOk(ctx, 's23A')), indEval('2.3.Б', ren, srcOk(ctx, 's23B')), indEval('2.3.В', age, srcOk(ctx, 's23V')),
+  if (!naG) {
+    const st = parseNum(ctx.raw.i23_stop);
+    const msgs = [];
+    if (!plAuto && pl !== null && st !== null && pl + st > YEAR_HOURS + 24)
+      msgs.push('2.3.Г: плановые рабочие часы (' + fmtNum(pl, 0) + ' ч) и плановые остановки (' + fmtNum(st, 0) + ' ч) вместе больше часов в году (8 760) — проверьте данные.');
+    const wt = workTime(ctx.raw);
+    if (wt !== null && wt.over24) msgs.push('2.3.Г: смены × часы в смене больше 24 часов в сутки — программа берёт 24 часа.');
+    if (dn !== null && pl !== null && pl > 0 && dn > pl)
+      msgs.push('2.3.Г: аварийные простои (' + fmtNum(dn, 0) + ' ч) больше плановых рабочих часов (' + fmtNum(pl, 0) + ' ч) — проверьте данные.');
+    for (const m of msgs) if (!ctx.warnings.includes(m)) ctx.warnings.push(m);
+  }
+  const inds = [indEval('2.3.А', wear, srcOk(ctx, 's23A')), indEval('2.3.Б', ren, srcOk(ctx, 's23A')), indEval('2.3.В', age, srcOk(ctx, 's23A')),
     indEval('2.3.Г', dt, srcOk(ctx, 's23G'), { na: naG })];
   const res = metricScore(inds);
   res.indicators = inds;
   res.equip_main = chosen.length;
-  if (wear !== null && ren !== null && srcOk(ctx, 's23A') && srcOk(ctx, 's23B') && wear > 70 && ren < 50)
+  res.down_plan = pl;
+  res.down_plan_auto = plAuto;
+  if (wear !== null && ren !== null && srcOk(ctx, 's23A') && wear > 70 && ren < 50)
     applyCap(res, 15, 'Изношенное оборудование без обновления', 'Износ более 70% и обновление менее 50% амортизации — не лучше B (15)');
   return res;
 }
@@ -1637,8 +1895,8 @@ function sf62(ctx) {
   return res;
 }
 function sf63(ctx, ev) {
-  const inds = [indEval('6.3.А', parseNum(ctx.raw.i63A), srcOk(ctx, 's63A')), indEval('6.3.Б', parseNum(ctx.raw.i63B), srcOk(ctx, 's63B')),
-    indEval('6.3.В', parseNum(ctx.raw.i63V), srcOk(ctx, 's63V')), indEval('6.3.Г', parseNum(ctx.raw.i63G), srcOk(ctx, 's63G'))];
+  const inds = [indEval('6.3.А', parseNum(ctx.raw.i63A), srcOk(ctx, 's63A')), indEval('6.3.Б', parseNum(ctx.raw.i63B), srcOk(ctx, 's63A')),
+    indEval('6.3.В', parseNum(ctx.raw.i63V), srcOk(ctx, 's63A')), indEval('6.3.Г', parseNum(ctx.raw.i63G), srcOk(ctx, 's63A'))];
   const res = metricScore(inds);
   res.indicators = inds;
   if (ev.default) applyCap(res, 18, 'Дефолт за 5 лет', 'Дефолт или судебное взыскание за 5 лет — не лучше Caa (18)');

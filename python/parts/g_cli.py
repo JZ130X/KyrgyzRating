@@ -27,7 +27,7 @@ def selftest(verbose=False):
     r = compute({"subsector": "DAI", "rev_0": 17500 * M, "op_0": 1})
     chk("В.1: выручка 17 500 млн сом → 1,0", r["sf"]["1.1"]["score"] == 1.0, r["sf"]["1.1"]["score"])
     b = _base()
-    b.update({"i14A": 18, "s14A": "x", "i14B": 52, "s14B": "x", "i14V": 64, "s14V": "x", "i14G": 22, "s14G": "x"})
+    b.update({"i14A": 18, "s14A": "x", "i14B": 52, "i14V": 64, "i14G": 22})
     r = compute(b)
     chk("В.2: пример 1.4 → 10,05", r["sf"]["1.4"]["score"] == 10.05, r["sf"]["1.4"]["score"])
     g = compute(DEMO_CASES["garden"]["inputs"])
@@ -297,6 +297,78 @@ def selftest(verbose=False):
     chk("Перепродажа сырья: 10% выручки не меняет расчёт; 25% — вся перепродажа исключается из выручки (1.1 и маржа) с предупреждением",
         r10["result_hash"] == GOLDEN["dairy"] and r25["result_hash"] != GOLDEN["dairy"] and any("Перепродажа покупного сырья" in x for x in r25["warnings"])
         and abs(r25["sf"]["1.1"]["value"] - dm["rev_0"] * 0.75 / 1e6) < 1e-6, [r25["warnings"][-1:], r25["sf"]["1.1"].get("value")])
+    # 2.3.Г: плановые остановки (сезон, ППР, переналадка) не считаются простоем; плановые часы = 8 760 − плановые остановки
+    dp = json.loads(json.dumps(dm))
+    dp.pop("i23_plan", None)
+    dp["i23_stop"] = 8760 - 6000
+    rp = compute(dp)
+    chk("2.3.Г: плановые часы не введены → 8 760 − плановые остановки (2 760 ч) = 6 000 ч, расчёт не меняется",
+        rp["result_hash"] == GOLDEN["dairy"] and rp["sf"]["2.3"]["down_plan"] == 6000 and rp["sf"]["2.3"]["down_plan_auto"], rp["sf"]["2.3"].get("down_plan"))
+    dp["i23_stop"] = 2160
+    dp["i23_down"] = 100
+    rs = compute(dp)
+    g23 = [i for i in rs["sf"]["2.3"]["indicators"] if i["code"] == "2.3.Г"][0]
+    chk("2.3.Г: сезонная остановка 3 месяца (2 160 ч), аварийные 100 ч → 100 / 6 600 = 1,52%", abs(g23["value"] - 100 / 6600 * 100) < 1e-9, g23["value"])
+    dp["i23_plan"] = 8000
+    rw2 = compute(dp)
+    dp["i23_plan"] = 50
+    rw3 = compute(dp)
+    chk("2.3.Г: плановые часы + остановки больше года и аварийные больше плановых → предупреждения",
+        any("больше часов в году" in x for x in rw2["warnings"]) and any("аварийные простои (100 ч) больше плановых" in x for x in rw3["warnings"]), rw2["warnings"][-1:])
+    # единицы измерения: молоко в литрах, зерно в тоннах, рынок в тыс. л и т — пересчёт в единицу шкалы
+    du = json.loads(json.dumps(dm))
+    du["nat_DAI_milk"] = 48000 / 1.03 * 1000
+    du["nat_DAI_milk_u"] = "l"
+    ru = pct_auto_raw(du)
+    chk("Единицы: 46,6 млн л молока × 1,03 кг/л = 48 000 т, расчёт тот же", abs(ru["nat_DAI_milk"] - 48000) < 1e-6 and compute(du)["result_hash"] != "" and
+        compute(du)["sf"]["1.6"]["score"] == compute(dm)["sf"]["1.6"]["score"], ru["nat_DAI_milk"])
+    rk_ = pct_auto_raw({"nat_FLR": 45000, "nat_FLR_u": "t", "m12_cvol": 43689.32, "m12_cvol_u": "kml", "m12_mvol": 250000, "m12_mvol_u": "t", "crp_area_green": 250, "crp_area_green_u": "sot"})
+    chk("Единицы: 45 000 т зерна = 45 тыс. т; 43,7 млн л молока к рынку 250 тыс. т = 18%; 250 соток = 2,5 га",
+        abs(rk_["nat_FLR"] - 45) < 1e-9 and abs(m12_share_value(rk_) - 18) < 1e-3 and abs(rk_["crp_area_green"] - 2.5) < 1e-9, [rk_["nat_FLR"], m12_share_value(rk_), rk_["crp_area_green"]])
+    # процент из суммы: доля покупателя, экспорт, потери выручки, расхождение с налоговой, бизнес-план; введённый процент важнее
+    dq = json.loads(json.dumps(dm))
+    for _k in ("i14A", "i14G", "i14G_top", "i22B", "r52_diff", "bp_growth", "bp_margin"):
+        dq.pop(_k, None)
+    dq.update({"i14A_amt": 343000000, "i14G_amt": 294000000, "export_top": 235200000, "i22B_amt": 27000000, "i22B_year": "2", "r52_tax_rev": 2401000000,
+               "bp_rev": 2744000000, "bp_ebitda": 411600000})
+    rq = pct_auto_raw(dq)
+    chk("Процент из суммы: 343 / 2 450 = 14%; экспорт 12%; из него в одну страну 80%; потеря 27 млн в 2023 г. (1 960) = 1,38%; расхождение 2%; рост 12%; маржа 15%",
+        abs(rq["i14A"] - 14) < 1e-9 and abs(rq["i14G"] - 12) < 1e-9 and abs(rq["i14G_top"] - 80) < 1e-9 and abs(rq["i22B"] - 27 / 1960 * 100) < 1e-9
+        and abs(rq["r52_diff"] - 2) < 1e-9 and abs(rq["bp_growth"] - 12) < 1e-9 and abs(rq["bp_margin"] - 15) < 1e-9, {k: rq.get(k) for k in ("i14A", "i14G", "i14G_top", "i22B", "r52_diff", "bp_growth", "bp_margin")})
+    dq2 = dict(dq, i14A=20)
+    chk("Процент, введённый вручную, важнее суммы", pct_auto_raw(dq2)["i14A"] == 20 and dq.get("i14A") is None)
+    ds = {"sh_DAI_amt": 2300000000, "sh_MEA_amt": 150000000}
+    rs_ = pct_auto_raw(ds)
+    chk("Выручка по видам деятельности суммами → доли от их суммы (93,9% и 6,1%)", abs(rs_["sh_DAI"] + rs_["sh_MEA"] - 100) < 1e-9 and abs(rs_["sh_DAI"] - 2300 / 2450 * 100) < 1e-9)
+    # калькулятор режима работы: одна смена 8 ч, пятидневка 2025 г. — 247 рабочих дней (14 праздничных в будни), 1 976 ч
+    wt = work_time({"report_year": 2025, "w23_sched": "d5", "w23_shifts": 1, "w23_hours": 8})
+    chk("Режим работы: пятидневка 2025 г., 1 смена × 8 ч → 247 дней, 1 976 ч", wt["days"] == 247 and wt["holidays"] == 14 and wt["plan"] == 1976, wt)
+    wt = work_time({"report_year": 2025, "w23_sched": "d5", "w23_season": "июнь, июль, август", "w23_ppr": 10, "w23_chg": 2})
+    chk("Режим работы: сезон июнь–август, ремонт 10 дней, переналадка 2 ч/нед → 173 дня, 1 314,8 ч", wt["days"] == 173 and abs(wt["plan"] - 1314.8) < 1e-9, wt)
+    wt = work_time({"report_year": 2025, "w23_sched": "d7", "w23_shifts": 3, "w23_hours": 8, "w23_holwork": True})
+    chk("Режим работы: непрерывное производство 3 × 8 ч без праздников → 8 760 ч", wt["plan"] == 8760, wt["plan"])
+    wt = work_time({"report_year": 2024, "w23_sched": "d5"})
+    chk("Режим работы 2024 г. (прежний кодекс, перенос выходных) → 248 дней", wt["days"] == 248, wt["days"])
+    dk = json.loads(json.dumps(dm))
+    dk.pop("i23_plan", None)
+    dk.update({"w23_sched": "d5", "w23_shifts": 1, "w23_hours": 8})
+    rk = compute(dk)
+    gk = [i for i in rk["sf"]["2.3"]["indicators"] if i["code"] == "2.3.Г"][0]
+    dk["i23_stop"] = 500
+    rk2 = compute(dk)
+    chk("2.3.Г по режиму работы: аварийные / рабочие часы по графику; введённые вручную остановки важнее расчёта",
+        rk["sf"]["2.3"]["down_plan"] == work_time(dk)["plan"] and abs(gk["value"] - dk["i23_down"] / rk["sf"]["2.3"]["down_plan"] * 100) < 1e-9
+        and rk2["sf"]["2.3"]["down_plan"] == 8760 - 500, [rk["sf"]["2.3"]["down_plan"], rk2["sf"]["2.3"]["down_plan"]])
+    # один источник на подфактор: файлы прежних версий с отдельными источниками засчитываются
+    dl = json.loads(json.dumps(dm))
+    t14 = dl.pop("s14A")
+    dl["s14B"] = t14
+    t23 = dl.pop("s23A")
+    dl["s23V"] = t23
+    t63 = dl.pop("s63A")
+    dl["s63G"] = t63
+    chk("Источники прежних версий (1.4.Б, 2.3.В, 6.3.Г) засчитываются для всего подфактора — расчёт не меняется",
+        compute(dl)["result_hash"] == GOLDEN["dairy"])
     # поле, не нужное подсектору, не влияет на расчёт: переоценка биоактивов у мельницы
     dmill = json.loads(json.dumps(DEMO_CASES["mill"]["inputs"]))
     dmill["bio_0"] = 50 * M

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { cfg, compute, inputContext, normalizeSettings, defaultSettings, settingsChanged, inputHash, rawStr, canonical, nbkrExtract } from './engine.js';
+import { cfg, compute, inputContext, migrateSources, normalizeSettings, defaultSettings, settingsChanged, inputHash, rawStr, canonical, nbkrExtract } from './engine.js';
 import { xlsxSheets } from './xlsx.js';
 import { readAnketa, applyAnketa, TABLE_TITLES } from './anketa.js';
 import { ANKETA as ANK_XLSX, PERECHEN as ANK_DOCX } from './anketa_templates.js';
@@ -10,6 +10,7 @@ import InputView from './InputView.jsx';
 import ForecastView from './ForecastView.jsx';
 import RulesView from './RulesView.jsx';
 import ReportView, { reportsHtml } from './ReportView.jsx';
+import MemoView, { memoHtml } from './MemoView.jsx';
 import ArchiveView from './ArchiveView.jsx';
 import SettingsView from './SettingsView.jsx';
 import SelfCheckView from './SelfCheckView.jsx';
@@ -67,7 +68,9 @@ function loadSettings() {
 export default function App() {
   const [settings, setSettings] = useState(loadSettings);
   const [settingsMode, setSettingsMode] = useState('local');
-  const [form, setForm] = useState(() => loadForm() || clone(cfg.demos[0].inputs));
+  const [form, setFormRaw] = useState(() => migrateSources(loadForm() || clone(cfg.demos[0].inputs)));
+  // любые данные (сохранённые, из архива, из досье, из анкеты) проходят перенос прежних полей «Источник» в общее поле подфактора
+  const setForm = useCallback((u) => setFormRaw((f) => migrateSources(typeof u === 'function' ? u(f) : u)), []);
   const [tab, setTab] = useState(() => (loadForm() === null ? 'help' : 'input'));
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem('kg-theme') || 'light'; } catch (e) { return 'light'; } });
   const [collapsed, setCollapsed] = useState(false);
@@ -137,7 +140,9 @@ export default function App() {
   // ── Архив
   const stKey = canonical(settings);
   const savedEntry = archive.entries.find((e) => e.input_hash === result.input_hash && canonical(normalizeSettings(e.settings || null)[0]) === stKey) || null;
-  const docsChanged = !!savedEntry && docsKey(savedEntry.inputs && savedEntry.inputs.docs) !== docsKey(form.docs);
+  const memoKey = (m) => canonical(m && typeof m === 'object' ? Object.fromEntries(Object.entries(m).filter(([, v]) => typeof v === 'string' && v.trim() !== '')) : {});
+  const memoChanged = !!savedEntry && memoKey(savedEntry.inputs && savedEntry.inputs.memo) !== memoKey(form.memo);
+  const docsChanged = (!!savedEntry && docsKey(savedEntry.inputs && savedEntry.inputs.docs) !== docsKey(form.docs)) || memoChanged;
   const saved = !!savedEntry && !docsChanged;
   const demoHashes = useMemo(() => new Set(cfg.demos.map((d) => inputHash(d.inputs))), []);
   const isDirty = docsChanged || (!savedEntry && !demoHashes.has(result.input_hash) && Object.keys(form).some((k) => rawStr(form[k]) !== '' || form[k] === true));
@@ -149,20 +154,26 @@ export default function App() {
     presentIds(docIds ? docIds.split(',') : []).then((x) => { if (alive) setPresent(x); });
     return () => { alive = false; };
   }, [docIds, docModeState]);
-  const attachDocs = useCallback(async (key, files) => {
+  const attachDocs = useCallback(async (key, files, line = 0) => {
     setDocBusy(key);
     const metas = [], errs = [];
-    for (const f of files) { try { metas.push(await putFile(f)); } catch (e) { errs.push(String((e && e.message) || e)); } }
+    for (const f of files) { try { const m = await putFile(f); metas.push(line > 0 ? { ...m, line } : m); } catch (e) { errs.push(String((e && e.message) || e)); } }
     setDocBusy(null);
-    const fill = metas.length && key !== '_general' && !rawStr(formRef.current[key]);
+    // строка источника, к которой прикреплены файлы (несколько документов-источников в одном поле)
+    const lineOf = (v) => (v === null || v === undefined ? '' : String(v)).split('\n');
+    const fill = metas.length && key !== '_general' && !(lineOf(formRef.current[key])[line] || '').trim();
     if (metas.length) {
       setForm((f) => {
         const d = { ...(f.docs && typeof f.docs === 'object' ? f.docs : {}) };
         const lst = [...(Array.isArray(d[key]) ? d[key] : [])];
-        for (const m of metas) if (!lst.some((x) => x.id === m.id)) lst.push(m);
+        for (const m of metas) if (!lst.some((x) => x.id === m.id && (x.line || 0) === (m.line || 0))) lst.push(m);
         d[key] = lst;
         const nf = { ...f, docs: d };
-        if (key !== '_general' && !rawStr(f[key])) nf[key] = metas[0].name.replace(/\.[^.]+$/, '');
+        if (key !== '_general') {
+          const ls = lineOf(f[key]);
+          while (ls.length <= line) ls.push('');
+          if (!ls[line].trim()) { ls[line] = metas[0].name.replace(/\.[^.]+$/, ''); nf[key] = ls.join('\n'); }
+        }
         return nf;
       });
       setPresent((p) => { const n = new Set(p || []); metas.forEach((m) => n.add(m.id)); return n; });
@@ -170,17 +181,27 @@ export default function App() {
     if (errs.length) setToast(<span><b>Не прикреплено:</b> {errs.join('; ')}</span>);
     else if (metas.length) setToast(<span><b>Прикреплено:</b> {metas.map((m) => m.name).join(', ')}.{fill ? ' Поле «Источник» заполнено именем файла — уточните номер и дату документа.' : ''} Документы не меняют расчёт.</span>);
   }, []);
-  const removeDoc = useCallback((key, id) => setForm((f) => {
+  const removeDoc = useCallback((key, id, line) => setForm((f) => {
     const d = { ...(f.docs && typeof f.docs === 'object' ? f.docs : {}) };
-    const lst = (Array.isArray(d[key]) ? d[key] : []).filter((x) => x.id !== id);
+    const lst = (Array.isArray(d[key]) ? d[key] : []).filter((x) => !(x.id === id && (line === undefined || (x.line || 0) === (line || 0))));
+    if (lst.length) d[key] = lst; else delete d[key];
+    const nf = { ...f };
+    if (Object.keys(d).length) nf.docs = d; else delete nf.docs;
+    return nf;
+  }), []);
+  // убрать строку источника: открепить её файлы, файлы следующих строк сдвинуть на строку вверх
+  const dropDocLine = useCallback((key, i) => setForm((f) => {
+    const d = { ...(f.docs && typeof f.docs === 'object' ? f.docs : {}) };
+    const lst = (Array.isArray(d[key]) ? d[key] : []).filter((x) => (x.line || 0) !== i)
+      .map((x) => ((x.line || 0) > i ? (x.line - 1 > 0 ? { ...x, line: x.line - 1 } : (({ line: _l, ...rest }) => rest)(x)) : x));
     if (lst.length) d[key] = lst; else delete d[key];
     const nf = { ...f };
     if (Object.keys(d).length) nf.docs = d; else delete nf.docs;
     return nf;
   }), []);
   const openDocUi = useCallback((m) => { openDoc(m).catch((e) => setToast(<span><b>Ошибка:</b> {String((e && e.message) || e)}</span>)); }, []);
-  const docsApi = useMemo(() => ({ docs: form.docs && typeof form.docs === 'object' ? form.docs : {}, present, busy: docBusy, attach: attachDocs, remove: removeDoc, open: openDocUi }),
-    [form.docs, present, docBusy, attachDocs, removeDoc, openDocUi]);
+  const docsApi = useMemo(() => ({ docs: form.docs && typeof form.docs === 'object' ? form.docs : {}, present, busy: docBusy, attach: attachDocs, remove: removeDoc, dropLine: dropDocLine, open: openDocUi }),
+    [form.docs, present, docBusy, attachDocs, removeDoc, dropDocLine, openDocUi]);
   const mon = useMemo(() => monitoring(archive.entries, todayIso()), [archive.entries]);
   const commit = async (entries, okMsg) => {
     try {
@@ -208,7 +229,7 @@ export default function App() {
     let e = makeEntry(result, clone(form), clone(settings), status, note, savedEntry ? savedEntry.saved_at : null, savedEntry ? savedEntry.id : null);
     if (savedEntry && savedEntry.process) {
       const log = Array.isArray(savedEntry.process.log) ? savedEntry.process.log : [];
-      e.process = docsChanged ? { ...savedEntry.process, log: [...log, { at: new Date().toISOString(), text: `Документы-основания обновлены (файлов: ${docsOf(form).length})` }] } : savedEntry.process;
+      e.process = docsChanged ? { ...savedEntry.process, log: [...log, { at: new Date().toISOString(), text: memoChanged ? `Обновлены аналитическая записка и (или) документы-основания (файлов: ${docsOf(form).length})` : `Документы-основания обновлены (файлов: ${docsOf(form).length})` }] } : savedEntry.process;
       if (savedEntry.process.decision) e.status = savedEntry.status;
     }
     const ok = await commit([e], <span><b>{savedEntry ? 'Запись обновлена' : 'Результат сохранён в архив'}:</b> {e.company || 'без названия'} — {e.final_national || e.message}.{docsOf(form).length ? ` Документов: ${docsOf(form).length}.` : ''} Можно вводить следующую компанию.</span>);
@@ -382,7 +403,8 @@ export default function App() {
     const data = { format: 'kyrgyz-rating-dossier/1', model: cfg.model_version, saved_at: new Date().toISOString(), inputs: form, settings,
       input_hash: result.input_hash, result_hash: result.result_hash, process: proc };
     const files = [{ name: 'данные.json', data: JSON.stringify(data, null, 1) },
-      { name: 'отчёт.html', data: reportsHtml([{ result, form, process: proc }], 'Отчёт — ' + (rawStr(form.company) || '')) }, ...d.files, { name: DOCS_DIR + INVENTORY, data: d.csv }];
+      { name: 'отчёт.html', data: reportsHtml([{ result, form, process: proc }], 'Отчёт — ' + (rawStr(form.company) || '')) },
+      { name: 'аналитическая записка.html', data: memoHtml(form, result, 'Аналитическая записка — ' + (rawStr(form.company) || '')) }, ...d.files, { name: DOCS_DIR + INVENTORY, data: d.csv }];
     download(`dosie_${fileSafe(rawStr(form.company))}_${new Date().toISOString().slice(0, 10)}.zip`, makeZip(files));
     setToast(<span><b>Скачано досье:</b> отчёт, данные и {d.count - d.missing} файл(ов) документов{d.missing ? `; не найдено: ${d.missing}` : ''}.</span>);
   };
@@ -494,6 +516,7 @@ export default function App() {
   const nav = [
     ['input', 'grid', 'Ввод данных'],
     ['forecast', 'trend', 'Прогноз и стресс'],
+    ['memo', 'doc', 'Аналитическая записка'],
     ['report', 'file', 'Отчёт для комитета'],
     ['rules', 'book', 'Шкалы и правила'],
     ['archive', 'archive', 'Архив оценок'],
@@ -554,7 +577,7 @@ export default function App() {
           <div className="actions no-print">
             {saved
               ? <button id="btn-save" className="btn" onClick={() => setSaveOpen(true)} title="Результат уже в архиве — изменить статус или комментарий"><Icon name="check" size={16} />В архиве</button>
-              : savedEntry ? <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Документы изменены — обновить запись в архиве"><Icon name="save" size={16} />Сохранить документы</button>
+              : savedEntry ? <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Документы или аналитическая записка изменены — обновить запись в архиве"><Icon name="save" size={16} />{memoChanged ? 'Сохранить изменения' : 'Сохранить документы'}</button>
               : <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Сохранить текущий результат в архив"><Icon name="save" size={16} />Сохранить результат</button>}
             <button id="btn-new" className="btn" onClick={newCompany} title="Очистить форму для следующей компании"><Icon name="plus" size={16} />Новая компания</button>
             <Menu label="Файл" icon="download">
@@ -576,13 +599,14 @@ export default function App() {
         <div className="content">
           {tab === 'input' && <InputView form={form} set={set} setMany={setMany} result={result} ctx={ctx} settings={settings} onNextYear={nextYearCurrent} onLoadBulletin={loadBulletinApply} />}
           {tab === 'forecast' && <ForecastView form={form} set={set} result={result} ctx={ctx} />}
+          {tab === 'memo' && <MemoView form={form} set={set} result={result} />}
           {tab === 'report' && <ReportView result={result} form={form} onSave={() => setSaveOpen(true)} savedEntry={savedEntry} saved={saved} onDossier={downloadDossier} />}
           {tab === 'rules' && <RulesView settings={settings} ctx={ctx} />}
           {tab === 'archive' && <ArchiveView archive={archive} legacy={legacy} localOnly={localOnly} currentHash={result.input_hash}
-            onOpen={(e) => openEntry(e)} onReport={(e) => openEntry(e, 'report')} onReeval={reevalEntry} onDelete={removeEntry} onStatus={setEntryStatus}
+            onOpen={(e) => openEntry(e)} onReport={(e) => openEntry(e, 'report')} onMemo={(e) => openEntry(e, 'memo')} onReeval={reevalEntry} onDelete={removeEntry} onStatus={setEntryStatus}
             onExportJson={() => exportArchive('json')} onExportCsv={() => exportArchive('csv')} onExportZip={() => exportArchive('zip')} onImport={importArchive} onMigrate={migrateLocal} onBatchReports={batchReports}
             onCommittee={(e) => { setFocusId(e.id); setTab('committee'); }} />}
-          {tab === 'committee' && <ProcessView entries={archive.entries} onCommit={commit} onOpen={(e) => openEntry(e)} onReport={(e) => openEntry(e, 'report')} onReeval={reevalEntry}
+          {tab === 'committee' && <ProcessView entries={archive.entries} onCommit={commit} onOpen={(e) => openEntry(e)} onReport={(e) => openEntry(e, 'report')} onMemo={(e) => openEntry(e, 'memo')} onReeval={reevalEntry}
             focusId={focusId} setFocusId={setFocusId} setToast={setToast} />}
           {tab === 'settings' && <SettingsView settings={settings} mode={settingsMode} onApply={applySettings} onBulletin={loadBulletinApply} onReset={resetSettings} onExport={exportSettings} onImport={importSettings} currentSub={ctx.sub_selected || ctx.main || 'DAI'} ctx={ctx} />}
           {tab === 'check' && <SelfCheckView py={py} result={result} />}

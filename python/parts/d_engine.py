@@ -369,7 +369,101 @@ def period_checks(ctx):
     if bd is not None and ev is not None and bd > ev:
         w.append("Дата баланса %s позже даты оценки %s." % (_dmy(bd), _dmy(ev)))
 
+# ── Процент из суммы (поля с атрибутом pct): пустой процент считается из введённой суммы и базы; введённый вручную процент важнее
+def pct_den(r, d):
+    t = d.get("t")
+    if t == "rev":
+        return parse_num(r.get("rev_0"))
+    if t == "rev_sel":
+        y = parse_num(r.get(d["sel"]))
+        y = int(y) if (y is not None and y == int(y) and 0 <= y <= 4) else 0
+        return parse_num(r.get("rev_%d" % y))
+    if t == "field":
+        return parse_num(r.get(d["key"]))
+    if t == "diff":
+        a = parse_num(r.get(d["a"]))
+        if a is None:
+            return None
+        b = parse_num(r.get(d["b"]))
+        return a - (b if b is not None else 0)
+    if t == "sum":
+        vals = [parse_num(r.get(k)) for k in d["keys"]]
+        vals = [v for v in vals if v is not None]
+        if not vals:
+            return None
+        s = 0
+        for v in vals:
+            s += v
+        return s
+    if t == "pct_of":
+        a = parse_num(r.get(d["amt"]))
+        if a is not None:
+            return a
+        p = parse_num(r.get(d["pct"]))
+        rv = parse_num(r.get("rev_0"))
+        return rv * p / 100.0 if (p is not None and rv is not None) else None
+    if t == "bp":
+        a = parse_num(r.get("bp_rev"))
+        if a is not None:
+            return a
+        g = parse_num(r.get("bp_growth"))
+        rv = parse_num(r.get("rev_0"))
+        return rv * (1 + g / 100.0) if (g is not None and rv is not None) else None
+    return None
+
+def pct_auto_value(r, f):
+    sp = f["pct"]
+    num = parse_num(r.get(sp["num"]))
+    if num is None or num < 0:
+        return None
+    den = pct_den(r, sp["den"])
+    if den is None or den <= 0:
+        return None
+    if sp["how"] == "absdiff":
+        return abs(den - num) / den * 100.0
+    if sp["how"] == "growth":
+        return (num / den - 1) * 100.0
+    return num / den * 100.0
+
+def unit_factor(raw, f):
+    """Множитель перевода в единицу шкалы по выбранной единице (поле «<ключ>_u»); не выбрано или неизвестно — 1."""
+    u = raw_str(raw.get(f["key"] + "_u"))
+    for x in f.get("units") or []:
+        if x["value"] == u:
+            return x["f"]
+    return 1
+
+def pct_auto_raw(raw):
+    """Копия входных данных: объёмы переведены в единицу шкалы, пустые проценты посчитаны из сумм. Без того и другого — те же данные."""
+    if not isinstance(raw, dict):
+        return raw
+    r = None
+    for f in FIELDS:
+        if not f.get("units"):
+            continue
+        k = unit_factor(raw, f)
+        v = parse_num(raw.get(f["key"]))
+        if k == 1 or v is None:
+            continue
+        if r is None:
+            r = dict(raw)
+        r[f["key"]] = v * k
+    for f in FIELDS:
+        if not f.get("pct"):
+            continue
+        src = r if r is not None else raw
+        if parse_num(src.get(f["key"])) is not None:
+            continue
+        v = pct_auto_value(src, f)
+        if v is None:
+            continue
+        if r is None:
+            r = dict(raw)
+        r[f["key"]] = v
+    return r if r is not None else raw
+
 def build_ctx(raw, settings, haircut=None):
+    raw = pct_auto_raw(raw)
     ctx = {"raw": raw if isinstance(raw, dict) else {}, "settings": settings, "errors": [], "warnings": [], "haircut": haircut}
     r = ctx["raw"]
     # организационно-правовая форма: «osoo» — ОсОО; пусто или «oao» — акционерное общество (как в прежних записях)
@@ -675,6 +769,10 @@ def cond_ok(ctx, token):
         return ctx["annual"]
     if token == "reval":
         return gbool(ctx, "f23_reval")
+    if token == "w23custom":
+        return raw_str(ctx["raw"].get("w23_sched")) == "custom"
+    if token == "w23cal":
+        return raw_str(ctx["raw"].get("w23_sched")) in ("d5", "d6", "d7")
     if token == "noreval":
         return not gbool(ctx, "f23_reval")
     if token == "osoo":
@@ -757,8 +855,16 @@ def apply_cap(res, level, name, text, exact=False):
     else:
         res["caps"].append({"name": name, "text": text, "level": level, "inactive": True})
 
+# Один источник на подфактор: прежние отдельные поля «Источник» (файлы старых версий) засчитываются в общий
+SRC_LEGACY = {"s13A": ["s13B"], "s14A": ["s14B", "s14V", "s14G"], "s21Bp": ["s21Vp", "s21Gp"],
+              "s23A": ["s23B", "s23V"], "s63A": ["s63B", "s63V", "s63G"]}
+for _c in SEGMENT_SUBS:
+    SRC_LEGACY["s21A_" + _c] = ["s21B_" + _c, "s21V_" + _c] + ([] if _c in IMPORT_SUBS else ["s21G_" + _c])
+
 def src_ok(ctx, key):
-    return text_ok(gstr(ctx, key))
+    if text_ok(gstr(ctx, key)):
+        return True
+    return any(text_ok(gstr(ctx, k)) for k in SRC_LEGACY.get(key, []))
 
 def quant_result(code, metric, value, bounds, direction, strict=False, special=None, unit=None, note=None):
     res = {"code": code, "metric": metric, "value": value, "unit": unit if unit is not None else METRICS[metric]["unit"],
@@ -846,13 +952,13 @@ def sf_12(ctx):
 
 def sf_13(ctx):
     inds = [ind_eval("1.3.А", parse_num(ctx["raw"].get("i13A")), src_ok(ctx, "s13A")),
-            ind_eval("1.3.Б", parse_num(ctx["raw"].get("i13B")), src_ok(ctx, "s13B"))]
+            ind_eval("1.3.Б", parse_num(ctx["raw"].get("i13B")), src_ok(ctx, "s13A"))]
     res = metric_score(inds)
     res["indicators"] = inds
     return res
 
 def sf_14(ctx):
-    g = ind_eval("1.4.Г", parse_num(ctx["raw"].get("i14G")), src_ok(ctx, "s14G"))
+    g = ind_eval("1.4.Г", parse_num(ctx["raw"].get("i14G")), src_ok(ctx, "s14A"))
     top = parse_num(ctx["raw"].get("i14G_top"))
     if not g["missing"] and top is not None and top > 70:
         i = CATEGORIES.index(g["cat"])
@@ -861,8 +967,8 @@ def sf_14(ctx):
             g["score"] = CATEGORY_SCORES[g["cat"]]
             g["note"] = "Более 70% экспорта в одну страну — на одну категорию ниже"
     inds = [ind_eval("1.4.А", parse_num(ctx["raw"].get("i14A")), src_ok(ctx, "s14A")),
-            ind_eval("1.4.Б", parse_num(ctx["raw"].get("i14B")), src_ok(ctx, "s14B")),
-            ind_eval("1.4.В", parse_num(ctx["raw"].get("i14V")), src_ok(ctx, "s14V")), g]
+            ind_eval("1.4.Б", parse_num(ctx["raw"].get("i14B")), src_ok(ctx, "s14A")),
+            ind_eval("1.4.В", parse_num(ctx["raw"].get("i14V")), src_ok(ctx, "s14A")), g]
     res = metric_score(inds)
     res["indicators"] = inds
     return res
@@ -1173,7 +1279,7 @@ def sf_21_g(ctx, c):
         keys = ["f21Gi%d_%s" % (k, c) for k in range(1, 6)]
         pts = sum(1 for k in keys if gbool(ctx, k))
         return ind_eval("2.1.Г*", pts, src_ok(ctx, "s21G_" + c))
-    return ind_eval("2.1.Г", parse_num(ctx["raw"].get("i21G_" + c)), src_ok(ctx, "s21G_" + c))
+    return ind_eval("2.1.Г", parse_num(ctx["raw"].get("i21G_" + c)), src_ok(ctx, "s21A_" + c))
 
 def sf_21_sub(ctx, c):
     need = gnum(ctx, "r21_need_" + c)
@@ -1183,8 +1289,8 @@ def sf_21_sub(ctx, c):
     if need is not None and need > 0 and (own is not None or con is not None):
         a = (nz(own) + 0.5 * nz(con)) / need * 100
     inds = [ind_eval("2.1.А", a, src_ok(ctx, "s21A_" + c)),
-            ind_eval("2.1.Б", parse_num(ctx["raw"].get("i21B_" + c)), src_ok(ctx, "s21B_" + c), na=b21_na(ctx, c)),
-            ind_eval("2.1.В", parse_num(ctx["raw"].get("i21V_" + c)), src_ok(ctx, "s21V_" + c)),
+            ind_eval("2.1.Б", parse_num(ctx["raw"].get("i21B_" + c)), src_ok(ctx, "s21A_" + c), na=b21_na(ctx, c)),
+            ind_eval("2.1.В", parse_num(ctx["raw"].get("i21V_" + c)), src_ok(ctx, "s21A_" + c)),
             sf_21_g(ctx, c)]
     res = metric_score(inds)
     res["indicators"] = inds
@@ -1198,8 +1304,8 @@ def sf_21_crp_annual(ctx):
     a = sec / area * 100 if (sec is not None and area > 0) else None
     inds = [ind_eval("2.1.А′", a, src_ok(ctx, "s21Ap")),
             ind_eval("2.1.Б′", parse_num(ctx["raw"].get("i21Bp")), src_ok(ctx, "s21Bp")),
-            ind_eval("2.1.В′", parse_num(ctx["raw"].get("i21Vp")), src_ok(ctx, "s21Vp")),
-            ind_eval("2.1.Г′", parse_num(ctx["raw"].get("i21Gp")), src_ok(ctx, "s21Gp"))]
+            ind_eval("2.1.В′", parse_num(ctx["raw"].get("i21Vp")), src_ok(ctx, "s21Bp")),
+            ind_eval("2.1.Г′", parse_num(ctx["raw"].get("i21Gp")), src_ok(ctx, "s21Bp"))]
     res = metric_score(inds)
     res["indicators"] = inds
     res["label"] = "Однолетние культуры (2.1.1)"
@@ -1346,6 +1452,155 @@ def equipment_age(ctx):
         w += r["cost"]
     return (s / w if w > 0 else None), chosen
 
+YEAR_HOURS = 8760
+
+# ── Калькулятор рабочего времени оборудования (2.3.Г): график, смены, праздники КР, сезонная остановка, ремонты, переналадки
+# Нерабочие праздничные дни. С 2025 г. — новый Трудовой кодекс (без переносов): 1–7 января, 8 и 21 марта, 1–9 мая, 31 августа, Орозо айт, Курман айт.
+# До 2024 г. — прежний перечень; праздник, совпавший с выходным, переносит выходной на следующий рабочий день.
+HOL_NEW = [(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (3, 8), (3, 21), (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7), (5, 8), (5, 9), (8, 31)]
+HOL_OLD = [(1, 1), (1, 7), (2, 23), (3, 8), (3, 21), (4, 7), (5, 1), (5, 5), (5, 9), (8, 31), (11, 7), (11, 8)]
+HOL_AIT = {2020: [(5, 24), (7, 31)], 2021: [(5, 13), (7, 20)], 2022: [(5, 2), (7, 9)], 2023: [(4, 21), (6, 28)], 2024: [(4, 10), (6, 16)],
+           2025: [(3, 30), (6, 6)], 2026: [(3, 20), (5, 27)], 2027: [(3, 10), (5, 17)]}
+WORK_SCHED = {"d5": 5, "d6": 6, "d7": 7}
+MONTHS_RU = ["январ", "феврал", "март", "апрел", "ма", "июн", "июл", "август", "сентябр", "октябр", "ноябр", "декабр"]
+
+def parse_months(v):
+    """«6, 7, 8», «июнь–август» не поддерживается; «июнь, июль, август», «6,7,8» → [6, 7, 8]."""
+    if isinstance(v, list):
+        items = v
+    else:
+        items = re.split(r"[\s,;]+", raw_str(v).lower())
+    out = []
+    for it in items:
+        it = str(it).strip().lower().rstrip(".")
+        if it == "":
+            continue
+        n = None
+        if re.match(r"^\d{1,2}$", it):
+            n = int(it)
+        else:
+            for i in range(11, -1, -1):
+                if it.startswith(MONTHS_RU[i]) and (i != 4 or it in ("май", "мая", "мае")):
+                    n = i + 1
+                    break
+        if n is not None and 1 <= n <= 12 and n not in out:
+            out.append(n)
+    return sorted(out)
+
+def _wt_period(raw):
+    bal = date_iso(raw.get("bal_date"))
+    ry = parse_num(raw.get("report_year"))
+    fy = raw_str(raw.get("fy_type")) or "year"
+    end = bal
+    if end is None and ry is not None and 1990 <= ry <= 2100 and fy in ("year", ""):
+        end = "%04d-12-31" % int(ry)
+    if end is None:
+        return None, None
+    return add_days(add_months_eom(end, -12), 1), end
+
+def kg_holidays(year, workdays):
+    """Множество нерабочих праздничных дней года (номера дней от 1 января) с учётом переносов прежнего кодекса."""
+    import datetime
+    hol = set()
+    base = HOL_NEW if year >= 2025 else HOL_OLD
+    for (m, d) in base + HOL_AIT.get(year, []):
+        hol.add(datetime.date(year, m, d))
+    if year < 2025 and workdays < 7:
+        extra = set()
+        for h in sorted(hol):
+            if h.isoweekday() > workdays:
+                x = h + datetime.timedelta(days=1)
+                while x.isoweekday() > workdays or x in hol or x in extra:
+                    x = x + datetime.timedelta(days=1)
+                extra.add(x)
+        hol |= extra
+    return hol
+
+def work_time(raw):
+    """Плановые рабочие часы оборудования за 12 месяцев по режиму работы. None — режим не задан."""
+    import datetime
+    sched = raw_str(raw.get("w23_sched"))
+    shifts = parse_num(raw.get("w23_shifts"))
+    hours = parse_num(raw.get("w23_hours"))
+    if sched not in ("d5", "d6", "d7", "custom"):
+        return None
+    # не заполнено — одна смена по 8 часов
+    shifts = 1.0 if shifts is None else shifts
+    hours = 8.0 if hours is None else hours
+    if shifts <= 0 or hours <= 0:
+        return None
+    frm, to = _wt_period(raw)
+    res = {"sched": sched, "from": frm, "to": to, "season": parse_months(raw.get("w23_season")), "note": None}
+    if frm is not None:
+        a = datetime.date(*_ymd(frm))
+        b = datetime.date(*_ymd(to))
+        cal = (b - a).days + 1
+    else:
+        a = b = None
+        cal = 365
+    res["cal_days"] = cal
+    res["holidays"] = 0
+    res["season_days"] = 0
+    holwork = raw_bool(raw.get("w23_holwork"))
+    if sched == "custom":
+        dd = parse_num(raw.get("w23_days"))
+        if dd is None or dd < 0:
+            return None
+        days = min(dd, cal)
+        dpw = days * 7.0 / cal if cal > 0 else 7
+    else:
+        if a is None:
+            res["note"] = "Укажите последний полный год или дату баланса — без них рабочие дни по календарю не считаются."
+            res["plan"] = None
+            res["stop"] = None
+            return res
+        wd = WORK_SCHED[sched]
+        dpw = float(wd)
+        hols = {}
+        days = 0
+        x = a
+        no_ait = []
+        while x <= b:
+            if x.month in res["season"]:
+                res["season_days"] += 1
+            elif x.isoweekday() <= wd:
+                if not holwork:
+                    if x.year not in hols:
+                        hols[x.year] = kg_holidays(x.year, wd)
+                        if x.year not in HOL_AIT:
+                            no_ait.append(x.year)
+                    if x in hols[x.year]:
+                        res["holidays"] += 1
+                        x = x + datetime.timedelta(days=1)
+                        continue
+                days += 1
+            x = x + datetime.timedelta(days=1)
+        if no_ait:
+            res["note"] = "Даты Орозо айт и Курман айт за %s г. в программе нет — учтите их в «Дополнительных нерабочих днях»." % ", ".join(str(y) for y in no_ait)
+    ppr = parse_num(raw.get("w23_ppr")) or 0
+    ext = parse_num(raw.get("w23_extra")) or 0
+    chg = parse_num(raw.get("w23_chg")) or 0
+    res["days_cal"] = days
+    net = max(0.0, days - max(ppr, 0) - max(ext, 0))
+    hpd = min(24.0, shifts * hours)
+    weeks = net / dpw if dpw > 0 else 0
+    plan = max(0.0, net * hpd - max(chg, 0) * weeks)
+    res.update({"days": net, "hpd": hpd, "weeks": weeks, "chg_hours": max(chg, 0) * weeks, "plan": plan, "stop": cal * 24.0 - plan, "over24": shifts * hours > 24})
+    return res
+
+def down_plan_hours(ctx):
+    """Плановые рабочие часы для 2.3.Г. Введённое вручную важнее расчёта: плановые часы → 8 760 − плановые остановки → калькулятор режима работы."""
+    pl = parse_num(ctx["raw"].get("i23_plan"))
+    st = parse_num(ctx["raw"].get("i23_stop"))
+    if pl is not None:
+        return pl, False
+    if st is not None and 0 <= st < YEAR_HOURS:
+        return YEAR_HOURS - st, True
+    wt = work_time(ctx["raw"])
+    if wt is not None and wt.get("plan") is not None:
+        return wt["plan"], True
+    return None, False
+
 def sf_23(ctx):
     if gbool(ctx, "f23_reval"):
         rp = gnum(ctx, "i23_repl")
@@ -1361,16 +1616,31 @@ def sf_23(ctx):
     age, chosen = equipment_age(ctx)
     na_g = ctx["main"] in ("CRP", "PRM", "API")
     dn = parse_num(ctx["raw"].get("i23_down"))
-    pl = parse_num(ctx["raw"].get("i23_plan"))
+    pl, pl_auto = down_plan_hours(ctx)
     dt = dn / pl * 100 if (dn is not None and pl is not None and pl > 0) else None
+    if not na_g:
+        st = parse_num(ctx["raw"].get("i23_stop"))
+        msgs = []
+        if not pl_auto and pl is not None and st is not None and pl + st > YEAR_HOURS + 24:
+            msgs.append("2.3.Г: плановые рабочие часы (%s ч) и плановые остановки (%s ч) вместе больше часов в году (8 760) — проверьте данные." % (fmt_num(pl, 0), fmt_num(st, 0)))
+        wt = work_time(ctx["raw"])
+        if wt is not None and wt.get("over24"):
+            msgs.append("2.3.Г: смены × часы в смене больше 24 часов в сутки — программа берёт 24 часа.")
+        if dn is not None and pl is not None and pl > 0 and dn > pl:
+            msgs.append("2.3.Г: аварийные простои (%s ч) больше плановых рабочих часов (%s ч) — проверьте данные." % (fmt_num(dn, 0), fmt_num(pl, 0)))
+        for m in msgs:
+            if m not in ctx["warnings"]:
+                ctx["warnings"].append(m)
     inds = [ind_eval("2.3.А", wear, src_ok(ctx, "s23A")),
-            ind_eval("2.3.Б", ren, src_ok(ctx, "s23B")),
-            ind_eval("2.3.В", age, src_ok(ctx, "s23V")),
+            ind_eval("2.3.Б", ren, src_ok(ctx, "s23A")),
+            ind_eval("2.3.В", age, src_ok(ctx, "s23A")),
             ind_eval("2.3.Г", dt, src_ok(ctx, "s23G"), na=na_g)]
     res = metric_score(inds)
     res["indicators"] = inds
     res["equip_main"] = len(chosen)
-    if wear is not None and ren is not None and src_ok(ctx, "s23A") and src_ok(ctx, "s23B") and wear > 70 and ren < 50:
+    res["down_plan"] = pl
+    res["down_plan_auto"] = pl_auto
+    if wear is not None and ren is not None and src_ok(ctx, "s23A") and wear > 70 and ren < 50:
         apply_cap(res, 15, "Изношенное оборудование без обновления", "Износ более 70% и обновление менее 50% амортизации — не лучше B (15)")
     return res
 
@@ -1802,9 +2072,9 @@ def sf_62(ctx):
 
 def sf_63(ctx, ev):
     inds = [ind_eval("6.3.А", parse_num(ctx["raw"].get("i63A")), src_ok(ctx, "s63A")),
-            ind_eval("6.3.Б", parse_num(ctx["raw"].get("i63B")), src_ok(ctx, "s63B")),
-            ind_eval("6.3.В", parse_num(ctx["raw"].get("i63V")), src_ok(ctx, "s63V")),
-            ind_eval("6.3.Г", parse_num(ctx["raw"].get("i63G")), src_ok(ctx, "s63G"))]
+            ind_eval("6.3.Б", parse_num(ctx["raw"].get("i63B")), src_ok(ctx, "s63A")),
+            ind_eval("6.3.В", parse_num(ctx["raw"].get("i63V")), src_ok(ctx, "s63A")),
+            ind_eval("6.3.Г", parse_num(ctx["raw"].get("i63G")), src_ok(ctx, "s63A"))]
     res = metric_score(inds)
     res["indicators"] = inds
     if ev["default"]:
