@@ -384,17 +384,15 @@ async def main():
             await shot(pg, 'block3', [L(pg, '#sf-3\\.1'), L(pg, '#sf-3\\.2')], pad=12)
             await unmark(pg)
         if want('sfbox'):
-            await pg.fill('#f_s14B', ''); await pg.locator('#f_s14B').blur(); await pg.wait_for_timeout(200)
             await top(pg, L(pg, '#sf-1\\.4'), 120)
             await mark(pg, [
                 {'loc': L(pg, '#sf-1\\.4 .sfbox-h .sf-title'), 'n': 1}, {'loc': L(pg, '#sf-1\\.4 .score-pill'), 'n': 2},
-                {'loc': L(pg, '#f_i14A'), 'n': 3}, {'loc': L(pg, '#f_s14A'), 'n': 4}, {'loc': L(pg, '#sf-1\\.4 .sfbox-tools button'), 'n': 5, 'at': 'l'},
+                {'loc': L(pg, '#f_i14A'), 'n': 3}, {'loc': L(pg, '#f_s14A'), 'n': 4}, {'loc': L(pg, '#sf-1\\.4 .pct-amt').first, 'n': 5, 'at': 'l'},
                 {'loc': L(pg, '#sf-1\\.4 .ind-tbl tbody tr').nth(1), 'n': 6, 'at': 'l'}, {'loc': L(pg, '#sf-1\\.4 .ind-tbl tbody tr').nth(3), 'n': 7, 'at': 'l'},
                 {'loc': L(pg, '.field:has(#f_s14A) .imp-mark'), 'n': 8, 'at': 'l', 'box': False}, {'loc': L(pg, '.field:has(#f_i14G_top) .fnum'), 'n': 9, 'at': 'l', 'box': False},
             ])
             await shot(pg, 'sfbox', L(pg, '#sf-1\\.4'), pad=14)
             await unmark(pg)
-            await pg.click('#sf-1\\.4 .sfbox-tools button'); await pg.wait_for_timeout(200)
         if want('hint'):
             fd = L(pg, '.field:has(#f_debt_st)')
             await top(pg, fd, 200)
@@ -421,17 +419,23 @@ async def main():
             await shot(pg, 'sf_formula', [L(pg, '#sf-4\\.3 .sfbox-h'), L(pg, '.sf-pop')], pad=14)
             await pg.mouse.move(5, 5)
         if want('docs_src'):
-            await pg.fill('#f_s14V', ''); await pg.fill('#f_s14G', ''); await pg.locator('#f_s14G').blur(); await pg.mouse.move(5, 5); await pg.wait_for_timeout(150)
-            await pg.set_input_files('input[data-doc-key="s14A"]', [doc('Реестр покупателей 2025.pdf', 180000), doc('Договор поставки №45 от 12.01.2026.pdf', 95000)]); await pg.wait_for_timeout(700)
-            await pg.set_input_files('input[data-doc-key="s14B"]', doc('Таможенные декларации на экспорт 2025.pdf', 420000)); await pg.wait_for_timeout(700)
-            g = L(pg, '#sf-1\\.4 .fgrid').first
-            await top(pg, g, 160)
-            await mark(pg, [{'loc': L(pg, '.src-row:has(#f_s14V) .clip-btn'), 'n': 1, 'at': 'l'},
-                            {'loc': L(pg, '.src-wrap:has(#f_s14A) .doc-chip').first, 'n': 2},
-                            {'loc': L(pg, '.src-wrap:has(#f_s14A) .doc-chip .doc-x').first, 'n': 3, 'at': 'r', 'box': False},
-                            {'loc': L(pg, '.src-wrap:has(#f_s14A) .src-count'), 'n': 4, 'at': 'l', 'box': False}])
-            await shot(pg, 'docs_src', g, pad=16, extra_w=20)
+            wsrc = L(pg, '.src-wrap:has(#f_s14A)')
+            await wsrc.locator('input[data-doc-key="s14A"]').first.set_input_files([doc('Реестр продаж по покупателям 2025.pdf', 180000), doc('Реестр выставленных ЭСФ 2025.xlsx', 95000)]); await pg.wait_for_timeout(700)
+            await wsrc.locator('.src-add').click(); await pg.wait_for_timeout(200)
+            await pg.fill('#f_s14A__1', 'Декларации на товары (ДТ) на вывоз за 2025 г.'); await pg.locator('#f_s14A__1').blur()
+            await wsrc.locator('input[data-doc-key="s14A"]').nth(1).set_input_files(doc('ДТ на вывоз 2025.pdf', 420000)); await pg.wait_for_timeout(700)
+            fld = L(pg, '.field:has(#f_s14A)')
+            await top(pg, fld, 260)
+            await pg.mouse.move(5, 5); await pg.wait_for_timeout(200)
+            await mark(pg, [{'loc': wsrc.locator('.clip-btn').first, 'n': 1, 'at': 'r'},
+                            {'loc': wsrc.locator('.src-count').first, 'n': 2, 'at': 'l', 'box': False},
+                            {'loc': L(pg, '#f_s14A__1'), 'n': 3, 'at': 'l'},
+                            {'loc': wsrc.locator('.src-count').nth(1), 'n': 4, 'at': 'l', 'box': False},
+                            {'loc': wsrc.locator('.src-add'), 'n': 5, 'at': 'r'},
+                            {'loc': wsrc.locator('.src-del').nth(1), 'n': 6, 'at': 'r'}])
+            await shot(pg, 'docs_src', fld, pad=30, extra_w=40)
             await unmark(pg)
+            await pg.mouse.click(5, 5); await pg.wait_for_timeout(150)
         if want('docs_general'):
             await pg.set_input_files('input[data-doc-key="_general"]', [doc('Устав ОсОО Ала-Тоо Сүт.pdf', 260000), doc('Аудиторское заключение 2025.pdf', 1300000),
                                                                       doc('Свидетельство о регистрации.png', 900000)]); await pg.wait_for_timeout(900)
@@ -465,6 +469,31 @@ async def main():
             ])
             await shot(pg, 'equip', L(pg, '#sf-2\\.3'), pad=14)
             await unmark(pg)
+        if want('worktime'):
+            for k in ('i23_plan', 'i23_stop'):
+                if await pg.locator('#f_' + k).count():
+                    await pg.fill('#f_' + k, ''); await pg.locator('#f_' + k).blur()
+            await pg.select_option('#f_w23_sched', 'd5'); await pg.wait_for_timeout(150)
+            await pg.fill('#f_w23_shifts', '1'); await pg.fill('#f_w23_hours', '8'); await pg.fill('#f_w23_ppr', '10'); await pg.fill('#f_w23_chg', '2')
+            await pg.locator('#f_w23_chg').blur(); await pg.wait_for_timeout(300)
+            wb = L(pg, '#wt-box')
+            await top(pg, wb, 120)
+            await mark(pg, [{'loc': L(pg, '#f_w23_sched'), 'n': 1}, {'loc': L(pg, '#f_w23_shifts'), 'n': 2}, {'loc': L(pg, '#f_w23_hours'), 'n': 3},
+                            {'loc': L(pg, '.field:has(#f_w23_season)'), 'n': 4}, {'loc': L(pg, '#f_w23_ppr'), 'n': 5}, {'loc': L(pg, '#f_w23_chg'), 'n': 6},
+                            {'loc': L(pg, '#wt-sum'), 'n': 7, 'at': 'l'}])
+            await shot(pg, 'worktime', [wb, L(pg, '.field:has(#f_i23_down)')], pad=14)
+            await unmark(pg)
+        if want('units'):
+            u = L(pg, '#sf-1\\.6')
+            us = L(pg, '.field:has(#f_nat_DAI_milk) select.usel')
+            await top(pg, u, 110)
+            await us.select_option('kl'); await pg.wait_for_timeout(200)
+            await pg.fill('#f_nat_DAI_milk', '46600'); await pg.locator('#f_nat_DAI_milk').blur(); await pg.wait_for_timeout(300)
+            await mark(pg, [{'loc': L(pg, '#f_nat_DAI_milk'), 'n': 1, 'at': 'l'}, {'loc': us, 'n': 2, 'at': 'r'},
+                            {'loc': L(pg, '#sf-1\\.6 .u-conv').first, 'n': 3, 'at': 'l'}, {'loc': L(pg, '#sf-1\\.6 .calcline').first, 'n': 4, 'at': 'l'}])
+            await shot(pg, 'units', u, pad=14)
+            await unmark(pg)
+            await us.select_option('t'); await pg.fill('#f_nat_DAI_milk', '48000'); await pg.locator('#f_nat_DAI_milk').blur(); await pg.wait_for_timeout(200)
         if want('b52'):
             await top(pg, L(pg, '#sf-5\\.2'), 110)
             await mark(pg, [
@@ -571,6 +600,12 @@ async def main():
             await mark(pg, [{'loc': L(pg, '.work-side .big-rating'), 'n': 1}, {'loc': L(pg, '.work-side .kv').nth(1), 'n': 2, 'at': 'l'}, {'loc': L(pg, '.work-side .kv').nth(2), 'n': 3, 'at': 'l'}])
             await shot(pg, 'outlook', L(pg, '.work-side .result-col'), pad=12)
             await unmark(pg)
+        if want('fc_chart'):
+            await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(200)
+            sc = L(pg, '#scn-card')
+            await mark(pg, [{'loc': sc.locator('svg').first, 'n': 1, 'at': 'l'}, {'loc': sc.locator('.legend').first, 'n': 2, 'at': 'r'}])
+            await shot(pg, 'fc_chart', sc, pad=12)
+            await unmark(pg)
 
         # Недостаточно данных
         if want('insufficient'):
@@ -593,6 +628,17 @@ async def main():
                             {'loc': L(pg, '#btn-dossier'), 'n': 6}])
             await shot(pg, 'report', L(pg, '.content'), pad=0, extra_h=0)
             await unmark(pg)
+        if want('memo'):
+            await tab(pg, 'Аналитическая записка')
+            await pg.wait_for_timeout(300)
+            await shot(pg, 'memo', L(pg, '.content'), pad=0, extra_h=0)
+        if want('anketa'):
+            await tab(pg, 'Ввод данных')
+            await pg.click('button:has-text("Анкета")'); await pg.wait_for_timeout(250)
+            await mark(pg, [{'loc': L(pg, '#btn-anketa-load'), 'n': 1, 'at': 'l'}, {'loc': L(pg, '#btn-anketa-xlsx'), 'n': 2, 'at': 'l'}, {'loc': L(pg, '#btn-anketa-docx'), 'n': 3, 'at': 'l'}])
+            await shot(pg, 'anketa', [L(pg, 'button:has-text("Анкета")'), L(pg, '#btn-anketa-docx')], pad=16, extra_w=60)
+            await unmark(pg)
+            await pg.keyboard.press('Escape'); await pg.mouse.click(5, 5); await pg.wait_for_timeout(150)
         if want('save'):
             await pg.click('#btn-save'); await pg.wait_for_selector('#btn-save-confirm')
             await pg.select_option('#save-status', 'committee'); await pg.fill('#save-note', 'Комитет 25.11.2026')

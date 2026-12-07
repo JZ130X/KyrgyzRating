@@ -8,9 +8,9 @@ const {
 
 const ROOT = __dirname;
 const md = fs.readFileSync(path.join(ROOT, 'guide.md'), 'utf8');
-const FIG = { 1: 'overview', 2: 'sidebar', 3: 'help', 4: 'period', 5: 'profile', 6: 'profile_int', 7: 'years', 8: 'balance', 9: 'block3', 10: 'sfbox', 11: 'docs_src', 12: 'docs_general', 13: 'hint', 14: 'fields_read', 15: 'fields_imp', 16: 'sf_formula', 17: 'seg15', 18: 'gardens', 19: 'gardens2', 20: 'b22', 21: 'equip', 22: 'seasonal', 23: 'b4', 24: 'b52', 25: 'b53', 26: 'restr', 27: 'adj', 28: 'result', 29: 'insufficient', 30: 'fc_inputs', 31: 'fc_table', 32: 'fc_stress', 33: 'fc_stress_tip', 34: 'outlook', 35: 'rules', 36: 'report', 37: 'save', 38: 'archive', 39: 'next_year', 40: 'proc_check', 41: 'proc_committee', 42: 'proc_final', 43: 'protocol', 44: 'proc_monitor', 45: 'proc_actions', 46: 'demo', 47: 'settings', 48: 'settings2', 49: 'nbkr', 50: 'selfcheck', 51: 'dark' };
+const FIG = { 1: 'anketa', 2: 'overview', 3: 'sidebar', 4: 'help', 5: 'period', 6: 'profile', 7: 'profile_int', 8: 'years', 9: 'balance', 10: 'block3', 11: 'sfbox', 12: 'docs_src', 13: 'docs_general', 14: 'hint', 15: 'fields_read', 16: 'fields_imp', 17: 'sf_formula', 18: 'units', 19: 'seg15', 20: 'gardens', 21: 'gardens2', 22: 'b22', 23: 'equip', 24: 'worktime', 25: 'seasonal', 26: 'b4', 27: 'b52', 28: 'b53', 29: 'restr', 30: 'adj', 31: 'result', 32: 'insufficient', 33: 'fc_inputs', 34: 'fc_table', 35: 'fc_stress', 36: 'fc_stress_tip', 37: 'outlook', 38: 'fc_chart', 39: 'rules', 40: 'report', 41: 'memo', 42: 'save', 43: 'archive', 44: 'next_year', 45: 'proc_check', 46: 'proc_committee', 47: 'proc_final', 48: 'protocol', 49: 'proc_monitor', 50: 'proc_actions', 51: 'demo', 52: 'settings', 53: 'settings2', 54: 'nbkr', 55: 'selfcheck', 56: 'dark' };
 
-const FONT = 'Arial';
+const FONT = 'Times New Roman';
 const MONO = 'Consolas';
 const PAGE_W = 11906, PAGE_H = 16838, MARGIN = 1134; // A4, поля 2 см
 const CONTENT_W = PAGE_W - 2 * MARGIN; // 9638 DXA
