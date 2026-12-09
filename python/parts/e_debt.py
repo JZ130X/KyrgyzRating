@@ -321,6 +321,9 @@ def forecast_base(ctx, series, m3):
         fc["g_cap"] = cap
         nr = gnum(ctx, "newcap_rev")
         nm = parse_num(ctx["raw"].get("newcap_month"))
+        ny = ctx["raw"].get("newcap_yes")
+        if ny is not None and ny != "" and not raw_bool(ny):
+            nr = None
         if nr is not None and nr > 0 and nm is not None and 1 <= nm <= 12:
             newcap = min(nr * (13 - int(nm)) / 12.0, 0.5 * nr)
         if ctx["garden"]:
@@ -484,7 +487,7 @@ def adjustments(ctx, A, ev):
         items.append({"id": "state", "notches": n, "value": None, "plus": plus, "minus": minus})
     ps = parse_num(ctx["raw"].get("permit_share"))
     if ps is not None and ps >= 30:
-        items.append({"id": "event", "notches": -2 if gbool(ctx, "f_permit_active") else -1, "value": ps, "unit": "%"})
+        items.append({"id": "event", "notches": -2 if (gbool(ctx, "f_permit_active") and not gbool(ctx, "f22_quar")) else -1, "value": ps, "unit": "%", "in22": gbool(ctx, "f_permit_active") and gbool(ctx, "f22_quar")})
     pl = gnum(ctx, "pledge_owners")
     nm = gnum(ctx, "nonmarket_deals")
     n = 0
@@ -539,16 +542,85 @@ def adjustments(ctx, A, ev):
         caps.append("Дефолт за 5 лет — итоговая оценка не лучше B1")
     else:
         n = 0
-        if ev["type3"]:
-            n -= 1
         if ev["refused"]:
             n -= 1
         if n != 0:
-            items.append({"id": "credit", "notches": n, "value": None, "what": ("type3" if ev["type3"] else "") + ("+refused" if ev["refused"] else "")})
+            items.append({"id": "credit", "notches": n, "value": None, "what": "refused"})
+    qual_adjust(ctx, items)
     tot = 0
     for it in items:
         tot += it["notches"]
     return {"items": items, "notches": tot, "cap_b1": len(caps) > 0, "caps": caps}
+
+def qual_adjust(ctx, items):
+    # качественные корректировки: уровень + обоснование; дубли с количественными не учитываются; общий лимит
+    pledges_minus = False
+    state_plus = False
+    for it in items:
+        if it["id"] == "pledges" and it["notches"] < 0:
+            pledges_minus = True
+        if it["id"] == "state" and it.get("plus"):
+            state_plus = True
+    qs = 0
+    for a in QUAL_ADJ:
+        lv = gstr(ctx, a["id"])
+        lev = None
+        for l in a["levels"]:
+            if l["value"] == lv:
+                lev = l
+        if lev is None:
+            continue
+        why = gstr(ctx, a["id"] + "_why")
+        it = {"id": a["id"], "notches": lev["n"], "value": None, "qual": True, "level": lev["label"], "why": why, "skip": ""}
+        if len(why) < QUAL_LIMIT["min_why"]:
+            it["notches"] = 0
+            it["skip"] = "no_why"
+            _warn_once(ctx, "Качественная корректировка «%s» выбрана, но обоснование короче %d знаков — она не применяется." % (a["name"], QUAL_LIMIT["min_why"]))
+        elif a.get("dup") == "pledges" and pledges_minus:
+            it["notches"] = 0
+            it["skip"] = "dup"
+        elif a.get("dup") == "state_plus" and state_plus:
+            it["notches"] = 0
+            it["skip"] = "dup"
+        qs += it["notches"]
+        items.append(it)
+    lim = 0
+    if qs < -QUAL_LIMIT["down"]:
+        lim = -QUAL_LIMIT["down"] - qs
+    elif qs > QUAL_LIMIT["up"]:
+        lim = QUAL_LIMIT["up"] - qs
+    if lim != 0:
+        items.append({"id": "q_limit", "notches": lim, "value": None, "qual": True, "sum": qs})
+    qs += lim
+    # индивидуальная корректировка аналитика
+    lv = gstr(ctx, "ind_level")
+    lev = None
+    for l in IND_ADJ["levels"]:
+        if l["value"] == lv:
+            lev = l
+    if lev is None:
+        return
+    what = gstr(ctx, "ind_what")
+    why = gstr(ctx, "ind_why")
+    it = {"id": "ind", "notches": lev["n"], "value": None, "qual": True, "level": lev["label"], "what": what, "why": why, "skip": ""}
+    if len(what) < IND_ADJ["min_what"]:
+        it["skip"] = "no_what"
+    elif not gbool(ctx, "ind_check"):
+        it["skip"] = "no_check"
+    elif len(why) < IND_ADJ["min_why"]:
+        it["skip"] = "no_why"
+    if it["skip"]:
+        it["notches"] = 0
+        _warn_once(ctx, "Индивидуальная корректировка аналитика выбрана, но не применяется: нужно назвать обстоятельство, подтвердить, что его нет в скоркарде, и записать обоснование не короче %d знаков." % IND_ADJ["min_why"])
+    items.append(it)
+    tot = qs + it["notches"]
+    lim2 = 0
+    if tot < -IND_ADJ["down"]:
+        lim2 = -IND_ADJ["down"] - tot
+    elif tot > IND_ADJ["up"]:
+        lim2 = IND_ADJ["up"] - tot
+    if lim2 != 0:
+        items.append({"id": "ind_limit", "notches": lim2, "value": None, "qual": True, "sum": tot})
 
 def apply_rating(agg, adj):
     base = rating_index(agg)
@@ -819,6 +891,9 @@ def compute(raw, settings=None, haircut=None):
     A = {"fx_debt": B4["fx"]["debt"], "fx_rev": B4["fx"]["rev"], "debt": B4["debt"]["bal"], "debt_none": B4["debt"]["none"], "rev": nz(rev0), "equity": eq,
          "ffo": B4["fc"]["scores"]["ffo"], "cash": B4["debt"]["cash"], "undrawn": B4["debt"]["undrawn"]}
     adj = adjustments(ctx, A, ev)
+    for w_ in ctx["warnings"]:
+        if w_ not in res["warnings"]:
+            res["warnings"].append(w_)
     agg = aggregate(ctx, scores)
     base_idx, idx, capped = apply_rating(agg, adj)
     res["agg"] = agg
@@ -828,6 +903,16 @@ def compute(raw, settings=None, haircut=None):
     res["capped"] = capped
     res["rating_base"] = rating_info(base_idx, agg)
     res["rating"] = rating_info(idx, agg if idx == base_idx else None)
+    ind_n = sum(i["notches"] for i in adj["items"] if i["id"] in ("ind", "ind_limit"))
+    if ind_n != 0:
+        adj_m = dict(adj)
+        adj_m["notches"] = adj["notches"] - ind_n
+        _bm, idx_m, _cm = apply_rating(agg, adj_m)
+        res["rating_model"] = rating_info(idx_m, agg if idx_m == base_idx else None)
+        res["ind_notches"] = ind_n
+    else:
+        res["rating_model"] = None
+        res["ind_notches"] = 0
     # прогнозная оценка: 4.1–4.3 полностью по базовому сценарию
     fcs = B4["fc"]["scores"]
     sc_fc = scores_with(scores, {"4.1": fcs["s41"], "4.2": fcs["s42"], "4.3": fcs["s43"]})

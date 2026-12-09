@@ -9,7 +9,7 @@ GOLDEN = {
     "garden": "feecf84d8d344fe90cb682f594cc0f7542e96be6ba17663d5af5b625962f93c1",
     "mill": "96d24d430748c673a0142e94d12ee30cfc5f9172a85b7d6bb246cf5e9de46caf",
     "holding": "5715bd44a6c60addbd04bd005f59e5651d6c685db617b9f0b35e25af229a5106",
-    "problem": "d7455e0aaf317078520ce8ead7520058739414c6ef84efa6786e9dbe2d30402e",
+    "problem": "52b3ea1e563edfdd2abaa17b85bdfe7b97f9c3821d40aed378f1ee96562ecead",
 }
 
 def _base():
@@ -85,7 +85,7 @@ def selftest(verbose=False):
     chk("Системная реструктуризация не учитывается", r["restr"][0]["type"] == 1 and not r["credit"]["type3"] and not r["credit"]["default"])
     b["restr"] = [{"date": "01.03.2025", "reason": "system", "docs": False}]
     r = compute(b)
-    chk("Без документов → вид 3: 6.1 не лучше 10,5 и −1", r["restr"][0]["type"] == 3 and r["sf"]["6.1"]["score"] == 10.5)
+    chk("Без документов → вид 3: 6.1 не лучше 10,5, без корректировки", r["restr"][0]["type"] == 3 and r["sf"]["6.1"]["score"] == 10.5)
     b["restr"] = [{"date": "01.03.2025", "reason": "technical", "docs": True, "old_rate": 18, "new_rate": 12, "nbkr_rate": 15}]
     r = compute(b)
     chk("Ставка ниже рыночной → вид 4", r["restr"][0]["type"] == 4)
@@ -100,6 +100,54 @@ def selftest(verbose=False):
     s["f53_list"] = True
     r = compute(s)
     chk("Стоп-фактор ПФПД/ЛПД → оценка не присваивается", r["status"] == "stop" and r["message"] == "Оценка не присваивается: стоп-фактор ПФПД/ЛПД")
+    W = "Постановление о возбуждении дела № 45 от 10.02.2026, выписка из реестра"
+    s = dict(DEMO_CASES["dairy"]["inputs"])
+    r0 = compute(s)
+    s.update({"q_keyman": "m1", "q_keyman_why": W})
+    r = compute(s)
+    chk("Качественная: ключевое лицо с обоснованием → −1", r["adj"]["notches"] == r0["adj"]["notches"] - 1)
+    s["q_keyman_why"] = "коротко"
+    r = compute(s)
+    chk("Качественная без обоснования → 0 и предупреждение", r["adj"]["notches"] == r0["adj"]["notches"] and any("обоснование короче" in w for w in r["warnings"]))
+    s.update({"q_keyman_why": W, "q_owner": "m2", "q_owner_why": W, "q_court": "m2", "q_court_why": W})
+    r = compute(s)
+    chk("Качественные вместе не больше −2", r["adj"]["notches"] == r0["adj"]["notches"] - 2 and any(i["id"] == "q_limit" for i in r["adj"]["items"]))
+    s = dict(DEMO_CASES["dairy"]["inputs"])
+    r0 = compute(s)
+    s.update({"q_offtake": "p2", "q_offtake_why": W})
+    r = compute(s)
+    chk("Гарантированный сбыт на 2 года и дольше → +2", r["adj"]["notches"] == r0["adj"]["notches"] + 2)
+    s.update({"q_assets": "p1", "q_assets_why": W, "q_devfin": "p1", "q_devfin_why": W})
+    r = compute(s)
+    chk("Качественные вместе не больше +2", r["adj"]["notches"] == r0["adj"]["notches"] + 2 and any(i["id"] == "q_limit" for i in r["adj"]["items"]))
+    WI = "С 01.03.2027 вводится пошлина 15% на ввоз; 40% выручки компании — экспорт через Казахстан; в скоркарде событие после даты отчётности не учитывается (решение Совета ЕЭК № 12 от 01.12.2026)"
+    s = dict(DEMO_CASES["dairy"]["inputs"])
+    r0 = compute(s)
+    s.update({"ind_level": "m1", "ind_what": "Новая пошлина ЕАЭС с 2027 года", "ind_check": True, "ind_why": WI})
+    r = compute(s)
+    chk("Индивидуальная корректировка −1: итог на ступень хуже, оценка по модели прежняя", r["index"] == r0["index"] + 1 and r["rating_model"]["index"] == r0["index"])
+    s["ind_check"] = False
+    r = compute(s)
+    chk("Индивидуальная без подтверждения «нет в скоркарде» → 0", r["index"] == r0["index"] and r["rating_model"] is None)
+    s.update({"ind_check": True, "ind_level": "m2", "q_owner": "m2", "q_owner_why": W, "q_court": "m2", "q_court_why": W})
+    r = compute(s)
+    s2 = dict(DEMO_CASES["dairy"]["inputs"])
+    s2.update({"ind_level": "p2", "ind_what": "Новый экспортный контракт", "ind_check": True, "ind_why": WI, "q_offtake": "p2", "q_offtake_why": W})
+    r2 = compute(s2)
+    chk("Качественные и индивидуальная вместе не больше +2", r2["adj"]["notches"] == r0["adj"]["notches"] + 2 and any(i["id"] == "ind_limit" for i in r2["adj"]["items"]))
+    chk("Качественные и индивидуальная вместе не больше −3", r["adj"]["notches"] == r0["adj"]["notches"] - 3 and any(i["id"] == "ind_limit" for i in r["adj"]["items"]))
+    s = dict(DEMO_CASES["dairy"]["inputs"])
+    s.update({"permit_share": 40, "f_permit_active": True})
+    r = compute(s)
+    e1 = [i for i in r["adj"]["items"] if i["id"] == "event"][0]["notches"]
+    s["f22_quar"] = True
+    r = compute(s)
+    e2 = [i for i in r["adj"]["items"] if i["id"] == "event"][0]["notches"]
+    chk("Действующее ограничение учтено в 2.2 → событийный риск −1, а не −2", e1 == -2 and e2 == -1)
+    s = dict(DEMO_CASES["dairy"]["inputs"])
+    s.update({"state_share": 60, "q_support": "p1", "q_support_why": W})
+    r = compute(s)
+    chk("Поддержка группы не складывается с государственной", [i for i in r["adj"]["items"] if i["id"] == "q_support"][0]["skip"] == "dup")
     s = dict(DEMO_CASES["dairy"]["inputs"])
     s["i_undisclosed"] = 30
     r = compute(s)
@@ -596,6 +644,7 @@ def entry_summary(res, raw, settings):
         "final_index": res.get("index") if rated else None,
         "final_internal": res["rating"]["internal"] if rated else None,
         "final_national": res["rating"]["national"] if rated else None,
+        "ind_model_national": res["rating_model"]["national"] if rated and res.get("rating_model") else None, "ind_notches": res.get("ind_notches", 0) if rated else 0,
         "outlook_code": res["outlook"]["code"] if rated else None, "outlook_label": res["outlook"]["label"] if rated else None,
         "input_hash": res["input_hash"], "result_hash": res["result_hash"],
         "inputs": raw, "settings": settings,

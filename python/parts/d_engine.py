@@ -750,6 +750,10 @@ def cond_ok(ctx, token):
             return ctx["prot"] == arg
         if kind == "b21":
             return not b21_na(ctx, arg)
+        if kind == "set":
+            return gstr(ctx, arg) not in ("", "no")
+        if kind == "yes":
+            return gbool(ctx, arg)
         return True
     if token == "fx":
         return ctx["fx"]
@@ -2023,8 +2027,8 @@ def sf_61(ctx, ev):
         res["caps"].append({"name": "Дефолт", "text": "Дефолт за 5 лет (%s) — 6.1 = 20, −2 ступени, итог не лучше B1" % "; ".join(ev["default_reasons"]), "level": 20, "exact": True})
         return res
     if rep == "refused":
-        res = quant_result("6.1", "overdue", None, b, "lower", special=15)
-        res["caps"].append({"name": "Отказ в согласии", "text": "Компания отказала в согласии на запрос бюро — 15 баллов и −1 ступень", "level": 15, "exact": True})
+        res = quant_result("6.1", "overdue", None, b, "lower", special=12)
+        res["caps"].append({"name": "Отказ в согласии", "text": "Компания отказала в согласии на запрос бюро — 12 баллов (как без данных); сам отказ учитывается корректировкой −1 ступень", "level": 12, "exact": True})
         return res
     if rep != "yes":
         res = quant_result("6.1", "overdue", None, b, "lower")
@@ -2035,7 +2039,7 @@ def sf_61(ctx, ev):
         m36 = 0
     res = quant_result("6.1", "overdue", m36, b, "lower", strict=True)
     if ev["type3"]:
-        apply_cap(res, 10.5, "Вынужденная реструктуризация", "Реструктуризация вида 3 за 36 месяцев — не лучше 10,5 и −1 ступень")
+        apply_cap(res, 10.5, "Вынужденная реструктуризация", "Реструктуризация вида 3 за 36 месяцев — не лучше 10,5 (отдельной корректировки нет)")
     cur = parse_num(ctx["raw"].get("i61_current"))
     if cur is not None and cur > 30:
         apply_cap(res, 13.5, "Текущая просрочка", "Текущая просрочка более 30 дней — не лучше 13,5")
@@ -2077,8 +2081,6 @@ def sf_63(ctx, ev):
             ind_eval("6.3.Г", parse_num(ctx["raw"].get("i63G")), src_ok(ctx, "s63A"))]
     res = metric_score(inds)
     res["indicators"] = inds
-    if ev["default"]:
-        apply_cap(res, 18, "Дефолт за 5 лет", "Дефолт или судебное взыскание за 5 лет — не лучше Caa (18)")
     if gbool(ctx, "f63_owners90"):
         apply_cap(res, 15, "Просрочка владельцев", "У ключевых владельцев просрочка свыше 90 дней за 36 месяцев — не лучше B (15)")
     return res

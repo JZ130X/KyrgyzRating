@@ -304,7 +304,7 @@ def build_config():
         "margin_groups": MARGIN_GROUPS, "seasonality_scales": SEASONALITY_SCALES, "v_default": V_DEFAULT, "c_default": C_DEFAULT,
         "blocks": BLOCKS, "subfactors": SUBFACTORS, "sf_codes": SF_CODES, "metrics": METRICS, "indicators": INDICATORS,
         "garden_kinds": GARDEN_KINDS, "garden_phases": GARDEN_PHASES, "livestock": LIVESTOCK, "commodity_groups": COMMODITY_GROUPS,
-        "integrity_tests": INTEGRITY_TESTS, "test_options": TEST_OPTIONS, "caps": CAPS, "adjustment_rules": ADJUSTMENT_RULES,
+        "integrity_tests": INTEGRITY_TESTS, "test_options": TEST_OPTIONS, "caps": CAPS, "adjustment_rules": ADJUSTMENT_RULES, "qual_adj": QUAL_ADJ, "qual_limit": QUAL_LIMIT, "ind_adj": IND_ADJ,
         "sufficiency_rules": SUFFICIENCY_RULES, "outlooks": OUTLOOKS, "outlook_rules": OUTLOOK_RULES, "stress_scenarios": STRESS_SCENARIOS,
         "archive_statuses": ARCHIVE_STATUSES_CFG, "committee": COMMITTEE_CFG, "docs_cfg": DOCS_CFG, "fields": FIELDS, "year_rows": YEAR_ROWS, "year_labels": YEAR_LABELS,
         "group_periods": GROUP_PERIODS, "next_year": NEXT_YEAR_CFG,
@@ -479,6 +479,10 @@ def committee_report_md(res, raw=None):
         val = ""
         if it.get("value") is not None:
             val = " (%s %s)" % (_n(it["value"], 2 if it.get("unit") == "x" else 1), it.get("unit", ""))
+        if it["id"] == "ind":
+            val = " — " + it["level"] + ({"no_what": " (не применена: не названо обстоятельство)", "no_check": " (не применена: не подтверждено, что его нет в скоркарде)", "no_why": " (не применена: обоснование короче 100 знаков)"}.get(it["skip"], "") or (". Обстоятельство: " + it["what"] + ". Обоснование: " + it["why"]))
+        elif it.get("qual") and it["id"] not in ("q_limit", "ind_limit"):
+            val = " — " + it["level"] + ({"no_why": " (не применена: нет обоснования)", "dup": " (не применена: уже учтено)"}.get(it["skip"], "") or (". Обоснование: " + it["why"]))
         L.append("- %s: %s ступ.%s" % (names[it["id"]], fmt_num(it["notches"], 0), val))
     L.append("")
     if res["restr"]:
