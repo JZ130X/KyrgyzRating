@@ -1,0 +1,317 @@
+1367	All hours of the period (
+1368	Everything the company imported or bought for foreign currency: raw materials, packaging, feed, fertilisers, spare parts for production.
+1369	Total
+1370	Total assets
+1371	In total not more than −{#}
+1372	Total liabilities
+1373	of total payables (
+1374	of total irrigated area
+1375	of all loans received
+1376	final decisions on violations of currency and customs legislation ({#}.A); overdue taxes and contributions ({#}); disputes over rights to land and key assets (adjustment “{Q}”); disputes over permit revocation (“{Q}”)
+1377	Coming into bearing
+1378	Bearing start, year
+1379	second forced restructuring within {#} months
+1380	Second C.
+1381	It is part of the “{Q}” field and is not added to it.
+1382	You enter data from the financial statements and documents — the program itself assigns each indicator to a category, calculates the scores, applies caps and adjustments, builds the forecast and stress scenarios and prepares the committee report.
+1383	Select the company's type of activity.
+1384	Select an assessment on the left.
+1385	Select the rating the committee approves.
+1386	Select a subsector — based on it the program selects the weights and thresholds from “{Q}”, the physical volume, margin and seasonality scales, the list of value-added products, the key raw material, the seasonal debt rule and the stress scenario parameters.
+1387	Select a subsector in the field above.
+1388	Select a subsector in the company profile.
+1389	Select the outlook the committee approves.
+1390	Select the working week — the calculation will appear here.
+1391	Select the committee decision.
+1392	Select the country to which the company sells most and enter the revenue for that country only.
+1393	Select the legal form in the company profile (the “{Q}” field); the questions for an LLC are different.
+1394	selected in the company profile
+1395	select
+1396	Withdrawal of assets from the company
+1397	Auditor's opinion: unqualified — everything is fine; qualified — there are remarks; adverse or disclaimer — the statements cannot be trusted.
+1398	The withdrawal continues at the assessment date or affects land, a production facility, a trademark or the main contracts
+1399	The withdrawal continues at the assessment date or affects land, a production facility, a trademark or the main contracts → −{#}.
+1400	Export archive to Excel (CSV)
+1401	The worst scenario row is highlighted — the stress rating is calculated from it.
+1402	Buyback of shares (stakes) from owners
+1403	Buyback of shares (stakes) from owners — year before last
+1404	Buyback of shares (stakes) from owners — last year
+1405	Buyback of shares (stakes) from owners — previous year
+1406	Buyback of own shares
+1407	Buyback of own shares from shareholders
+1408	forced
+1409	Forced
+1410	Forced restructuring
+1411	forced restructuring within {#} months
+1412	Tree losses and irreversible damage
+1413	Losses are averaged over the area of the blocks.
+1414	Lost and missing
+1415	Payment of the share value to a withdrawing participant
+1416	Payment of the share value to withdrawn participants
+1417	Payouts to owners and net profit for {#} years are taken from the “{Q}” table.
+1418	Payments to founders
+1419	Dividends paid or declared for the year.
+1420	Any AML/CFT and sanctions stop factor is met
+1421	Compound feed output, thou. t per year
+1422	Compound feed output, thou. t per year:
+1423	Finished compound feed produced, including feed for the group's own farms.
+1424	Compound feed produced over {#} months
+1425	Marketable fish grown, live weight (sales plus stock growth in cages); for processors — fish input.
+1426	Farming: fish diseases, overheating or water shortage
+1427	Farming: fish diseases, overheating or water shortage; processing: rising raw fish prices
+1428	Revenue
+1429	Revenue — {#} years ago
+1430	Revenue — year before last
+1431	Revenue — last year
+1432	Revenue — previous year
+1433	Revenue in {#} — {#} bln som, almost one and a half times higher in five years ({#} bln in {#});
+1434	Revenue = base × ({#} + g), g = the smaller of business-plan growth and the NBKR inflation forecast + {#} p.p.; a decline per the business plan is taken in full.
+1435	Foreign currency revenue for the last year
+1436	Foreign currency revenue for the last year (including exports priced in foreign currency)
+1437	Revenue for April–June of the last year.
+1438	Annual revenue
+1439	Revenue for July–September of the last year.
+1440	Revenue for October–December of the last year.
+1441	Revenue minus cost of sales and operating expenses (selling, general and administrative) — before loan interest, exchange differences and profit tax.
+1442	revenue in the largest sales market
+1443	Revenue in the largest sales market
+1444	Revenue in the largest sales market, som.
+1445	revenue from the {#} largest customers
+1446	Revenue from the {#} largest customers
+1447	Revenue from the {#} largest customers, som.
+1448	revenue from the largest customer
+1449	Revenue from the largest customer
+1450	Revenue from the largest customer, som.
+1451	revenue from perennial plantations
+1452	Revenue from perennial plantations
+1453	Revenue from perennial plantations, som.
+1454	Revenue from it is counted only from this month to the end of the year.
+1455	Revenue from sale of goods
+1456	revenue from value-added products
+1457	Revenue from value-added products
+1458	Revenue from value-added products, som.
+1459	Revenue from sale of products (works, services)
+1460	revenue from exports to the largest country
+1461	Revenue from exports to the largest country
+1462	Revenue from exports to the largest country −{#}%;
+1463	Revenue from exports to the largest country, som.
+1464	Revenue from exports to the single largest country for the last year
+1465	business-plan revenue for {#} months (without new capacity)
+1466	Business-plan revenue for {#} months (without new capacity)
+1467	Business-plan revenue for {#} months (without new capacity), som.
+1468	Revenue by type of activity
+1469	revenue per tax return for the same year
+1470	Revenue per tax return for the same year
+1471	Revenue per tax return for the same year, som.
+1472	revenue at state-regulated prices
+1473	Revenue at state-regulated prices
+1474	Revenue at state-regulated prices, som.
+1475	revenue under own trademarks
+1476	Revenue under own trademarks
+1477	Revenue under own trademarks, som.
+1478	Last year's revenue —
+1479	Last year's revenue — {#} mln som, EBITDA — {#} mln som (margin {#}%; {#}-year average — {#}%).
+1480	Last year's revenue from the “{Q}” section:
+1481	Revenue grows by {#}–{#}% a year, EBITDA — from {#} to {#} mln som over five years.
+1482	Fish processing revenue
+1483	Q1 revenue of the last year
+1484	Q2 revenue
+1485	Q3 revenue
+1486	Q4 revenue
+1487	revenue dependent on a single permit or regulator
+1488	Revenue dependent on a single permit or regulator
+1489	Revenue dependent on a single permit or regulator, som.
+1490	Revenue the company receives in foreign currency or at a price linked to foreign currency (exports) for the last year, in som.
+1491	Revenue, som
+1492	Revenue: compound feed
+1493	Revenue: oils and fats
+1494	Revenue: dairy
+1495	Revenue: flour milling
+1496	Revenue: meat processing
+1497	Revenue: primary production (livestock)
+1498	Revenue: beekeeping
+1499	Revenue: crops and horticulture
+1500	Revenue: fisheries
+1501	Revenue: sugar production
+1502	Revenue: fruit and nut drying and processing
+1503	Revenue: cotton ginning
+1504	of revenue in the statements
+1505	of business-plan revenue
+1506	of last year's revenue
+1507	of last year's revenue (growth)
+1508	of crops and horticulture revenue
+1509	of fisheries revenue
+1510	of revenue of the same year
+1511	of revenue.
+1512	Do not include revenue from new plants, lines, farms and orchards here: it is entered separately below.
+1513	High creditworthiness; some sensitivity to adverse conditions.
+1514	High credit risk; limited safety margin.
+1515	high level
+1516	The supreme body of an LLC is the general meeting of participants (Art.
+1517	Deduction of {#}% of inventories from debt is made only if all three conditions are met.
+1518	Liquid inventories are deducted from debt only if they are confirmed by warehouse documents, insured and stored for not more than {#} months.
+1519	higher by
+1520	higher than current by
+1521	higher than current by {#} notch
+1522
+1523	—
+1524	are not in the program — take them into account in “{Q}”.
+1525	in last-year prices
+1526	ha
+1527	ha; standard harvest by year
+1528	Gala / M{#}
+1529	Guarantees issued
+1530	Guarantees and sureties for related parties
+1531	guaranteed water source
+1532	Guaranteed water source
+1533	Guaranteed water source (own well or water use agreement)
+1534	Guaranteed sales under long-term contracts
+1535
+1536	Where to find:
+1537	Winter loss of bee colonies, pesticide poisoning
+1538	The main raw material bought from others: milk for a dairy, wheat for a mill, livestock for a meat plant, oilseeds for an oil plant.
+1539	The company's main risks, based on the data presented above.
+1540	Main industry shock
+1541	Main industry shock, EBITDA in the scenario — {#} mln som.
+1542	Main industry shock, EBITDA in the scenario — −{#} mln som.
+1543	The industry's main risk materialises during the year: drought, frost, epizootic, a sharp rise in raw material prices or a fall in product prices.
+1544	Depth and diversity of credit history
+1545	Beef and mutton
+1546	Beef and mutton — {#}% of revenue, gross profit {#} mln som · key
+1547	Beef and mutton;
+1548	Beef, live cattle
+1549	year
+1550	Year
+1551	Year {#} → balance sheet date {#}.{#}; balance sheet {#}.{#} → last full year {#}
+1552	Year of manufacture (overhaul)
+1553	Year of manufacture per passport; an overhaul with replacement of main units per report counts as manufacture in the year of overhaul.
+1554	The year or dates are taken from the “{Q}” block in the company profile
+1555	a year ago
+1556	year not specified
+1557	Planting year
+1558	Year of the last harvest
+1559	Year of the latest annual statements: for example, in {#} with statements for {#}, enter {#}.
+1560	Year of loss
+1561	year?
+1562	years
+1563	Annual statements for a full year
+1564	Annual statements for the last year are published
+1565	Annual statements for the last year are published (Kyrgyz Stock Exchange, media or company website)
+1566	Annual requirement — {#} thou. t of milk:
+1567	Annual requirement for key raw material
+1568	Annual requirement for key raw material (live cattle and poultry; for poultry farms — feed)
+1569	Annual requirement for key raw material (grain, meal and cake, premixes)
+1570	Annual requirement for key raw material (fish feed, fish stocking material)
+1571	Annual requirement for key raw material (feed, breeding stock)
+1572	Annual requirement for key raw material (oilseeds; for refining — crude oil)
+1573	Annual requirement for key raw material (food grain)
+1574	Annual requirement for key raw material (bee colonies and queens, supplementary feed (sugar), veterinary drugs)
+1575	Annual requirement for key raw material (sugar beet; for raw sugar processing — raw sugar)
+1576	Annual requirement for key raw material (fresh fruit, nuts in shell)
+1577	Annual requirement for key raw material (raw milk)
+1578	Annual requirement for key raw material (raw cotton)
+1579	of the annual raw material requirement
+1580	— the year after the last full financial year
+1581	head
+1582	Golden Delicious / M{#}
+1583	Vote
+1584	Voting
+1585	Voting
+1586	voting — more than half is needed.
+1587	State land deeds, lease agreements, contracts for season inputs
+1588	State land deeds, lease agreements; contracts for season inputs {#}
+1589	state stake from {#}% or strategic facility (+{#})
+1590	State support
+1591	State support.
+1592	State subsidies
+1593	The state regulated flour or bread prices in the last {#} years
+1594	Finished products from meat already counted are not counted; egg poultry farms:
+1595	Preparing PDF…
+1596	Done:
+1597	There is no ready-made share — the program calculates it: company sales volume in the segment / Kyrgyz market volume × {#}.
+1598	Boundary “{Q}”:
+1599	Grant
+1600	Pelleted complete compound feed, concentrates (protein-vitamin-mineral), premixes, specialised feed (for trout, broilers, calves)
+1601	Schedule of planned preventive maintenance; production plan with a seasonal shutdown; operating schedule (shifts, days off)
+1602	Repayment schedules to loan agreements; bank letters
+1603	Grafted walnut (in shell)
+1604	Seedling walnut (in shell)
+1605	group
+1606	Margin group
+1607	Margin group — mixed by group shares
+1608	Margin group — mixed by group shares; the seasonal debt rule applies.
+1609	Margin group II if processing gives {#}% of revenue or more.
+1610	Margin group:
+1611	Margin group: mixed (I {#}%, II {#}%, III {#}%).
+1612	group I — commodity processing;
+1613	group II — protein products and fruit;
+1614	group III — primary production (fish processing from {#}% of revenue — group II);
+1615	group III — primary production;
+1616	A group where no subsector gives {#}% of revenue and at least two subsectors give {#}% or more each.
+1617	Margin groups per methodology:
+1618	Groups with one main raw material are combined: grains with flour and bread; oilseeds with oil and meal.
+1619	Intensive pear (quince rootstock)
+1620	Traditional pear, quince
+1621	Customs declaration
+1622	Density per {#} ha
+1623	yes
+1624	Yes → {#} = {#} points (Ba)
+1625	Yes → {#} = Ca ({#}), result not above B{#}
+1626	Yes → {#} not better than {#}
+1627	Yes → {#} not better than B ({#})
+1628	Yes → {#} not better than Caa ({#})
+1629	Yes → {#} not better than Caa ({#}) and result −{#} notch
+1630	Yes → default:
+1631	Yes → {#} notches WORSE instead of {#} (unless ticked in {#})
+1632	Yes → no point for absence of violations
+1633	Yes → no point for sanctions clearance
+1634	Yes → the rating is {#} notch BETTER
+1635	Yes → outlook “{Q}”
+1636	Yes → outlook “{Q}”, review no later than {#} days
+1637	Yes → stop factor: no rating is assigned
+1638	Gives {#} points out of {#} of indicator {#}.A.
+1639	Data — from the “{Q}” table.
+1640	Block {#} data are taken from the “{Q}” section and the “{Q}” tab.
+1641	NBKR bulletin data in the settings are corrupted — not used.
+1642	Data for adjustments
+1643	Data for the forecast and stress scenarios
+1644	Data for stress scenarios
+1645	Data for the last {#} months (LTM)
+1646	No data entered.
+1647	Data opened:
+1648	the data are transferred to the form on the “{Q}” tab — just as if you had entered them yourself; the program immediately calculates the rating and outlook and prepares the report.
+1649	Data by year
+1650	Data by year — last year first, then earlier years
+1651	The program fills in the data itself; the analyst writes explanations and opinion directly in the document — in the fields under the section headings.
+1652	The company's own data
+1653	The company's own data are not accepted: both indicators are treated as without data.
+1654	Data of its own segments
+1655	data.json
+1656	no tax data — assumed {#}
+1657	No data on the standard and auditor
+1658	Date
+1659	Balance sheet date
+1660	Balance sheet date {#}.{#} is a year end: select annual statements and the last full financial year {#}.
+1661	Balance sheet date {#}.{#} does not match the end of the last full financial year ({#}.{#}) — check the year and the balance sheet date.
+1662	Balance sheet date {#}.{#} is later than the assessment date {#}.{#}.
+1663	Balance sheet date {#}.{#}: interim statements and LTM refer to {#} — the year after the last full financial year {#}.
+1664	Balance sheet date at which debt, cash and inventories are taken.
+1665	Meeting date
+1666	The meeting date is earlier than the second analyst's review date.
+1667	Meeting date:
+1668	Meeting date: enter in DD.MM.YYYY format.
+1669	date not specified — treated as within the period
+1670	Withdrawal date
+1671	The withdrawal date is earlier than the committee decision date.
+1672	Withdrawal date: enter in DD.MM.YYYY format.
+1673	Assessment date
+1674	Review date
+1675	The review date is earlier than the assessment date.
+1676	Review date: enter in DD.MM.YYYY format.
+1677	Decision date
+1678	Date saved
+1679	Dates of Orozo Ait and Kurman Ait for
+1680	DD.MM.YYYY
+1681	Receivables from related parties
+1682	Receivables from founders
+1683	Devaluation of the som (C{#}) is rather beneficial for the company because of export revenue.

@@ -1,0 +1,252 @@
+2361	Segment data source
+2362	Verification sources
+2363	Verification sources (lists, registers, databases)
+2364	Raw material sources and contracts, capacity and operating schedule, equipment condition, downtime, certificates, risk protection.
+2365	sources
+2366	Sources recorded
+2367	Sources recorded {#}, confirmed by attached documents — {#}.
+2368	Sources specified:
+2370	Result
+2371	Result without the analyst's individual adjustment
+2372	Result for the year after interest and profit tax; a loss — with a minus sign.
+2373	Result:
+2374	Balance sheet totals
+2375	Total
+2376	Total assets
+2377	Total assets and total liabilities and equity differ by not more than {#}% of assets
+2378	Total assets and total liabilities and equity differ by not more than {#}% of assets.
+2379	Total equity
+2380	Total liabilities
+2381	Total liabilities + equity.
+2382	Total liabilities and equity
+2383	Total liabilities and equity
+2384	Final
+2385	Final (internal)
+2386	Final rating
+2387	The total line of the cash flow statement: by how much cash increased (+) or decreased (−) during the year.
+2388	The final notch on the national scale. kgAAA — the highest creditworthiness among Kyrgyz borrowers, kgBBB — moderate, kgBB and below — significant risk.
+2389	Total assets of the balance sheet.
+2390	Total liabilities and equity of the balance sheet.
+2391	Total lines of the balance sheet, income statement and cash flow statement sections equal the sum of lines
+2392	Total lines of the balance sheet, income statement and cash flow statement sections equal the sum of lines.
+2393	Jul
+2394	July
+2395	Jun
+2396	June
+2397	Attached to the minutes:
+2402	Each commodity group — one row.
+2403	Each indicator is assigned to a category by the methodology thresholds and gets its score (Aaa {#}, Aa {#}, A {#}, Baa {#}, Ba {#}, B {#}, Caa {#}, Ca {#}).
+2404	Each loan or credit line — one row: amount (outstanding debt at the balance sheet date; for a credit line — the drawn part) and the annual contractual rate.
+2405	Each segment with a revenue share of {#}% or more is assessed on the scale of its subsector; scores are weighted by revenue shares rescaled to {#}%.
+2406	Kazakh tenge (KZT)
+2407	Like a school ranking: first place is better than tenth.
+2408	How to enter shares
+2409	Like the date at the top of a letter: set it once, and all years in the form count from it (table “{Q}”, “{Q}”, “{Q}”, “{Q}”).
+2410	Like a medical record: the whole history is visible.
+2411	How the company serviced its debts in the past — direct evidence of payment discipline.
+2412	How the company paid banks: on time or late.
+2413	How the company pays suppliers, the budget, the Social Fund and employees.
+2414	May be called in the statements:
+2415	How obtained
+2416	How to use
+2417	How it is calculated
+2418	as stated
+2419	How it is counted
+2420	How to learn:
+2421	How to read the scales
+2422	What share of the company's equity belongs to the state (republic, government bodies, state companies), %.
+2423	Which statements are available for the latest period
+2424	What part of all loans received during the period (by amount) was repaid without overdue of more than {#} days, %.
+2425	What part of annual revenue was received in cash from customers, %.
+2426	What part of revenue depends on a single permit or a single regulator (for example, export approval to one country), %.
+2427	What part of revenue or purchases over {#} months comes from counterparties in countries on the FIS list of high-risk countries, %.
+2428	What part of revenue is sold at prices set or capped by the state, %.
+2429	What part of the annual key raw material requirement is imported from one country, %.
+2430	What part of the irrigated area is covered by an agreement with a water user (water users' association, water management body), %.
+2431	What part of the crops is irrigated from an own source: own well or a water use agreement with a water limit.
+2432	What part of the value of crops, livestock or other biological assets is insured, %.
+2433	What part of the sum of the fields above is not paid on time — overdue by more than {#} days beyond the contractual term or tax due date.
+2434	What part of fertilisers and seeds is imported from one country, % of the season requirement.
+2435	What circumstance is taken into account
+2436	What share of revenue the company plans to keep as operating profit before interest, taxes and depreciation (EBITDA).
+2437	What part of debt the company can repay in a year from the money left after interest, tax and payouts to owners.
+2438	What part of the critical load (refrigerators, lines, pumps) is covered by own generators or a second power feed, %.
+2439	drip or micro-sprinkler irrigation
+2440	drip or micro-sprinkler irrigation ({#}%)
+2441	Drip irrigation
+2442	Capex on machinery and equipment over {#} years
+2443	Capex consistent with fixed asset movements
+2444	Equity and reserves
+2445	capitalisation of interest without interest on it
+2446	Capitalisation of interest without interest on it
+2447	Capital investments
+2448	Capital investments for {#} months per the approved plan
+2449	Quarantine or ban
+2450	Cash on hand and current accounts
+2451	Cat.
+2452	Categories Aaa … Ca
+2453	Category
+2454	The category is determined only by the threshold: for example, the largest customer gives {#}% of revenue — that is A ({#}–{#}%).
+2455	Category per the decision table:
+2456	Qualitative adjustment “
+2457	Qualitative adjustment “{Q}” is selected, but the justification is shorter than {#} characters — it is not applied.
+2458	Qualitative.
+2459	Qualitative adjustments
+2460	Qualitative adjustments and the analyst's individual adjustment together — not more than {#} notches down and {#} up: overstating a rating costs more than understating it, so judgemental improvement is more modest than deterioration
+2461	Quality and transparency of financial reporting
+2462	Quality and transparency of financial reporting: integrity tests
+2463	Reporting quality
+2464	Commercial bank
+2465	A block is a plot with one species, variety, rootstock and planting year.
+2466	Perennial plantation blocks (inventory report)
+2467	orchard blocks
+2468	Quarterly revenue is needed for seasonality ({#}.C) and crisis liquidity.
+2469	Quarterly statements for {#}
+2470	Quorum — at least
+2471	kW
+2472	kg
+2473	Chinese yuan (CNY)
+2474	NBKR key rate at the end of the reporting period
+2475	NBKR key rate not specified — the check for an abnormally low rate (interest recalculation at the market rate) was not performed.
+2476	Key rate not specified — check not performed.
+2477	Key raw material
+2478	Key raw material of this segment bought from other companies (not from its own group) for the last year.
+2479	A key segment is a commodity group from {#}% of external revenue with positive gross profit.
+2480	Key risks
+2481	Sales ledger {#}
+2482	The “{Q}” button sends the assessment to the archive together with data, documents and settings.
+2483	to all new calculations.
+2484	Covenants are loan agreement conditions the company must comply with: for example, keep Debt/EBITDA not above {#}×, not take new loans or issue guarantees without the bank's consent, not distribute profit to owners if conditions are breached.
+2485	When the analyst checked the company, its owners and managers against sanctions lists and databases.
+2486	When a subsector is selected in the company profile, the program takes its weights, thresholds and market rate from here; for an agroholding the physical volume and margin thresholds are taken from the subsectors of its segments.
+2487	When no rating is assigned
+2488	code
+2489	Code
+2490	Calculation code
+2491	Calculation code:
+2492	Calculation code: data
+2498	Code of the current calculation: the same data always give the same code
+2499	Sausages, delicatessen, semi-finished products, ready meals, canned goods, packaged chilled meat in consumer packaging, packaged and labelled eggs
+2500	Quantitative subfactors: thresholds
+2501	quantitative
+2502	Quantitative subfactor
+2503	A body that takes the rating decision by vote.
+2504	Combine harvester
+2505	Compound feed and bran
+2506	Compound feed
+2507	Compound feed — {#}% of revenue, gross profit {#} mln som · key
+2508	Compound feed (external sales)
+2509	Compound feed {#}%;
+2510	Compound feed;
+2511	Compound feed: import risk management
+2512	Compound feed plant
+2513	Committee
+2514	Committee & monitoring
+2515	The committee changed the program's outlook:
+2516	The committee considers an assessment only after a second analyst's review without comments.
+2517	Committee:
+2518	Committee: conflict of interest → no quorum
+2519	Committee: the reviewer cannot be the same analyst
+2520	Comment
+2521	Comment (optional)
+2522	companies
+2523	Company
+2524	Untitled company
+2525	The company is included in the register of enterprises approved for export to the EAEU or third countries
+2526	The company is included in the register of enterprises approved for export to the EAEU or third countries ({#} point);
+2527	The company is included by a legal act in the list of strategic or systemically important facilities
+2528	The company is part of a group (holding)
+2529	The company is part of a group without consolidated statements — not better than Ba ({#})
+2530	The company is in the register of enterprises allowed to export to the EAEU or third countries (for example, Rosselkhoznadzor approval). +{#} point to {#}.A.
+2531	The company ranks second ({#}%), the leader has {#}%, followed by several medium plants and many small workshops.
+2532	The company is launching new capacity in the next {#} months
+2533	The company knows in advance what it will sell and at what price: a reliable buyer is obliged to buy the agreed volume.
+2534	The company is protected against exchange rate growth: it pays the supplier in som, or its FX revenue (exports) covers at least {#}% of the import value, or the rate or price in som is fixed in the contract, or there is an FX forward with a bank.
+2535	The company is named a strategic or systemically important facility in a government resolution or law.
+2536	The company is not part of a group, there are no related companies with significant turnover (loans to related parties — {#} mln som, related-party receivables — {#} mln som).
+2537	The company has not provided an ageing analysis of payables (how much is on time and how much is overdue and by how many days).
+2538	The company does not disclose who its ultimate owners (individuals) are.
+2539	Company not specified
+2540	the company is exempt from profit tax
+2541	The company is exempt from profit tax
+2542	The company is exempt from profit tax — the program uses a tax of {#}.
+2543	The company refused consent to the enquiry
+2544	The company refused consent to the bureau enquiry — {#} points (as without data); the refusal itself is reflected by a −{#} notch adjustment
+2545	The company refused consent to the bureau enquiry.
+2546	The company refuses to disclose its ultimate beneficial owners
+2547	The company has shown who its participants are and whom it is related to: group chart and list of related parties with transactions
+2548	The company has shown who owns it and whom it is related to: group chart and list of related parties with transactions
+2549	The company has operated since {#}, the plant is located in Chui region.
+2550	The company, beneficial owner or manager is under sanctions — {#} = Ca ({#}); final rating not above B{#}
+2551	The company, beneficial owner or manager is under US, EU or UK sanctions
+2552	company, beneficial owner, manager
+2553	The company, beneficial owner, manager or chief accountant is on the sanctions lists of the FIS or the UN Security Council
+2554	The company, its ultimate owner or manager is on the sanctions lists of the US (OFAC), the EU or the UK.
+2555	The company, its ultimate owner, manager or chief accountant is on the lists of the FIS or the UN Security Council (terrorism, extremism, proliferation of weapons).
+2556	Company, TIN, analyst
+2557	The company, ultimate beneficial owner or manager is under sanctions → {#} = Ca ({#}) and the final rating is not above B{#}
+2558	The company, ultimate beneficial owner, manager or chief accountant is on the sanctions lists of the FIS or the UN Security Council
+2559	Damage compensation
+2560	End of period, years
+2561	Ultimate beneficial owners not disclosed (refusal or undisclosed part over {#}% of equity)
+2562	Ultimate beneficial owners are disclosed down to individuals and confirmed by documents; the information matches the registration authority
+2563	Ultimate owners are disclosed down to individuals, this is confirmed by documents, and the data match the register of legal entities. +{#} point to {#}.A.
+2564	Consolidated sales register for {#}
+2565	Conflict of interest
+2566	Concentration:
+2567	Fish feed, fish stocking material
+2568	feed, breeding stock
+2569	Feed, breeding stock
+2570	Cows, breeding bulls
+2571	Cows, breeding bulls — {#};
+2572	Short history
+2573	Short series ({#} years)
+2574	Short margin series
+2575	Adjustment
+2576	Adjustments
+2577	Final rating adjustments
+2578	Final rating adjustments do not apply.
+2579	Final rating adjustments: quantitative ones are calculated automatically, qualitative and individual ones — at the analyst's choice with a justification
+2580	Adjustments change the rating by
+2581	Adjustments change the rating by −{#} notches:
+2582	Adjustments change the rating by −{#} notch:
+2583	No adjustments apply: no formula trigger is met.
+2584	No adjustments apply.
+2585	judgemental adjustments together gave
+2586	Adjustments are applied to the rating based on the scorecard score.
+2587	Adjustments, notches
+2588	Coefficient to standard
+2589	{#}-month coefficient
+2590	{#}-month coefficient {#}×
+2591	Liquidity coverage ratio
+2592	KR-{#}
+2593	Short-term bank loans
+2594	Short-term and long-term loans, borrowings and leases at this date — like the four financial debt fields in the balance sheet.
+2595	Current and non-current liabilities together
+2596	Short-term loans and borrowings
+2597	Current liabilities that are not loans: accrued expenses, tax and wage payables, advances received, other.
+2598	Short-term debt without repayments for {#} months → warning
+2599	There is short-term debt
+2600	There is short-term debt but “{Q}” is not entered — the program assumes there will be no repayments: debt does not decrease in the forecast, crisis liquidity is calculated without repayments.
+2601	lenders,
+2602	Credit history
+2603	Credit history — {#} years, {#} lenders; the largest overdue in {#} years — {#} days, no current overdue.
+2604	Credit history and payment discipline
+2605	Credit history and payment discipline — average score {#}
+2606	Credit history and events
+2607	Credit history shorter than {#} months — not better than {#}
+2608	Loan agreements, repayment schedules, bank letters on outstanding debt and rate at the balance sheet date.
+2609	Loan agreements, bank letters
+2610	loan agreements, bank letters; loans:
+2611	Loan agreements: rate terms
+2612	Credit bureau reports “{Q}” and “{Q}” of {#}.{#}
+2613	Credit bureau reports “{Q}” of {#}.{#}
+2614	Credit bureau reports for all group companies
+2615	Loan agreement or credit line agreement; drawdown and repayment schedule; lender's letter on the available balance
+2616	Credit bureau report “{Q}” of {#}.{#}
+2617	No payables — {#}
+2618	loans
+2619	Loans from banks and microfinance organisations maturing in more than {#} months — excluding the part due within the next year (it is in the “{Q}” field).
+2620	Loans from banks and MFOs with a term of more than a year
+2621	Foreign currency loans
+2622	Loans from state funds

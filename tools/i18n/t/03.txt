@@ -1,0 +1,268 @@
+843	+{#} notch
+844	+{#} if the state owns {#}% of equity or more, or the company is included by a legal act in the list of strategic facilities;
+845	+{#}: cash is sufficient for the second year too
+846	+{#}: contracts for {#} years or longer
+847	+{#}: contracts for {#} to {#} years
+848	+{#}: support is formalised and the supporter is stronger than the company
+849	+{#}: unencumbered assets at least equal to total debt
+850	× {#} p.p. = +
+851	× rate
+854	= weighted average of indicator scores.
+856	= Σ (amount × rate) / Σ amounts; loans:
+857	= Σ subfactor score × weight.
+858	>{#} or equity ≤ {#}
+859	− changeovers
+860	− repayments
+861	−{#} — The possible amount is from {#}% of equity, or the court of first instance has already ruled against the company and the decision has not yet been enforced.
+862	−{#} — The withdrawal continues at the assessment date or affects land, a production facility, a trademark or the main contracts.
+863	−{#} — In the last {#} years there was a product recall, poisoning, suspension of operations for sanitary violations or a public scandal, and the consequences continue at the assessment date: a large retail chain, customer or market has not returned.
+864	−{#} — There is no registered right to the main production facility (plant, farm, warehouse, orchard, greenhouse) or the land under it; the lease is not registered or expires in the next {#} months without an agreement on renewal; land of the Agricultural Land Redistribution Fund with a short lease term.
+865	−{#} — Unresolved claims, demands, additional assessments from a tax or customs audit that the company may lose, amounting to {#}% of equity or more, or the dispute threatens the core business.
+866	−{#} — Transfer to owners or related parties of property, rights, trademarks, profitable contracts or customers without equivalent payment; forgiveness of related-party debts.
+867	−{#} — Because of the owner's cases, the company's accounts or property have been frozen or the work of its governing bodies has been blocked.
+868	−{#} — The right to the main production facility or the land under it is being challenged in court, or the state has started expropriation.
+869	−{#} — A criminal case has been opened against the key owner or their other companies (except money laundering cases), their property has been seized, or bankruptcy of another company of the owner has started; for OJSC and CJSC — also a corporate conflict between shareholders (court, blocking of meeting decisions).
+870	−{#} — Decisions and negotiations with banks and the main customers are concentrated in one person; there is no deputy with authority (power of attorney, order) and no succession plan.
+871	−{#} or −{#} notch; without justification — {#}
+872	−{#} mln som
+873	−{#} notch; without justification — {#}
+874	−{#} notches
+875	−{#} notch
+876	−{#} notch to the final rating
+877	−{#}, −{#}, +{#} or +{#} notches; without all three conditions — {#}
+878	−{#}, −{#}, +{#} or +{#} notches.
+879	−{#} if prices for at least {#}% of revenue are regulated by the state
+880	−{#}: possible amount from {#}% of equity
+881	−{#}: possible amount from {#}% of equity;
+882	−{#}: everything depends on one person
+883	−{#}: everything depends on one person.
+884	−{#}: withdrawal continues or affects key assets
+885	−{#}: withdrawal continues or affects key assets.
+886	−{#}: from {#}% of equity or the decision is already against the company
+887	−{#}: from {#}% of equity or the decision is already against the company.
+888	−{#}: confirmed cases of withdrawal in {#} years
+889	−{#}: confirmed cases of withdrawal in {#} years;
+890	−{#}: the consequences of the event continue
+891	−{#}: the consequences of the event continue.
+892	−{#}: rights are poorly documented
+893	−{#}: rights are poorly documented;
+894	−{#}: the right is challenged or expropriation has started
+895	−{#}: the right is challenged or expropriation has started.
+896	−{#}: an event at the owner or their other companies
+897	−{#}: an event at the owner or their other companies;
+898	−{#}: the event already affects the company itself
+899	−{#}: the event already affects the company itself.
+900	≤{#} days
+901	≥ {#}% → the rating is {#} notch BETTER (for example, kgBB → kgBB+)
+902	≥ {#}% → the rating is {#} notch WORSE
+903	▶ 🌱 Crops and horticulture:
+904	▶ 🌻 Oils and fats:
+905	▶ 🌽 Compound feed:
+906	▶ 🌾 Flour milling:
+907	▶ 🍑 Fruit and nut drying and processing:
+908	▶ 🍬 Sugar production:
+909	▶ 🐄 Primary production (livestock):
+910	▶ 🐝 Beekeeping:
+911	▶ 🐟 Fisheries:
+912	▶ 🥛 Dairy:
+913	▶ 🥩 Meat processing:
+914	▶ 🧵 Cotton ginning:
+915	⚠ few loans issued:
+916	⚠ The recalculation differs from the saved one — check the record.
+917	⚠ the minutes fail the re-check
+918	⚠ The Python engine got a different result:
+919	✓ Result reproduced (code matches).
+920	✓ The Python engine calculated the current data — the result matches bit for bit (code
+921	🌱 Crops and horticulture
+922	🌱 Crops and horticulture — current company
+923	🌱 Crops and horticulture:
+924	🌻 Oils and fats
+925	🌻 Oils and fats:
+926	🌽 Compound feed
+927	🌽 Compound feed:
+928	🌾 Flour milling
+929	🌾 Flour milling — current company
+930	🌾 Flour milling:
+931	🍑 Fruit and nut drying and processing
+932	🍑 Fruit and nut drying and processing:
+933	🍬 Sugar production
+934	🍬 Sugar production:
+935	🐄 Primary production (livestock)
+936	🐄 Primary production (livestock) — current company
+937	🐄 Primary production (livestock):
+938	🐝 Beekeeping
+939	🐝 Beekeeping:
+940	🐟 Fisheries
+941	🐟 Fisheries:
+942	🥛 Dairy
+943	🥛 Dairy — current company
+944	🥛 Dairy:
+945	🥩 Meat processing
+946	🥩 Meat processing:
+947	🧵 Cotton ginning
+948	🧵 Cotton ginning:
+949	🚜 Integrated agroholding
+950	🚜 Integrated agroholding — current company
+954	Apricot
+955	Apricot, cherry, sweet cherry, plum, peach and almond bloom early and suffer most from spring frosts.
+956	Advances issued to related parties
+957	Customer advances that will have to be repaid in cash
+958	Advances received
+959	Emergency downtime — {#} h per year ({#}% of working time), the plant works all year round.
+960	Emergency downtime is entered manually.
+961	Emergency downtime is divided by these hours.
+962	Emergency downtime of the main equipment over {#} months
+963	Emergency repairs are not included here — they are emergency downtime.
+964	Aug
+965	August
+966	auto:
+967	auto: from the amount
+968	auto: from the loan table
+969	auto: company volume / market volume × {#}
+970	auto: by operating schedule
+971	Milk tanker trucks
+972	Motor vehicles
+973	Aggregate scorecard score
+974	Aggregate scorecard score ({#} — best, {#} — worst)
+975	The aggregate scorecard score of {#} corresponds to the kgA notch; the headroom to the notch below is {#} points.
+976	The aggregate scorecard score of {#} corresponds to the kgA− notch; the headroom to the notch below is {#} points.
+977	The aggregate scorecard score of {#} corresponds to the kgB notch; the headroom to the notch below is {#} points.
+978	The aggregate scorecard score of {#} corresponds to the kgBBB notch; the headroom to the notch below is {#} points.
+979	The aggregate scorecard score of {#} corresponds to the kgBBB+ notch; the headroom to the notch below is {#} points.
+980	Agroholding
+981	Agroholding — by segment shares.
+982	Agroholding · statements for {#}
+983	Agroholding “{Q}”
+984	Agroholding “{Q}”.
+985	Agroholding without its own rate: rate = Σ segment share × the rate of its subsector.
+986	Agroholding: indicators for each segment from {#}% of revenue, scores weighted by revenue.
+987	Agroholding: each margin boundary = Σ group share in revenue × group boundary (if thresholds for a segment's subsector are changed in settings — Σ segment share × its boundary).
+988	Aquaculture (trout, carp, etc.), growing fish stocking material, fish processing.
+989	Veterinary service report on livestock deaths of {#}; water use agreement
+990	Plantation inventory report (not older than {#} months) and harvest documents
+991	Plantation inventory report of {#}.{#}; warehouse receipt documents for {#}–{#}
+992	Ministry of Emergency Situations report on frosts of {#}
+993	Assets pledged for obligations of owners and related parties
+994	Assets pledged for obligations of owners and related parties: more than {#}% of equity → −{#}; more than {#}% → −{#}.
+995	Veterinary service reports for {#}–{#}
+996	JOINT-STOCK COMPANY
+997	Depreciation charges
+998	Depreciation
+999	Depreciation — {#} years ago
+1000	Depreciation — year before last
+1001	Depreciation — last year
+1002	Depreciation — previous year
+1003	Depreciation of machinery and equipment only (without buildings) for the same {#} years.
+1004	Depreciation of machinery and equipment over {#} years
+1005	Depreciation of fixed assets and intangible assets
+1006	Depreciation consistent with fixed assets
+1007	Depreciation is commensurate with the value of fixed assets and not zero for operating assets
+1008	Depreciation is commensurate with the value of fixed assets and not zero for operating assets.
+1009	analyst
+1010	Analyst
+1011	Analyst (presenter)
+1012	Analyst (presenter):
+1013	The analyst prepares the memo on the data they entered and presents all data of the rated company to the committee.
+1014	analyst not specified
+1015	The analyst is not a member of the rating committee and has no vote.
+1016	The analyst presents the memo to the committee as a presenter:
+1017	No ageing analysis of payables
+1018	No ageing analysis — {#} points (information deficit rule)
+1019	Analyst memo
+1020	Analyst memo —
+1021	The analyst memo is prepared by the analyst who entered the data.
+1022	Analyst memo for the rating committee
+1023	analyst memo.html
+1024	Questionnaire
+1025	Questionnaire loaded:
+1026	Company questionnaire:
+1027	Questionnaire not loaded:
+1028	Apr
+1029	April
+1030	April
+1031	Lease
+1032	Lease until (year)
+1033	Rent, salaries, depreciation, interest are fixed — do not include them.
+1034	Seizure or pledge of a share to an outside party is a sign of the owner's own debt problems. +{#} point.
+1035	Arithmetic of totals
+1036	Archive and all attached documents in one ZIP file — for moving to another computer
+1037	Assessment archive
+1038	Assessment archive · {#}
+1039	The archive is empty: first save an assessment (“{Q}” at the top).
+1040	The archive is empty.
+1041	the archive is compressed and the browser cannot unpack it — save the ZIP without compression
+1042	The archive stores all saved assessments: input data, settings and result.
+1043	archive.json
+1044	Product range: drinking milk, kefir and ayran, cheeses, butter, long-life UHT milk; since {#} — juices and drinks ({#}% of revenue).
+1045	KR Horticulturists Association, apple market review {#}
+1046	No audit
+1047	no audit; forms {#}–{#} complete
+1048	No audit; forms {#}–{#} complete
+1049	Auditor
+1051	base
+1052	Base — last year's revenue; for primary production — the {#}-year average in last-year prices.
+1053	base {#} mln som (primary production: {#}-year average in last-year prices); growth {#}% (per business plan {#}%, not more than inflation + {#} p.p. = {#}%)
+1054	base {#} mln som (primary production: {#}-year average in last-year prices); growth {#}% (per business plan {#}%, not more than inflation + {#} p.p. = {#}%); orchard harvest growth {#} mln som
+1055	base {#} mln som; growth {#}% (per business plan {#}%, not more than inflation + {#} p.p. = {#}%)
+1056	base
+1057	Base
+1058	Base — EBITDA unchanged; forecast — base case for {#} months; stress — the worst of scenarios C{#}–C{#}.
+1059	base forecast
+1060	Base case for {#} months
+1061	Base, Forecast, Stress C{#}
+1062	Balance sheet (assets)
+1063	Balance sheet at the last reporting date
+1064	Balance sheet balances
+1065	Balance sheet, total assets
+1066	Balance sheet, total liabilities and equity
+1067	Balance sheet, total equity section
+1068	Balance sheet, totals of liability sections
+1069	Balance sheet, column “{Q}”
+1070	Balance sheet, current assets
+1071	Balance sheet, non-current liabilities section
+1072	Balance sheet, current liabilities section
+1073	Balance sheet; note “{Q}”
+1074	Carrying amount of perennial plantations
+1075	score
+1076	Score
+1077	Score — linear interpolation between scale boundaries (the “{Q}” tab).
+1078	Score (upper boundary included)
+1079	Score {#} — Baa{#}, {#} — already Ba{#}.
+1080	score {#}; forecast by construction
+1081	Score = {#} × actual + {#} × forecast.
+1082	Score = score of the better boundary + (better boundary − value) / (better boundary − worse boundary) × category width.
+1083	The point is given for a document with a numerical debt limit: a general meeting decision, a written decision of the sole participant or, if a Board of Directors exists, its decision.
+1084	The point is given for the company's own upper payout limit, not for restating these legal norms. +{#} point.
+1085	The point is given if there is a board of directors with at least one independent member or an internal audit function with a written report for the last year. +{#} point.
+1086	The point is given if over {#} years the company has not breached its own limits or covenants and has not asked the bank to temporarily waive a condition (waiver).
+1087	The point is given if the company has provided:
+1088	The point is given if the statements for the last year are published — mandatorily or voluntarily. +{#} point.
+1089	The point is given if the charter, a decision of the general meeting or sole participant, or a loan agreement caps payouts: for example, not more than {#}% of net profit or payouts only with Debt/EBITDA below {#}× (if a Board of Directors exists — also its mandatory prior approval, Art.
+1090	The point is given only if the beneficial owners are confirmed by documents and match the registration authority's data.
+1091	The storage point is given if its capacity is at least {#}% of the {#}-year average harvest.
+1092	The point for these transactions is given only if they do not exceed {#}% and are confirmed by documents.
+1093	Category score:
+1094	Score on the scale of last year's revenue (mln som), linear between scale boundaries
+1095	Score on the scale of last year's revenue (mln som), linear between scale boundaries\nBusiness size: a large company copes better with a bad year and has more access to markets and financing.
+1096	Score on the scale of maximum overdue over {#} months (days), taking into account current overdue, restructurings and defaults over {#} years
+1097	Score on the scale of maximum overdue over {#} months (days), taking into account current overdue, restructurings and defaults over {#} years\nHow the company paid banks: on time or late.
+1098	Score on the subsector's physical volume scale (tonnes, head, hectares, etc. over {#} months)
+1099	Score on the subsector's physical volume scale (tonnes, head, hectares, etc. over {#} months)\nPhysical size of production — a scale check free of price and inflation effects.
+1100	The subfactor score is a weighted average.
+1101	Scorecard score
+1102	Point if {#} or ≤ {#}% and confirmed by documents
+1103	Point if ≤ {#}%
+1104	Point if ≥ {#} months
+1105	Point if ≥ {#}%
+1106	Point if capacity ≥ {#}% of the {#}-year average harvest
+1107	points.
+1108	points
+1109	points.
+1110	points
+1111	points
+1112	scores {#} and {#}
+1113	Scores {#}–{#} = {#} × actual + {#} × forecast; the forecast rating takes them fully from the forecast; the stress rating — the worst of the four scenarios.
+1114	Points and weights are the same as for a joint-stock company.
+1115	Scores based on the data entered are shown anyway — they show what is missing.
+1116	Check points {#}–{#}: beneficial owners confirmed, no sanctions, cash receipts not above {#}%, transactions with high-risk countries not above {#}% and confirmed, no violations in {#} years
+1117	Check points {#}–{#}: beneficial owners confirmed, no sanctions, cash receipts not above {#}%, transactions with high-risk countries not above {#}% and confirmed, no violations in {#} years\nMoney laundering and sanctions risk.

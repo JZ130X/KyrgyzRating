@@ -1,0 +1,191 @@
+642	{#}.B Renewal: capex on machinery and equipment / their depreciation over {#} years, %
+643	{#}.B Relative share: company share / share of the largest other participant
+644	{#}.B Relative share: company share / share of the largest other participant, x
+645	{#}.B Relative share: company share / share of the largest other participant;
+646	{#}.B Number of lenders over {#} years (loans of at least {#}% of current debt)
+647	{#}.B Related-party exposure / equity
+648	{#}.B Related-party exposure / equity, %
+649	{#}.B′
+650	{#}.B′ Season inputs purchased or contracted {#} days before the season starts
+651	{#}.B′ Season inputs purchased or contracted {#} days before the season starts, %
+652	{#}.B″
+653	{#}.B″ = Σ actual harvest over {#} years / Σ standard harvest (area × yield × phase coefficient).
+654	{#}.B″ Yield against standard over {#} years
+655	{#}.B″ Yield against standard over {#} years, %
+656	{#}.C
+657	{#}.C = (dividends + share buybacks + interest-free loans to owners) / net profit over {#} years; if profit ≤ {#} — Ca with payouts, Ba without payouts.
+658	{#}.C = revenue of the largest quarter / annual revenue (sum of {#} quarters) × {#}%
+659	{#}.C = loans without overdue > {#} days / all loans received × {#}%
+660	{#}.C Share of the largest external supplier of key raw material
+661	{#}.C Share of the largest external supplier of key raw material, %
+662	{#}.C Share of the largest sales market (KR region or export country)
+663	{#}.C Share of the largest sales market (KR region or export country), %
+664	{#}.C Share of loan volume repaid without overdue over {#} days
+665	{#}.C Share of loan volume repaid without overdue over {#} days, %
+666	{#}.C Distributions to owners / net profit over {#} years
+667	{#}.C Distributions to owners / net profit over {#} years, %
+668	{#}.C Distributions to owners / net profit over {#} years.
+669	{#}.C Seasonality
+670	{#}.C Seasonality, share of the largest quarter, % —
+671	{#}.C Seasonality, share of the largest quarter, % — primary production (group III)
+672	{#}.C Seasonality, share of the largest quarter, % — processing (groups I and II)
+673	{#}.C Seasonality: revenue share of the largest quarter
+674	{#}.C Seasonality: revenue share of the largest quarter;
+675	{#}.C Average age of the main process equipment
+676	{#}.C Average age of the main process equipment, years
+677	{#}.C Average age of the main process equipment;
+678	{#}.C′
+679	{#}.C′ Share of the largest supplier of season inputs
+680	{#}.C′ Share of the largest supplier of season inputs, %
+681	{#}.C″
+682	{#}.C″ Tree losses and irreversible damage
+683	{#}.C″ Tree losses and irreversible damage, %
+684	{#}.D
+685	{#}.D = emergency downtime hours / planned working hours × {#}%
+686	{#}.D Emergency downtime of the main equipment over {#} months
+687	{#}.D Emergency downtime of the main equipment over {#} months, %
+688	{#}.D Share of key raw material imported from one country
+689	{#}.D Share of key raw material imported from one country, %
+690	{#}.D Share of key raw material imported from one country;
+691	{#}.D Export share of revenue
+692	{#}.D Export share of revenue, %
+693	{#}.D Protection, item {#}
+694	{#}.D Infrastructure and insurance protection, points {#}–{#}
+695	{#}.D Number of overdue episodes over {#} days in {#} years
+696	{#}.D, {#} point each: backup power from {#}%; guaranteed water source (for crops — at least {#}% of irrigated area under contract); property insurance; insurance of crops, livestock or biological assets from {#}% of value; for DAI, MEA, CRP, PRM, FSH, API — veterinary or phytosanitary protection programme with {#}% coverage, for FLR, OIL, FED, SUG, CTN, FRU — storage for {#}+ months of consumption.
+697	{#}.D: emergency downtime (
+698	{#}.D: emergency downtime ({#} h) exceeds planned working hours ({#} h) — check the data.
+699	{#}.D: planned working hours (
+700	{#}.D: planned working hours ({#} h) and planned shutdowns ({#} h) together exceed the hours in a year ({#}) — check the data.
+701	{#}.D: shifts × hours per shift exceed {#} hours a day — the program uses {#} hours.
+702	{#}.D*
+703	{#}.D* Import risk management for key raw material, points {#}–{#}
+704	{#}.D′
+705	{#}.D′ Share of fertilisers and seeds imported from one country
+706	{#}.D′ Share of fertilisers and seeds imported from one country, %
+707	{#}.D″
+708	{#}.D″ Plantations on land with rights for at least the remaining productive period
+709	{#}.D″ Plantations on land with rights for at least the remaining productive period, %
+710	{#}.E″
+711	{#}.E″ Orchard protection and infrastructure, points {#}–{#}
+712	{#}) Depreciation consistent with fixed assets — Depreciation is commensurate with the value of fixed assets and not zero for operating assets;
+713	{#}) Arithmetic of totals — Total lines of the balance sheet, income statement and cash flow statement sections equal the sum of lines
+714	{#}) Arithmetic of totals — Total lines of the balance sheet, income statement and cash flow statement sections equal the sum of lines.
+715	{#}) Balance sheet balances — Total assets and total liabilities and equity differ by not more than {#}% of assets (checked by the program);
+716	{#}) an internal auditor or internal audit function with a written opinion on the annual statements (Art.
+717	{#}) a second analyst checks the calculation and the sources;
+718	{#}) Capex consistent with fixed asset movements — Payments for fixed assets in the cash flow statement are explained by growth in fixed assets, construction in progress or advances;
+719	{#}) the committee votes and takes a decision;
+720	{#}) Cash flow statement matches the balance sheet — The change in cash per cash flow statement and the difference in cash per balance sheet differ by not more than {#}% (checked by the program);
+721	{#}) Profit reflected in the statement of changes in equity — The change in equity per form No.{#} equals profit plus other movements minus dividends;
+722	{#}) the program generates the minutes.
+723	{#}) A board of directors of {#}–{#} members (Art.
+724	{#}) Comparability of periods — Comparative columns of the balance sheet, income statement and cash flow statement refer to the same period;
+725	{#}) the charter or a decision of the general meeting (sole participant) sets an amount above which the director may take loans, pledges, guarantees and property transactions only with the participants' approval — an LLC charter must contain provisions prohibiting or restricting the disposal of property by the executive body (Art.
+732	{#}), and when there are signs of bankruptcy no dividends are paid (Art.
+733	{#}): then everything decided by the general meeting is decided by them alone.
+734	{#}). +{#} point.
+736	{#}% — the general rate from “{Q}”.
+737	{#}% — per methodology (common for all subsectors).
+738	{#}% ({#}), {#}%, {#}%, {#}%, {#}% ({#}) — the maximum annual drop is small, the series is stable.
+739	{#}% (methodology:
+740	{#}% (average)
+742	{#}% × market share score ({#}.A) + {#}% × relative share score ({#}.B = company share / share of the largest other participant)
+743	{#}% × market share score ({#}.A) + {#}% × relative share score ({#}.B = company share / share of the largest other participant)\nThe company's position in the market of its main segment.
+744	{#}% × length of credit history + {#}% × number of lenders over {#} years + {#}% × share of loans without overdue over {#} days + {#}% × number of overdue episodes
+745	{#}% × length of credit history + {#}% × number of lenders over {#} years + {#}% × share of loans without overdue over {#} days + {#}% × number of overdue episodes\nHow rich and clean the company's borrowing experience is: how long it has borrowed, from how many lenders, without breaches.
+746	{#}% × share of value-added products + {#}% × share under own brands (by category scores)
+747	{#}% × share of value-added products + {#}% × share under own brands (by category scores)\nHow much more valuable the company's products are than raw materials: the deeper the processing and the stronger the brands, the more stable the prices and margin.
+748	{#}% × wear of machinery and equipment + {#}% × renewal (capex / depreciation over {#} years) + {#}% × average age of main equipment + {#}% × emergency downtime
+749	{#}% × wear of machinery and equipment + {#}% × renewal (capex / depreciation over {#} years) + {#}% × average age of main equipment + {#}% × emergency downtime\nCondition of machinery and equipment: old worn-out equipment breaks down and will require large investment.
+750	{#}% × largest customer + {#}% × {#} largest customers + {#}% × largest sales market + {#}% × export share
+751	{#}% × largest customer + {#}% × {#} largest customers + {#}% × largest sales market + {#}% × export share\nDependence on individual customers and markets: how much revenue is lost if the main customer leaves or a region closes.
+752	{#}% × raw material security from own and contracted sources + {#}% × raw material stock + {#}% × largest supplier + {#}% × imports from one country (orchards and annual crops have their own indicators)
+753	{#}% × raw material security from own and contracted sources + {#}% × raw material stock + {#}% × largest supplier + {#}% × imports from one country (orchards and annual crops have their own indicators)\nIs there enough raw material: is it own, is there a stock, does the company depend on one supplier or one country.
+754	{#}% × profit before tax (item
+755	{#}% × safety system and permits (points {#}–{#}) + {#}% × losses from biological and climate events over {#} years + {#}% × seasonality + {#}% × infrastructure and insurance protection (points {#}–{#})
+756	{#}% × safety system and permits (points {#}–{#}) + {#}% × losses from biological and climate events over {#} years + {#}% × seasonality + {#}% × infrastructure and insurance protection (points {#}–{#})\nRisks that can stop production: diseases, drought, sanitary bans, power and water outages.
+757	{#}% × formalised policy (points {#}–{#}) + {#}% × related-party exposure / equity + {#}% × payouts to owners / net profit over {#} years
+758	{#}% × formalised policy (points {#}–{#}) + {#}% × related-party exposure / equity + {#}% × payouts to owners / net profit over {#} years\nHow well the owners protect creditors: are there rules on debt and dividends, is money not being withdrawn through related companies.
+759	{#}% × number of key segments (from {#}% of revenue and with positive gross profit) + {#}% × share of the largest segment in gross profit
+760	{#}% × number of key segments (from {#}% of revenue and with positive gross profit) + {#}% × share of the largest segment in gross profit\nBusiness diversity: several independent lines smooth out the failure of one of them.
+761	{#}% of assets
+762	{#}% of weight (allowed not more than {#}%).
+763	{#}% of revenue — dairy products, segment diversification is weak.
+764	{#}% of revenue — orchards (scorecard example {#}.{#}), {#}% — grains.
+765	{#}% of the company's revenue — exports to China via Kazakhstan”.
+766	{#}% or more — the company is treated as a processor (margin group II), less — as a fish farmer (group III).
+767	{#}% of the requirement is purchased without contracts.
+768	{#}% of profit before tax
+769	{#}% of sales — value-added products (cheeses, butter, long-life packaged products).
+770	{#}× or more — sufficient.
+772	% — by segment shares:
+773	% — the program rescaled the shares to {#}%.
+774	% — subsector rate, changed in “{Q}” (takes precedence over the NBKR bulletin)
+775	% · average score
+776	% (business plan
+777	% (manual)
+778	% (methodology:
+779	% (not more than {#}%) — not better than B ({#})
+780	% (not above {#}%)
+781	% (per business plan
+782	% (with own rates it would be
+783	% (average)
+784	% → MMD
+785	% − FX revenue
+786	% of assets
+787	% of weight (allowed not more than {#}%).
+788	% of weight with a threshold of {#}%)
+789	% of weight; threshold — {#}%).
+790	% is outside the allowed range {#}–{#}% — using
+791	% of total liabilities
+792	% of revenue
+793	% of revenue ({#}% or more) — check the subsector selection.
+794	% of revenue (more than {#}%): the whole resale amount (
+795	% of revenue or purchases
+796	% of revenue, gross profit
+797	% of revenue.
+798	% of revenue)
+799	% of equity
+800	% of the key rate
+801	% of the NBKR key rate or pays no interest while having debt, interest for {#}–{#} and the forecast is calculated at this rate.
+802	% of the NBKR key rate or no interest is accrued while there is debt, interest is calculated at the market rate — for this subsector
+803	% of the key rate), but the market rate
+804	% of the key rate).
+805	% not below the threshold
+806	% is not used; using
+807	% below {#}% — not used; using
+808	% below the interest recalculation threshold (
+809	% if interest is recalculated at the market rate).
+810	%, not more than the {#}-year average
+811	%, average score
+812	%, Ba from
+813	%, Baa up to
+814	%, Ca below
+815	%; capex
+816	%; tax
+817	%; {#}-year average —
+818	%: banks usually lend above the key rate, the rate probably includes concessional programmes.
+820	→ {#}; forecast (base case):
+821	→ score
+822	→ score {#}
+823	→ score {#} · segment weight {#}%
+824	→ kgA (A{#}); notch range {#}–{#}, headroom to the notch below {#} points
+825	→ kgA− (A{#}); notch range {#}–{#}, headroom to the notch below {#} points
+826	→ kgB (B{#}); notch range {#}–{#}, headroom to the notch below {#} points
+827	→ kgBBB (Baa{#}); notch range {#}–{#}, headroom to the notch below {#} points
+828	→ kgBBB+ (Baa{#}); notch range {#}–{#}, headroom to the notch below {#} points
+829	↳ or as an amount:
+830	+ Add source
+831	+ costs of planting and tending young orchards
+832	+ costs of young orchards
+833	+ capex + dividends + refundable advances) =
+834	+ new loans
+835	+ new loans {#} mln som − repayments {#} mln som
+836	+{#} point to {#}.A
+837	+{#} point to {#}.D
+838	+{#} points to {#}.A
+839	+{#} or +{#} notch; without justification — {#}
+840	+{#} months
+841	+{#} notch; without justification — {#}
+842	+{#} notches

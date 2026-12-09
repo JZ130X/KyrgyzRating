@@ -1,0 +1,254 @@
+3900	The program will take from table IV.{#} the weighted average rates on
+3901	The program divides by {#} and gets t per day.
+3902	The program divides by the total area of annual crops and greenhouses.
+3903	The program excludes it from EBITDA.
+3904	The program excludes them from EBITDA because they may not recur in the future.
+3905	The program excludes them from EBITDA.
+3906	The program does not accept an overly optimistic plan: growth is taken at not more than the inflation forecast + {#} p.p.
+3907	The program has not assigned a rating (
+3908	the program is opened as a file
+3909	The program will annualise revenue and profit: quarter × {#}, half-year × {#}, {#} months × {#}/{#}.
+3910	The program shows the headroom to the boundary with the notch below: a small headroom means a slight deterioration will lower the rating.
+3911	The program accepted growth of {#}% (not above inflation + {#} p.p.), capped the margin at the {#}-year average — {#}%; forecast EBITDA — {#} mln som.
+3912	The program assigns
+3913	The program assigns Peasant farm “{Q}” a rating of
+3914	The program assigns OJSC “{Q}” a rating of
+3915	The program assigns LLC “{Q}” a rating of
+3916	The program selects the form itself from the beginning of the name (LLC, OJSC, CJSC, JSC).
+3917	The program itself combines groups with a common raw material (grains with flour and bread, oilseeds with oil and meal), counts the number of key segments (from {#}% of revenue and with positive gross profit) and the share of the largest in gross profit.
+3918	The program itself will cap optimistic assumptions and calculate the forecast and stress ratings and the rating outlook.
+3919	The program itself selects the main equipment — items accounting for {#}% of value — and calculates the value-weighted average age.
+3920	The program sets the years and dates itself
+3921	The program itself calculates harvest growth from the plantation register, and a price is needed to convert it into revenue.
+3922	The program enforces the rules: the reviewer is not the person who prepared the assessment; the presenter does not vote; a member with a conflict of interest does not vote; quorum — at least {#} voting members; the decision is taken if “{Q}” is more than half.
+3923	The program builds it from the data entered: values, categories, scores, caps, adjustments, forecast and stress scenarios.
+3924	The program calculates the weighted average rate Σ (amount × rate) / Σ amounts; with a recorded source it becomes the market rate for recalculating interest ({#}–{#}) and forecast interest.
+3925	Sale of purchased goods
+3926	Sales by product line (from the accounting system:
+3927	Sales by product line broken down by brand; trademark certificates (Kyrgyzpatent, EAEU, WIPO)
+3928	Sales by customer with delivery address (region, city, country);
+3929	Sales are well distributed: the largest customer (a retail chain) — {#}% of revenue, the five largest — {#}%.
+3930	food grain
+3931	Food grain
+3932	Continue without saving
+3933	Product portfolio
+3934	Product portfolio and value added
+3935	Products under customers' brands (private label) are not counted.
+3936	Beekeeping products
+3937	Beekeeping products;
+3938	DRAFT — decision not recorded
+3939	Design or feasibility study; business plan; equipment supply contract; commissioning certificate
+3940	Draft minutes
+3941	Design annual revenue of new capacity
+3942	Segment production reports, supply contracts
+3943	Operational risks
+3944	Operational risks: safety and permits
+3945	Operational risks: infrastructure and insurance protection
+3946	Operational risks: losses and seasonality
+3947	The company's production report; sales ledger or revenue breakdown in physical units; the company's statistical reports to the National Statistical Committee
+3948	Production plan; equipment operating log
+3949	production or consumption
+3950	An event from the adjustments table or an AML/CFT stop factor has occurred, but there are no data yet to recalculate the rating.
+3951	an event has occurred, no data for recalculation yet
+3952	passed
+3953	Passed
+3954	Go through blocks {#}, {#}, {#}, {#}, {#}
+3955	Interim statements annualised (×
+3956	industry
+3957	Industry
+3958	industry (default)
+3959	overdue by
+3960	Payables overdue more than {#} days / total payables × {#}%
+3961	Payables overdue more than {#} days / total payables × {#}%\nHow the company pays suppliers, the budget, the Social Fund and employees.
+3962	Overdue payables to suppliers are a sign of working capital stress.
+3963	Overdue payables of {#} mln som: the company explains them by a dispute over the quality of a milk batch; documents on the dispute have been requested, due by {#}.{#}.
+3964	Overdue payables to suppliers — {#} mln som ({#}% of total payables); taxes and Social Fund contributions are paid on time.
+3965	Overdue
+3966	{#}% of total payables overdue ({#} mln som).
+3967	Overdue {#} days → A
+3968	overdue more than {#} days within {#} years
+3969	overdue more than {#} days within {#} months
+3970	overdue more than {#} days after restructuring
+3971	Overdue more than {#} days after restructuring
+3972	Owners' overdue
+3973	owners' overdue loans (cap {#}); sanctions and money laundering cases ({#} and adjustment “{Q}”); for an LLC — disputes between participants, pledge and seizure of shares ({#}.A, item {#})
+3974	Downtime of the main equipment ({#}.D)
+3975	Against
+3976	A criminal case has been opened against the key owner or their other companies (except money laundering cases), their property has been seized, or bankruptcy of another company of the owner has started; for OJSC and CJSC — also a corporate conflict between shareholders (court, blocking of meeting decisions)
+3977	A criminal case has been opened against the key owner or their other companies (except money laundering cases), their property has been seized, or bankruptcy of another company of the owner has started; for OJSC and CJSC — also a corporate conflict between shareholders (court, blocking of meeting decisions) → −{#};
+3978	A criminal case on laundering criminal proceeds or financing criminal (including terrorist) activity has been opened against the company, its beneficial owner or manager, and there is no court decision yet.
+3979	anti-hail net
+3980	Anti-hail net
+3981	anti-hail net ({#}%)
+3982	minutes
+3983	Minutes
+3985	The minutes are filled in correctly — the decision can be recorded.
+3986	Minutes and rating withdrawal
+3987	Committee minutes
+3988	The minutes fail the re-check:
+3989	The minutes were generated by the program when the decision was recorded
+3990	minutes No.
+3991	Minutes No.
+3992	Professional judgement of the lead analyst about a circumstance that is not in any subfactor, cap or adjustment of the scorecard:
+3993	Profile
+3994	Company profile
+3995	the company profile and registers (plantations, equipment, restructurings) are kept;
+3996	Relevant ministry
+3997	bankruptcy, rehabilitation or liquidation proceedings
+3998	Percentage = amount /
+4000	Percentage = amount / external purchases (requirement minus own raw material) ({#} units/year).
+4001	Percentage = amount / total irrigated area.
+4002	Percentage = amount / all loans received.
+4003	Percentage = amount / revenue in the statements ({#} mln som).
+4004	Percentage = amount / business-plan revenue ({#} mln som).
+4005	Percentage = amount / last year's revenue ({#} mln som).
+4006	Percentage = amount / last year's revenue (growth) ({#} mln som).
+4007	Percentage = amount / crops and horticulture revenue ({#} mln som).
+4008	Percentage = amount / crops and horticulture revenue.
+4009	Percentage = amount / revenue of the same year ({#} mln som).
+4010	Percentage = amount / annual raw material requirement ({#} units/year).
+4011	Percentage = amount / critical load.
+4012	Percentage = amount / market volume.
+4013	Percentage = amount / value of biological assets.
+4014	Percentage = amount / value of all season inputs.
+4015	Percentage = amount / value of season fertilisers and seeds.
+4016	Percentage = amount / export revenue ({#} mln som).
+4017	percentage entered manually — the amount is not used
+4018	the percentage is calculated automatically
+4019	Percentage calculated from the amount entered below the field:
+4020	Interest expense
+4021	percent
+4022	Interest
+4023	Interest = average debt × actual rate (or market rate
+4024	Interest = average debt × actual rate (or the market rate of {#}% if interest is recalculated at the market rate).
+4025	Interest in the calculation:
+4026	Interest and tax (last year)
+4027	Interest payable
+4028	Interest payable and debts to suppliers are not included here.
+4029	Interest is not recalculated: the effective rate
+4030	Interest is not recalculated: the effective rate {#}% is not below the threshold {#}% ({#}% of the key rate).
+4031	interest left as actual
+4032	Interest grows by {#}% of debt with a floating rate or one repriceable within {#} months (at the balance sheet date)
+4033	Interest:
+4034	Other short-term payables
+4035	Other payables
+4036	Other machinery
+4037	Other
+4038	Other (each item separately)
+4039	Other (each item separately).
+4040	Other equipment
+4041	Other:
+4042	Other: y
+4043	Other debts to suppliers and other non-bank creditors not included in the fields above (excluding loans and advances received).
+4044	Do not include other income (deposit interest, exchange differences, sale of property).
+4045	Other current liabilities
+4046	Other creditors
+4047	Other liabilities not broken down
+4048	Other liabilities and liquidity
+4049	Other current liabilities
+4050	Other cattle (young stock, heifers)
+4051	Other cattle (young stock, heifers) — {#};
+4052	The previous archive record will not change.
+4053	Past results — in the “{Q}” tab.
+4054	previous year
+4055	It is easier to enter the planned EBITDA amount — the percentage will be calculated automatically:
+4056	Adult poultry
+4057	Adult poultry — {#}
+4058	Adult poultry — {#}.
+4059	Poultry farm (key raw material — feed)
+4060	A poultry farm depends on purchased feed, so its raw material stock ({#}.B) is assessed.
+4061	program item → application item, unit, document
+4062	empty
+4063	Empty — the subsector's typical value is used.
+4064	Empty — treated as {#}, i.e. growth will be capped at {#}%.
+4065	Empty — the subsector's typical value.
+4066	Empty = {#} (if repayment for {#} months is entered, the program will warn you).
+4067	Empty = {#}.
+4068	Empty = no capex.
+4069	Empty = no new loans.
+4070	Empty = no repayments; with short-term debt — a warning
+4071	Empty and {#} are not the same here: if all four debt fields (short-term, long-term bank, other, leases) are empty, the program assumes debt is not entered, and subfactors {#}–{#} are without data.
+4072	The program treats empty as zero: debt does not decrease in the forecast, crisis liquidity — without repayments.
+4073	An empty indicator field is treated as “{Q}” ({#} points).
+4074	An empty field does not break the calculation: the program uses the methodology assumption (growth {#}, margin — the {#}-year average, costs and raw materials — by subsector group), but with company data the forecast is more accurate.
+4075	Empty fields are replaced with typical values of the subsector group — the forecast becomes less accurate.
+4076	empty on screen:
+4077	no empty fields on screen
+4078	AML/CFT and sanctions
+4079	AML/CFT and sanctions: check
+4080	AML/CFT and sanctions risk
+4081	Beekeeping
+4082	bee colonies
+4083	Bee colonies and queens, supplementary feed (sugar), veterinary drugs
+4084	Bee colonies, annual average number
+4085	Bee colonies, annual average number:
+4086	wheat
+4087	Wheat +{#}% (July {#}) and +{#}% (August {#}) year on year; flour +{#}% (June {#}), +{#}–{#}% ({#})
+4088	Wheat, barley
+4089	Wheat, barley, maize, oilseeds, granulated sugar, cotton fibre at carrying amount.
+4090	five fictitious companies
+4091	Equipment working week
+4092	Working days when the main equipment stood idle under the repair schedule: planned preventive maintenance, overhaul, annual line inspection.
+4093	Equipment working days over {#} months (own schedule)
+4094	Working days by calendar:
+4095	Working days by own schedule:
+4096	Expand
+4097	Developing
+4098	Developing — the forecast rating is higher than the current one by {#} notch or more, but the stress rating is lower by {#} notches or more; or an event with an uncertain outcome affecting {#}% of revenue or equity or more is ahead.
+4099	Section
+4100	The “{Q}” section: the second analyst checks the calculation and documents, the committee votes (quorum, conflict of interest), the program prepares the minutes.
+4101	Size
+4102	Business size: a large company copes better with a bad year and has more access to markets and financing.
+4103	Business diversity: several independent lines smooth out the failure of one of them.
+4104	One-off subsidies, damage compensation and grants
+4105	One-off subsidies, damage compensation and grants — {#} years ago
+4106	One-off subsidies, damage compensation and grants — year before last
+4107	One-off subsidies, damage compensation and grants — last year
+4108	One-off subsidies, damage compensation and grants — previous year
+4109	There is almost no one-off income: a subsidy of {#} mln som in {#} is excluded from EBITDA.
+4110	Expand all
+4111	Profit distribution to participants
+4112	Distributions to owners / net profit over {#} years
+4113	Distributed profit paid to participants
+4114	Rating reviews
+4115	Rating reviews · {#}
+4116	Loose mixes, crushed grain, flour milling waste
+4117	Crops and horticulture
+4118	Crops and horticulture · statements for {#}
+4119	Crops and horticulture {#}%
+4120	Crops and horticulture:
+4121	Crops: annual crops — variant {#}.{#}, orchards — {#}.{#}; if each line gives {#}% of revenue or more, scores are weighted by shares.
+4122	Current profit tax expense
+4123	Remuneration expenses
+4124	Interest expense
+4125	discrepancy up to {#}%
+4126	discrepancy up to {#}% of assets
+4127	Revenue discrepancy between tax and submitted statements
+4128	Calculation
+4129	Calculation in the browser
+4130	The calculation was performed with changed weight or threshold settings (see
+4131	The calculation was performed with changed weight or threshold settings.
+4132	Calculation not used:
+4133	Calculation impossible
+4134	Calculation impossible:
+4135	Calculation by
+4136	Calculation by method {#}.{#} or appraiser's report
+4137	Program calculation
+4138	The program's calculation (scorecard, indicators, adjustments, forecast and stress scenarios, completeness of sources) is in the rating committee report; it is not repeated in the memo.
+4139	Tax settlements
+4140	Payroll settlements
+4141	Settlements with affiliates
+4142	Breakdown of advances received
+4143	Revenue breakdown: sale of purchased goods (account {#} “{Q}”, cost — account {#}); register of issued electronic invoices
+4144	Breakdown of other liabilities
+4145	Breakdown of cost of sales (Kyrgyz Rating form KRAT-A_{#})
+4146	Breakdown of orchard costs
+4147	Refined deodorised packaged oil, margarine, mayonnaise, spreads, speciality fats
+4148	regulated prices from {#}% of revenue (−{#})
+4149	Sales register by product range, customer and region for {#}
+4150	Sales register by product type for {#}
+4151	Sales register by customer and region for {#};
+4152	Equipment operating schedule — calculator
+4153	backup power from {#}% of critical load
+4154	backup power from {#}% of critical load — yes; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — yes; veterinary or phytosanitary protection programme ({#}% coverage) — yes
+4155	backup power from {#}% of critical load — yes; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes

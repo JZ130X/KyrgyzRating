@@ -29,6 +29,15 @@ for i in range(n):
         elif r < 0.75:
             f = random.choice(sel_keys)
             base[f["key"]] = random.choice(f["options"])["value"]
+        elif r < 0.79:
+            a = random.choice(K.QUAL_ADJ)
+            base[a["id"]] = random.choice(["no", ""] + [l["value"] for l in a["levels"]])
+            base[a["id"] + "_why"] = random.choice(["", "кратко", "Возбуждено дело, постановление суда № 12 от 05.03.2026, акт проверки"])
+        elif r < 0.805:
+            base["ind_level"] = random.choice(["", "m2", "m1", "p1", "p2"])
+            base["ind_what"] = random.choice(["", "Новая пошлина ЕАЭС на ввоз сухофруктов"])
+            base["ind_check"] = random.choice([True, False])
+            base["ind_why"] = random.choice(["", "коротко", "С 01.03.2027 вводится пошлина 15%; 40% выручки — экспорт через Казахстан; скоркард этого не видит: событие после даты отчётности (решение Совета ЕЭК № 12)"])
         elif r < 0.82:
             k = random.choice(src_keys)
             base[k] = random.choice(["", "Документ № 1"])

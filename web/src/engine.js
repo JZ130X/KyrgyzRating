@@ -779,6 +779,8 @@ export function condOk(ctx, token) {
     if (kind === 'notmain') return ctx.main !== null && !lst.includes(ctx.main);
     if (kind === 'prot') return ctx.prot === arg;
     if (kind === 'b21') return !b21na(ctx, arg);
+    if (kind === 'set') return !['', 'no'].includes(gstr(ctx, arg));
+    if (kind === 'yes') return gbool(ctx, arg);
     return true;
   }
   switch (token) {
@@ -871,6 +873,8 @@ const srcOk = (ctx, key) => textOk(gstr(ctx, key)) || (SRC_LEGACY[key] || []).so
 // Перенос текстов и документов из прежних полей «Источник» в общее поле подфактора (при открытии старых файлов)
 export function migrateSources(form) {
   if (!form || typeof form !== 'object') return form;
+  // новые мощности: в старых файлах вопроса «запускает ли» не было
+  if (!('newcap_yes' in form) && parseNum(form.newcap_rev) > 0) form = { ...form, newcap_yes: true };
   let out = null;
   for (const [key, olds] of Object.entries(SRC_LEGACY)) {
     const has = olds.filter((k) => k in form || (form.docs && typeof form.docs === 'object' && k in form.docs));
@@ -1851,8 +1855,8 @@ function sf61(ctx, ev) {
     return res;
   }
   if (rep === 'refused') {
-    const res = quantResult('6.1', 'overdue', null, b, 'lower', { special: 15 });
-    res.caps.push({ name: 'Отказ в согласии', text: 'Компания отказала в согласии на запрос бюро — 15 баллов и −1 ступень', level: 15, exact: true });
+    const res = quantResult('6.1', 'overdue', null, b, 'lower', { special: 12 });
+    res.caps.push({ name: 'Отказ в согласии', text: 'Компания отказала в согласии на запрос бюро — 12 баллов (как без данных); сам отказ учитывается корректировкой −1 ступень', level: 12, exact: true });
     return res;
   }
   if (rep !== 'yes') {
@@ -1863,7 +1867,7 @@ function sf61(ctx, ev) {
   let m36 = parseNum(ctx.raw.i61_max36);
   if (m36 === null) m36 = 0;
   const res = quantResult('6.1', 'overdue', m36, b, 'lower', { strict: true });
-  if (ev.type3) applyCap(res, 10.5, 'Вынужденная реструктуризация', 'Реструктуризация вида 3 за 36 месяцев — не лучше 10,5 и −1 ступень');
+  if (ev.type3) applyCap(res, 10.5, 'Вынужденная реструктуризация', 'Реструктуризация вида 3 за 36 месяцев — не лучше 10,5 (отдельной корректировки нет)');
   const cur = parseNum(ctx.raw.i61_current);
   if (cur !== null && cur > 30) applyCap(res, 13.5, 'Текущая просрочка', 'Текущая просрочка более 30 дней — не лучше 13,5');
   const hist = parseNum(ctx.raw.i63A);
@@ -1899,7 +1903,6 @@ function sf63(ctx, ev) {
     indEval('6.3.В', parseNum(ctx.raw.i63V), srcOk(ctx, 's63A')), indEval('6.3.Г', parseNum(ctx.raw.i63G), srcOk(ctx, 's63A'))];
   const res = metricScore(inds);
   res.indicators = inds;
-  if (ev.default) applyCap(res, 18, 'Дефолт за 5 лет', 'Дефолт или судебное взыскание за 5 лет — не лучше Caa (18)');
   if (gbool(ctx, 'f63_owners90')) applyCap(res, 15, 'Просрочка владельцев', 'У ключевых владельцев просрочка свыше 90 дней за 36 месяцев — не лучше B (15)');
   return res;
 }
@@ -2338,7 +2341,10 @@ function forecastBase(ctx, series, m3) {
     g = Math.min(nz(bg), cap);
     fc.g_bp = bg;
     fc.g_cap = cap;
-    const nr = gnum(ctx, 'newcap_rev'), nm = parseNum(ctx.raw.newcap_month);
+    let nr = gnum(ctx, 'newcap_rev');
+    const nm = parseNum(ctx.raw.newcap_month);
+    const ny = ctx.raw.newcap_yes;
+    if (ny !== undefined && ny !== null && ny !== '' && !rawBool(ny)) nr = null;
     if (nr !== null && nr > 0 && nm !== null && nm >= 1 && nm <= 12) newcap = Math.min((nr * (13 - Math.trunc(nm))) / 12.0, 0.5 * nr);
     if (ctx.garden) {
       const price = gnum(ctx, 'garden_price');
@@ -2476,7 +2482,7 @@ function adjustments(ctx, A, ev) {
   if (minus) n -= 1;
   if (plus || minus) items.push({ id: 'state', notches: n, value: null, plus, minus });
   const ps = parseNum(ctx.raw.permit_share);
-  if (ps !== null && ps >= 30) items.push({ id: 'event', notches: gbool(ctx, 'f_permit_active') ? -2 : -1, value: ps, unit: '%' });
+  if (ps !== null && ps >= 30) items.push({ id: 'event', notches: gbool(ctx, 'f_permit_active') && !gbool(ctx, 'f22_quar') ? -2 : -1, value: ps, unit: '%', in22: gbool(ctx, 'f_permit_active') && gbool(ctx, 'f22_quar') });
   const pl = gnum(ctx, 'pledge_owners'), nm = gnum(ctx, 'nonmarket_deals');
   n = 0;
   let pv = null, nv = null;
@@ -2519,13 +2525,62 @@ function adjustments(ctx, A, ev) {
     caps.push('Дефолт за 5 лет — итоговая оценка не лучше B1');
   } else {
     let n2 = 0;
-    if (ev.type3) n2 -= 1;
     if (ev.refused) n2 -= 1;
-    if (n2 !== 0) items.push({ id: 'credit', notches: n2, value: null, what: (ev.type3 ? 'type3' : '') + (ev.refused ? '+refused' : '') });
+    if (n2 !== 0) items.push({ id: 'credit', notches: n2, value: null, what: 'refused' });
   }
+  qualAdjust(ctx, items);
   let tot = 0;
   for (const it of items) tot += it.notches;
   return { items, notches: tot, cap_b1: caps.length > 0, caps };
+}
+// качественные корректировки: уровень + обоснование; дубли с количественными не учитываются; общий лимит
+function qualAdjust(ctx, items) {
+  const pledgesMinus = items.some((it) => it.id === 'pledges' && it.notches < 0);
+  const statePlus = items.some((it) => it.id === 'state' && it.plus);
+  const L = C.qual_limit;
+  let qs = 0;
+  for (const a of C.qual_adj) {
+    const lv = gstr(ctx, a.id);
+    let lev = null;
+    for (const l of a.levels) if (l.value === lv) lev = l;
+    if (lev === null) continue;
+    const why = gstr(ctx, a.id + '_why');
+    const it = { id: a.id, notches: lev.n, value: null, qual: true, level: lev.label, why, skip: '' };
+    if (why.length < L.min_why) {
+      it.notches = 0;
+      it.skip = 'no_why';
+      warnOnce(ctx, `Качественная корректировка «${a.name}» выбрана, но обоснование короче ${L.min_why} знаков — она не применяется.`);
+    } else if (a.dup === 'pledges' && pledgesMinus) { it.notches = 0; it.skip = 'dup'; }
+    else if (a.dup === 'state_plus' && statePlus) { it.notches = 0; it.skip = 'dup'; }
+    qs += it.notches;
+    items.push(it);
+  }
+  let lim = 0;
+  if (qs < -L.down) lim = -L.down - qs;
+  else if (qs > L.up) lim = L.up - qs;
+  if (lim !== 0) items.push({ id: 'q_limit', notches: lim, value: null, qual: true, sum: qs });
+  qs += lim;
+  // индивидуальная корректировка аналитика
+  const I = C.ind_adj;
+  const lv = gstr(ctx, 'ind_level');
+  let lev = null;
+  for (const l of I.levels) if (l.value === lv) lev = l;
+  if (lev === null) return;
+  const what = gstr(ctx, 'ind_what'), why = gstr(ctx, 'ind_why');
+  const it = { id: 'ind', notches: lev.n, value: null, qual: true, level: lev.label, what, why, skip: '' };
+  if (what.length < I.min_what) it.skip = 'no_what';
+  else if (!gbool(ctx, 'ind_check')) it.skip = 'no_check';
+  else if (why.length < I.min_why) it.skip = 'no_why';
+  if (it.skip) {
+    it.notches = 0;
+    warnOnce(ctx, `Индивидуальная корректировка аналитика выбрана, но не применяется: нужно назвать обстоятельство, подтвердить, что его нет в скоркарде, и записать обоснование не короче ${I.min_why} знаков.`);
+  }
+  items.push(it);
+  const tot = qs + it.notches;
+  let lim2 = 0;
+  if (tot < -I.down) lim2 = -I.down - tot;
+  else if (tot > I.up) lim2 = I.up - tot;
+  if (lim2 !== 0) items.push({ id: 'ind_limit', notches: lim2, value: null, qual: true, sum: tot });
 }
 function applyRating(agg, adj) {
   const base = ratingIndex(agg);
@@ -2786,6 +2841,7 @@ export function compute(raw, settings = null, haircut = null) {
   const rev0 = gnum(ctx, 'rev_0');
   const A = { fx_debt: B4.fx.debt, fx_rev: B4.fx.rev, debt: B4.debt.bal, debt_none: B4.debt.none, rev: nz(rev0), equity: eq, ffo: B4.fc.scores.ffo, cash: B4.debt.cash, undrawn: B4.debt.undrawn };
   const adj = adjustments(ctx, A, ev);
+  for (const w of ctx.warnings) if (!res.warnings.includes(w)) res.warnings.push(w);
   const agg = aggregate(ctx, scores);
   const [baseIdx, idx, capped] = applyRating(agg, adj);
   res.agg = agg;
@@ -2795,6 +2851,15 @@ export function compute(raw, settings = null, haircut = null) {
   res.capped = capped;
   res.rating_base = ratingInfo(baseIdx, agg);
   res.rating = ratingInfo(idx, idx === baseIdx ? agg : null);
+  const indN = adj.items.filter((i) => i.id === 'ind' || i.id === 'ind_limit').reduce((a, i) => a + i.notches, 0);
+  if (indN !== 0) {
+    const [, idxM] = applyRating(agg, { ...adj, notches: adj.notches - indN });
+    res.rating_model = ratingInfo(idxM, idxM === baseIdx ? agg : null);
+    res.ind_notches = indN;
+  } else {
+    res.rating_model = null;
+    res.ind_notches = 0;
+  }
   const fcs = B4.fc.scores;
   const scFc = scoresWith(scores, { '4.1': fcs.s41, '4.2': fcs.s42, '4.3': fcs.s43 });
   const aggFc = aggregate(ctx, scFc);

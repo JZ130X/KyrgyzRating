@@ -373,7 +373,7 @@ def build_forms(form):
     # ── Форма 13. Планы и данные для стресс-сценариев
     rows = [H('Бизнес-план на 12 месяцев'),
             Fr('bp_none', doc='', nosrc=True), Fr('bp_growth', doc='Бизнес-план, утверждённый ' + ('участниками' if osoo else 'советом директоров'), nosrc=True),
-            Fr('bp_margin', doc='Бизнес-план', nosrc=True), Fr('newcap_rev', doc='Бизнес-план; проектная документация', nosrc=True),
+            Fr('bp_margin', doc='Бизнес-план', nosrc=True), Fr('newcap_yes', doc='', nosrc=True), Fr('newcap_rev', doc='Бизнес-план; проектная документация', nosrc=True),
             Fr('newcap_month', doc='График ввода мощностей', nosrc=True), Fr('garden_price', doc='Договоры продажи урожая за 3 года', nosrc=True),
             Fr('new_loans', doc='Подписанные кредитные договоры', nosrc=True), Fr('repay12', doc='Графики погашения по кредитным договорам', nosrc=True),
             Fr('repay6', doc='Графики погашения', nosrc=True), Fr('div_policy', ('Распределение прибыли участникам по решению собрания (на 12 месяцев вперёд)' if osoo else 'Дивиденды по дивидендной политике или решению собрания акционеров (на 12 месяцев вперёд)'), doc=('Решение общего собрания участников о распределении прибыли' if osoo else 'Дивидендная политика; решение общего собрания акционеров'), nosrc=True),

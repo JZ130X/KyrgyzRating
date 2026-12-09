@@ -77,7 +77,7 @@ async def main(url, server):
         f0 = await form(pg)
         ok('Расчёт примера не изменился после правок периода туда и обратно', f0.get('report_year') in (2025, '2025') and f0.get('bal_date') == '31.12.2025')
         # 4. Новая компания: дата оценки — сегодня, период сохраняется
-        await pg.click('#btn-new'); await skip_modal(pg); await pg.wait_for_timeout(250)
+        await pg.click('#btn-actions'); await pg.click('#btn-new'); await skip_modal(pg); await pg.wait_for_timeout(250)
         f1 = await form(pg)
         ok('«Новая компания»: дата оценки — сегодня, год и дата баланса сохранены', f1.get('eval_date') == TODAY and f1.get('report_year') in (2025, '2025') and f1.get('bal_date') == '31.12.2025', f1)
         await pg.fill('#f_report_year', ''); await pg.locator('#f_report_year').blur(); await pg.fill('#f_bal_date', ''); await pg.locator('#f_bal_date').blur(); await pg.wait_for_timeout(150)

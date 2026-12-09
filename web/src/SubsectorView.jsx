@@ -1,6 +1,7 @@
 import React from 'react';
 import { cfg, subsectorParams, parseNum, fmtPct, NBKR_SECTOR_NAMES, loansRate } from './engine.js';
 import { num } from './format.js';
+import { SubIcon } from './ui.jsx';
 
 // Какие правила, веса и пороги программа подбирает для подсектора.
 // Используется в профиле компании, в «Настройках» и в «Шкалах и правилах».
@@ -76,7 +77,7 @@ export function SubsectorProfile({ code, settings, ctx, title }) {
   return (
     <div className="subprof">
       <div className="subprof-h">
-        <span className="subprof-ic">{s.icon}</span>
+        <span className="subprof-ic"><SubIcon code={code} size={24} /></span>
         <div><b>{title || 'Что программа подобрала для подсектора'}: {s.name}</b><div className="small muted">{s.desc}</div></div>
       </div>
       <div className="subprof-grid">

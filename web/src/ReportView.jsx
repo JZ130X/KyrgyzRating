@@ -1,8 +1,9 @@
 import React, { useRef } from 'react';
+import { fbase } from './i18n.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { cfg, compute, isNum, fmtPct, MARKET_SRC, migrateSources } from './engine.js';
 import { LOGO_URL, BRAND_RU, BRAND_EN } from './brand.js';
-import { Icon, Tag, srcText } from './ui.jsx';
+import { Icon, Tag, srcText, PdfButton, Menu, MenuItem } from './ui.jsx';
 import { num, isN, download, catTone, ratingTone } from './format.js';
 import { docsOf, deviationText, reviewDue, isoRu } from './process.js';
 import { fmtSize } from './docstore.js';
@@ -71,6 +72,7 @@ export function ReportDoc({ result, form, process }) {
           <div>
             <div><b>Значение:</b> {ratingMeaning(r.rating.national)}</div>
             <div><b>Прогноз по оценке: {r.outlook.label}</b> — {r.outlook.reasons.join('; ').replace(/\.$/, '')}.</div>
+            {r.rating_model ? <div className="ind-note"><b>Оценка по модели (без индивидуальной корректировки аналитика): {r.rating_model.national} ({r.rating_model.internal}).</b> Индивидуальная корректировка {r.ind_notches > 0 ? '+' : '−'}{Math.abs(r.ind_notches)} ступ. — профессиональное суждение аналитика; рейтинговый комитет голосует по ней отдельно.</div> : null}
           </div>
         </div>
       ) : (
@@ -79,6 +81,7 @@ export function ReportDoc({ result, form, process }) {
       <table className="tbl rep-kv"><tbody>
         <tr><td>Агрегированный балл скоркарда (0,5 — лучший, 20,5 — худший)</td><td><b>{num(r.agg, 2)}</b> → {r.rating_base.national} ({r.rating_base.internal}); диапазон ступени {num(r.rating_base.lower, 1)}–{num(r.rating_base.upper, 1)}, запас до ступени ниже {num(r.rating_base.headroom, 2)} балла</td></tr>
         <tr><td>Корректировки</td><td>{r.adj.notches > 0 ? '+' : ''}{r.adj.notches} ступ.{r.adj.caps.length ? '; ' + r.adj.caps.join('; ') : ''}</td></tr>
+        {r.rating_model ? <tr><td>Оценка по модели и с индивидуальной корректировкой аналитика</td><td>по модели <b>{r.rating_model.national}</b>; с корректировкой {r.ind_notches > 0 ? '+' : '−'}{Math.abs(r.ind_notches)} ступ. — <b>{r.rating.national}</b></td></tr> : null}
         <tr><td>Прогнозная оценка (4.1–4.3 по базовому сценарию)</td><td>{r.forecast.rating.national} (балл {num(r.forecast.agg, 2)})</td></tr>
         <tr><td>Стрессовая оценка (худший сценарий)</td><td>{r.stress.worst ? `${r.stress.worst.rating.national} — ${r.stress.worst.id}. ${cfg.stress_scenarios.find((s) => s.id === r.stress.worst.id).name}` : '—'}</td></tr>
         {r.ref30 && <tr><td>Справочно: данные аннуализированы, сценарий −30% выручки и EBITDA</td><td>{r.ref30.rating.national} (на баллы не влияет)</td></tr>}
@@ -272,8 +275,9 @@ function Conclusion({ r, form, bs, missing, src }) {
       <h3>Заключение</h3>
       <p>Программа присваивает {str(form.company) || 'компании'} оценку <b>{r.rating.national}</b> ({r.rating.internal}) по национальной шкале, прогноз — <b>«{r.outlook.label}»</b>. {ratingMeaning(r.rating.national)}</p>
       <p>Агрегированный балл скоркарда {num(r.agg, 2)} соответствует ступени {r.rating_base.national}; до границы ступени ниже остаётся {num(r.rating_base.headroom, 2)} балла.
-        {r.adj.notches !== 0 ? ` Корректировки меняют оценку на ${r.adj.notches > 0 ? '+' : '−'}${steps(r.adj.notches)}: ${r.adj.items.map((it) => adjText(it).name).join('; ')}.` : ' Корректировки итоговой оценки не применяются.'}
-        {r.adj.caps.length ? ` Действуют ограничения: ${r.adj.caps.join('; ')}.` : ''}</p>
+        {r.adj.notches !== 0 ? ` Корректировки меняют оценку на ${r.adj.notches > 0 ? '+' : '−'}${steps(r.adj.notches)}: ${r.adj.items.filter((it) => it.notches !== 0).map((it) => adjText(it).name).join('; ')}.` : ' Корректировки итоговой оценки не применяются.'}
+        {r.adj.caps.length ? ` Действуют ограничения: ${r.adj.caps.join('; ')}.` : ''}
+        {r.rating_model ? ` Без индивидуальной корректировки аналитика оценка по модели — ${r.rating_model.national}; корректировка требует отдельного решения рейтингового комитета.` : ''}</p>
       {(bBest || best.length) && (
         <div className="rep-concl-cols">
           <div><b>Сильные стороны</b> (наименьшие баллы){bBest ? <div>Лучший блок: {bBest.id}. {bBest.name} — средний балл {num(bBest.avg, 2)}</div> : null}{best.map((x) => <div key={x.code}>{sfLine(x)}</div>)}</div>
@@ -300,19 +304,21 @@ export default function ReportView({ result, form, onSave, savedEntry, saved, on
   const ref = useRef(null);
   const process = savedEntry && savedEntry.process ? savedEntry.process : null;
   const name = (str(form.company) || 'company').replace(/[^\wа-яёөүң\-]+/gi, '_');
-  const saveHtml = () => download(`otchet_${name}.html`, reportsHtml([{ result, form, process }], 'Отчёт — ' + (str(form.company) || '')), 'text/html');
+  const saveHtml = () => download(`${fbase('otchet', 'report', str(form.company))}.html`, reportsHtml([{ result, form, process }], 'Отчёт — ' + (str(form.company) || '')), 'text/html');
   const saveJson = () => download(`raschet_${name}.json`, JSON.stringify({ model: cfg.model_version, inputs: form, result }, null, 1));
   return (
     <>
       <div className="callout no-print report-help">
         <b>Отчёт заполнять не нужно.</b> Программа собирает его из введённых данных: значения, категории, баллы, ограничения, корректировки, прогноз и стресс-сценарии. В отчёте нет мнений и рекомендаций — только расчёт по правилам методологии. Любое изменение данных сразу меняет отчёт.
       </div>
-      <div className="no-print" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
-        <button className={'btn ' + (saved ? '' : 'green')} onClick={onSave}><Icon name={saved ? 'check' : 'save'} size={16} />{saved ? 'В архиве' : savedEntry ? 'Сохранить документы' : 'Сохранить в архив'}</button>
-        <button className="btn primary" onClick={() => window.print()}><Icon name="printer" size={16} />Печать / PDF</button>
-        <button className="btn" onClick={saveHtml}><Icon name="download" size={16} />Скачать отчёт (HTML)</button>
-        <button className="btn" onClick={saveJson}><Icon name="download" size={16} />Скачать расчёт (JSON)</button>
-        <button id="btn-dossier" className="btn" onClick={onDossier} title="ZIP: отчёт, данные, все прикреплённые документы по разделам и опись"><Icon name="clip" size={16} />Скачать досье (ZIP)</button>
+      <div className="doc-actions no-print">
+        <button className="btn" onClick={() => window.print()} title="Отправить отчёт на принтер"><Icon name="printer" size={16} />Печать</button>
+        <PdfButton id="btn-report-pdf" target={ref} file={`${fbase('otchet', 'report', str(form.company))}.pdf`} label="Скачать отчёт (PDF)" primary />
+        <Menu id="btn-report-more" label="Другие форматы" icon="download" title="HTML, расчёт JSON, досье ZIP">
+          <MenuItem id="btn-report-html" icon="download" onClick={saveHtml} hint="открывается в браузере, можно переслать">Отчёт (HTML)</MenuItem>
+          <MenuItem id="btn-report-json" icon="download" onClick={saveJson} hint="входные данные и результат расчёта">Расчёт (JSON)</MenuItem>
+          <MenuItem id="btn-dossier" icon="clip" onClick={onDossier} hint="отчёт, записка, данные, документы по разделам и опись">Досье компании (ZIP)</MenuItem>
+        </Menu>
       </div>
       <div ref={ref}><ReportDoc result={result} form={form} process={process} /></div>
     </>

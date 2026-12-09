@@ -1,0 +1,238 @@
+4701	Fields in expanded sections are counted
+4702	Cheese plant
+4703	Raw milk
+4704	Raw milk received for processing (own and purchased): annual volume ÷ {#}.
+4705	Raw milk received for processing over {#} months
+4706	Raw milk; raw material stock ({#}.B) is not assessed
+4707	Cheeses, butter, milk powder and condensed milk, yoghurts and desserts, baby food, ice cream, long shelf-life products (UHT)
+4708	Raw material is imported from two or more countries, and each accounts for at least {#}% of the imported volume.
+4709	Raw material is imported from two or more countries, each at least {#}% of imports
+4710	Raw materials and supplies bought abroad during the last year
+4711	Input raw material over {#} months from subfactor {#} (
+4712	Do not include raw materials from own fields and farms or from the own group — their price increase does not hit the company.
+4713	Raw materials purchased outside the group
+4714	Raw materials the company bought for its own production and, after covering production, sold in Kyrgyzstan without processing (for example, surplus grain or oilseeds).
+4715	Raw materials, production and fixed assets
+4716	Raw materials:
+4717	Raw materials: milk shortage in a dry year or a disease outbreak among suppliers' livestock;
+4718	This includes imported key raw material.
+4719	t
+4720	t; actual
+4721	t.
+4724	T. · {#}.{#}
+4725	t/year
+4726	t/day
+4727	Table
+4728	Table “{Q}”
+4729	the “{Q}” table shifts by a column: data
+4730	Table “{Q}”: last year first, then earlier years.
+4731	The loan table is filled in without a source — the weighted average rate
+4732	The loan table is filled in without a source — the weighted average rate of {#}% is not used; using {#}% (the general rate from “{Q}”).
+4733	Loan table: rows not counted —
+4734	Loan table: rows not counted — {#} (no amount or rate, amount not above zero or rate outside {#}–{#}%).
+4735	decision table
+4736	Decision table: reporting standard, auditor and opinion, years of audit, deadlines, completeness of statements, discrepancy with tax returns, integrity tests
+4737	Decision table: reporting standard, auditor and opinion, years of audit, deadlines, completeness of statements, discrepancy with tax returns, integrity tests\nCan the company's figures be trusted.
+4738	The tables are built from the same settings the calculation uses.
+4739	Such revenue is included in total revenue if it is not more than {#}% of the year's revenue; if more than {#}% — the program excludes the whole resale amount from revenue.
+4740	Such area suffers less from drought in scenario C{#}.
+4741	Such values are loaded but not used in the calculation without a source: enter the document in the “{Q}” field.
+4742	Such shutdowns do not lower the rating.
+4743	Such prices cannot be raised when costs grow, so the final rating is LOWERED.
+4744	Such a permit has already been revoked or suspended at the assessment date.
+4745	Customs statistics
+4746	The same units as the company volume.
+4747	The same conditions, contract term — {#} years or longer
+4748	The same conditions, contract term — {#} years or longer → +{#}.
+4749	The analyst's text is not filled in.
+4750	Analyst's text.
+4751	The text is saved with the assessment in the archive.
+4752	The current archive record will not change.
+4753	current company
+4754	Current rating
+4755	Current overdue
+4756	Current overdue more than {#} days — not better than {#}
+4757	Current overdue at the assessment date
+4758	Current portion of long-term loans
+4759	of the current company
+4760	Current score:
+4761	Current profit tax
+4762	Current profit tax (from the income statement)
+4763	current tax per income statement
+4764	The current calculation is not saved — the program will offer to save it.
+4765	The current result is not saved
+4766	Theme
+4767	Dark theme
+4768	Test {#}.
+4769	integrity test(s) — not better than Caa ({#})
+4770	Tests {#} (balance sheet balances: discrepancy between assets and liabilities up to {#}% of assets) and {#} (cash flow matches the balance sheet: discrepancy up to {#}%) are checked by the program itself using the data of the “{Q}” section.
+4771	integrity tests
+4772	Integrity tests:
+4773	Integrity tests: No.{#} Balance sheet balances — failed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — failed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — requires explanation; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — passed.
+4774	Integrity tests: No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — failed.
+4775	Integrity tests: No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — passed.
+4776	Integrity tests: No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — requires explanation; No.{#} Arithmetic of totals — passed.
+4777	technical
+4778	Technical
+4779	Type
+4780	Title
+4781	The same at the beginning of the year (balance sheet column “{Q}”).
+4782	Commodity group
+4783	Marketable fish over {#} months (for processors — input fish)
+4784	Marketable fish, t per year
+4785	Marketable fish, t per year:
+4786	Commodity grain, bulk fresh vegetables and fruit, straw, hay
+4787	Commodity groups:
+4788	Commercial slaughter livestock, ungraded raw milk, unwashed wool
+4789	Then no point is given for sanctions clearance.
+4790	Then {#} and {#} use the average debt over {#} quarters, and {#} — the largest short-term debt.
+4791	Then the overdue share cannot be calculated, and subfactor {#} gets a neutral {#} points (Ba) — as “{Q}”.
+4792	Then wear is calculated from their report:
+4793	Then tax in the forecast is zero.
+4794	Then the program will ask about the group's consolidated statements.
+4795	Unplanned stops only: equipment failure, accident, power cut without warning.
+4796	Only under a contract or a bank letter.
+4797	Interim statements only (quarter, half-year, {#} months)
+4798	Only maintenance costs; debt is serviced from other sources
+4799	Only the part of prepayments received that will have to be returned in cash rather than in products.
+4800	Trade payables
+4801	trade
+4802	Trade
+4803	The same year (
+4804	The same source as the company's share (National Statistical Committee, association, industry study)
+4805	A dot next to a subfactor means “{Q}” (yellow) or “{Q}” (red).
+4806	MTZ-{#} tractors ({#} pcs)
+4807	requires explanation
+4808	Requires explanation
+4809	The company's own difficulties without a reduction in the value of the lender's claims; the first in {#} months
+4810	Carcasses and half-carcasses, primal cuts, offal, hides, ungraded eggs
+4811	thou. l
+4812	thou. l of oil
+4813	thou. l of milk
+4814	thou. t
+4815	thou. t/year
+4816	thou. pcs
+4817	Each metric indicator has a “{Q}” field — the document the value is taken from.
+4818	The key owners had overdue of more than {#} days within {#} months
+4819	The key owners had overdue of more than {#} days within {#} months — not better than B ({#})
+4820	The key owners had overdue of more than {#} days within {#} months → not better than B ({#}).
+4821	The company has its own well or a water use agreement guaranteeing water for production. +{#} point to {#}.D.
+4822	The company has no business plan for the next {#} months
+4823	For mills, oil plants, sugar plants, cotton ginners, fruit dryers and crop growers, debt grows when the harvest is bought and falls when it is sold.
+4824	The main owners (as individuals or through their other companies) had overdue of more than {#} days in the last {#} months.
+4825	Raw material processors (flour, oil, compound feed, sugar, cotton, dried fruit) have no revaluation of biological assets — the field is not used in the calculation.
+4826	For other meat companies the raw material is livestock, its stock is not assessed.
+4827	Slaughter and processing of cattle, small ruminants, pigs, poultry; sausages, semi-finished products; industrial poultry farming (meat, eggs).
+4828	Remove bulletin
+4829	Remove source
+4830	Remove own rate
+4831	Remove this source (its files will be detached)
+4832	Enter a loss with a minus sign.
+4833	Money laundering criminal case
+4834	money laundering criminal case
+4835	Delete
+4836	Delete record
+4837	Delete the record from the archive?
+4838	Delete row
+4839	fertilisers and seeds imported from one country
+4840	Fertilisers and seeds imported from one country
+4841	Fertilisers and seeds imported from one country, som.
+4842	enter the assessment date
+4843	Enter revenue shares by type of activity (excluding intra-group sales): they define the agroholding segments and blend the scales.
+4844	Enter the reporting period, select the subsector and fill in the profile
+4845	Enter the last full year or the balance sheet date — without them calendar working days are not calculated.
+4846	Enter the last full financial year — for example,
+4847	Enter the last full financial year — the next one is calculated from it.
+4848	Enter the reason for withdrawal (at least
+4849	Enter the reason for the decision (at least
+4850	Enter the review result.
+4851	Enter who processed the withdrawal.
+4852	is listed in the committee twice.
+4853	Moderate creditworthiness; adverse conditions may weaken the ability to pay.
+4854	Profit tax paid
+4855	Import risk management for key raw material, points {#}–{#}
+4856	Management sales reports by product range for {#}; Kyrgyzpatent certificates
+4857	Management reports by business line for {#}
+4858	Levels:
+4859	Levels: +{#}: cash is sufficient for the second year too.
+4860	Levels: +{#}: contracts for {#} to {#} years; +{#}: contracts for {#} years or longer.
+4861	Levels: +{#}: support is formalised and the supporter is stronger than the company.
+4862	Levels: +{#}: unencumbered assets at least equal to total debt.
+4863	The harvest grows every year
+4864	The harvest is declining; a renewal programme is needed
+4865	Yield against standard over {#} years
+4866	Yield, t/ha
+4867	livestock units
+4868	Condition and result
+4869	conditions of other outlooks are not met
+4870	Livestock units (livestock farming)
+4871	Livestock units, LU
+4872	Livestock units, LU:
+4873	Contingent liabilities
+4874	Charter, registration certificate, licences, audit reports, statements — everything the assessment relies on.
+4875	Charter; orders and powers of attorney; organisational structure; interviews with management
+4876	Charter; note “{Q}”; meeting decisions
+4877	Charter capital + retained earnings + reserves and other equity.
+4878	Approve the program's rating
+4879	Approve with a deviation from the program
+4880	A debt limit is approved: a decision of the board of directors or the shareholders' meeting with a figure
+4881	A debt limit is approved: a decision of the board of directors or the shareholders' meeting with a figure (for example, debt not more than {#} times annual EBITDA)
+4883	Approved by the committee
+4884	Clarifications by type of activity
+4885	Participants — two individuals, KR residents; beneficial owners disclosed and confirmed.
+4886	The participants have approved a debt limit: a general meeting decision, and with a single participant ({#}%) — their written decision
+4887	Accounting rate at the reporting date
+4888	Should it be taken into account that the participants' own farms ({#} thou. t of milk) are formally not part of the company?
+4889	Loans of at least {#}% of current debt are counted; episodes — overdue over {#} days across all lenders in {#} years.
+4890	Loans of at least {#}% of current debt are counted.
+4891	Phase
+4892	The phase, standard harvest and shares are calculated by the program per standards {#}.{#} and {#}.{#}.
+4893	file
+4894	File
+4895	file “
+4896	The file is in the old Excel {#}–{#} format.
+4897	file not found
+4898	The file was not found in this computer's document storage
+4899	the file does not look like a settings file.
+4900	File not attached:
+4901	file not saved
+4902	the file is not a JSON data file
+4903	the file is not a ZIP archive
+4904	The file is corrupted: the Excel archive directory was not found.
+4905	The file is corrupted: invalid Excel archive directory.
+4906	File attached (
+4907	A file is attached, but the “{Q}” field is empty — the data are not counted.
+4908	file(s)
+4909	No files yet.
+4910	Files are stored with the assessment and go into the report and dossier, but do not affect the calculation.
+4911	actual
+4912	Actual
+4913	actual {#}%; forecast {#}%
+4914	actual {#}%; forecast −{#}%
+4915	actual {#}×; forecast {#}×
+4916	Actual and base case
+4917	Actual by year and the next {#} months (shaded).
+4918	Actual:
+4919	Actual inflation for the last year
+4920	Actual inflation for the previous year
+4921	Actual inflation for the previous year, %.
+4922	Actual orchard harvest — year before last
+4923	Actual orchard harvest — last year
+4924	Actual orchard harvest — previous year
+4925	Actual harvest from all orchard blocks for the year before last, t.
+4926	Actual harvest from all orchard blocks for the previous year, t.
+4927	Facts, dates, amounts; documents: title, No., date
+4928	Surname I.
+4929	Packaged premium and first-grade flour in packs up to {#} kg, speciality flour, groats and flakes in consumer packaging, pasta and bakery products
+4930	Packing lines
+4931	Feb
+4932	February
+4933	February
+4934	Physical size of production — a scale check free of price and inflation effects.
+4935	Fillets, smoked and dried fish, canned fish, caviar, packaged chilled fish in consumer packaging, fish stocking material for sale
+4936	Finance lease (leasing)
+4937	Financial statements
+4938	Financial policy and ownership: related parties
+4939	Financial policy and ownership: formalised policy
+4940	Financial policy and ownership structure
+4941	The financial policy is approved by the general meeting of participants: debt limits, dividend payout procedure, related-party transactions — only with the participants' approval.

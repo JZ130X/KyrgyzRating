@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import App from './App.jsx';
+import { startDomTranslator } from './i18n.js';
 import { FAVICON_URL } from './brand.js';
 
 // значок вкладки браузера = логотип программы
@@ -24,3 +25,4 @@ class Boundary extends React.Component {
   }
 }
 createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+startDomTranslator(document.body);

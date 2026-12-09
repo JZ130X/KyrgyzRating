@@ -1,0 +1,260 @@
+379	{#} of the KR Law “{Q}” of {#} March {#} No. {#}); issuers also publish their statements on the Kyrgyz Stock Exchange website.
+380	{#} of the KR Law “{Q}” of {#} March {#} No. {#}).
+381	{#} of the KR Law “{Q}” of {#} November {#} No. {#}), transfer of a share within a group with the same ultimate owner, pledge of a share to a bank lending to the company itself.
+382	{#} of the KR Law “{Q}” of {#} November {#} No. {#}); if net assets at the end of the second and subsequent years are below the charter capital, the capital must be reduced (Art.
+383	{#} of the KR Law “{Q}” of {#} November {#} No. {#}).
+384	{#} of the KR Law “{Q}”), the point is given if such a threshold is actually set and observed;
+385	{#} or more — not better than Caa ({#}); failure of tests {#} and {#} at the same time — no rating is assigned.
+386	{#} or more — not better than Caa; tests {#} and {#} at the same time — no rating is assigned.
+387	{#} or more → not better than Caa ({#})
+388	{#} of {#} “{Q}” → the program's rating is approved
+389	{#} of {#}.
+390	{#} Quality and transparency of financial reporting
+391	{#} Quality and transparency of financial reporting\nFormula:
+392	{#} Quality and transparency of financial reporting — {#} (Aaa)
+393	{#} Quality and transparency of financial reporting — decision table
+394	{#} Quality and transparency of financial reporting: integrity tests
+395	{#} Key raw material
+396	{#} Liquidity coverage ratio\nFormula:
+397	{#} Liquidity coverage ratio — {#} (Ba)
+398	{#} Liquidity coverage ratio — {#} (Ca)
+399	{#} Liquidity coverage ratio — {#} (Caa)
+400	{#} payables
+401	{#} l of oil ≈ {#} kg
+402	{#} l of milk ≈ {#} kg
+403	{#} years
+404	{#} years · coming into bearing · coeff.
+405	{#} years · declining · coeff.
+406	{#} years · full bearing · coeff.
+407	{#} liquidity
+408	{#} Maximum overdue in {#} months
+409	{#} Maximum overdue in {#} months
+410	{#} Maximum margin drop
+411	{#} Maximum margin drop (MMD)
+412	{#} Maximum EBITDA margin drop\nFormula:
+413	{#} Maximum EBITDA margin drop — {#} (A)
+414	{#} Maximum EBITDA margin drop — {#} (Aa)
+415	{#} Maximum EBITDA margin drop — {#} (Aaa)
+416	{#} EBITDA margin
+417	{#} EBITDA margin —
+418	{#} EBITDA margin — Compound feed (group I)
+419	{#} EBITDA margin — Oils and fats (group I)
+420	{#} EBITDA margin — Dairy (group II)
+421	{#} EBITDA margin — Flour milling (group I)
+422	{#} EBITDA margin — Meat processing (group II)
+423	{#} EBITDA margin — Primary production (livestock) (group III)
+424	{#} EBITDA margin — Beekeeping (group III)
+425	{#} EBITDA margin — Crops and horticulture (group III)
+426	{#} EBITDA margin — Fisheries (group III)
+427	{#} EBITDA margin — Sugar production (group I)
+428	{#} EBITDA margin — Fruit and nut drying and processing (group II)
+429	{#} EBITDA margin — Cotton ginning (group I)
+430	{#} EBITDA margin ({#}-year average)
+431	{#} EBITDA margin ({#}-year average)\nFormula:
+432	{#} EBITDA margin ({#}-year average) — {#} (Aa)
+433	{#} EBITDA margin, group
+434	{#} EBITDA margin, group I: commodity processing
+435	{#} EBITDA margin, group II: protein and fruit processing
+436	{#} EBITDA margin, group III: primary production
+437	{#} Scale: revenue\nFormula:
+438	{#} Scale: revenue — {#} (B)
+439	{#} Scale: physical production volume\nFormula:
+440	{#} Scale: physical production volume — {#} (A)
+441	{#} Scale: physical production volume — {#} (Aaa)
+442	{#} months
+443	{#} months to
+444	{#} months (quarter)
+445	{#} months
+446	{#} months (half-year)
+447	{#} months for overdue payments and restructurings, {#} years for defaults and court decisions.
+448	{#} months, {#} days, {#} → {#}
+450	{#} months:
+451	{#} mln
+452	{#} mln som
+453	{#} mln som (the company is exempt from profit tax).
+454	{#} mln som (tax paid per cash flow statement).
+455	{#} mln som (current tax per income statement).
+456	{#} mln som, launch in September ({#}) → {#} × {#} / {#} = {#} mln som; launch in February ({#}) → {#} × {#} / {#} = {#}, but not more than {#} mln som ({#}%).
+457	{#} mln som; at the balance sheet date {#} mln som.
+458	{#} mln som.
+459	{#} mln eggs = {#} t.
+460	{#} Perennial plantations (variant {#}.{#})
+461	{#} Physical volume
+462	{#} Physical volume by subsector
+463	{#} not better than {#} for {#} months (no separate adjustment)
+464	{#} regions, Bishkek, Osh and each export country.
+465	{#} regions, the cities of
+466	{#} Annual crops (variant {#}.{#})
+467	{#} Fixed assets (machinery and equipment)
+468	{#} margin drop
+469	{#} lists, {#} physical volume, {#} raw materials and C{#} parameters — for each segment, scores weighted by revenue shares
+470	{#} Payment discipline towards non-bank creditors
+471	{#} Payment discipline towards non-bank creditors\nFormula:
+472	{#} Liquidity coverage
+473	{#} interest coverage
+474	{#} failures — {#} not better than B ({#});
+475	{#} failed tests — not better than B;
+476	{#} Product portfolio
+477	{#} Product portfolio and value added
+478	{#} Product portfolio and value added\nFormula:
+479	{#} Product portfolio and value added — {#}
+480	{#} Product portfolio and value added — {#} (Caa)
+481	{#} Operational risks
+482	{#} Operational risks\nFormula:
+483	{#} Operational risks — {#}
+484	{#} Operational risks:
+485	{#} Operational risks: safety and permits
+486	{#} Operational risks: infrastructure and insurance protection
+487	{#} Operational risks: losses and seasonality
+488	{#} Overdue payables
+489	{#} overdue
+490	{#} AML/CFT and sanctions
+491	{#} AML/CFT and sanctions:
+492	{#} AML/CFT and sanctions: check
+493	{#} AML/CFT and sanctions: stop factors
+494	{#} AML/CFT and sanctions risk
+495	{#} AML/CFT and sanctions risk\nFormula:
+496	{#} AML/CFT and sanctions risk — {#}
+497	{#} AML/CFT and sanctions risk — {#} (A)
+498	{#} AML/CFT and sanctions risk — {#} (Aa)
+499	{#} AML/CFT and sanctions risk — {#} (Aaa)
+500	{#} bee colonies ≈ {#}–{#} t of honey per year
+501	{#} Market position
+502	{#} Market position\nFormula:
+503	{#} Market position — {#}
+504	{#} Market position — {#} (B)
+505	{#} Market position — {#} (Baa)
+506	{#} Sales diversification
+507	{#} Sales diversification\nFormula:
+508	{#} Sales diversification — {#}
+509	{#} Condition of fixed assets and equipment
+510	{#} Condition of fixed assets and equipment\nFormula:
+511	{#} Condition of fixed assets and equipment — {#}
+512	{#} sotka = {#} ha
+513	{#} rows with the largest turnover / total turnover
+514	{#} notch
+515	{#} notch — no change
+516	{#} Raw materials
+517	{#} Raw materials:
+518	{#} t
+519	{#} t/year
+520	{#} t/year ≈ {#} t/day
+521	{#} t/day
+522	{#} t/day ≈ {#} thou. t of milk per year
+523	{#} thou. t
+524	{#} thou. t ≈ {#} days of operation of a plant with capacity of {#} t per day
+525	{#} thou. t ≈ {#} days of operation of a plant with capacity of {#} thou. t of beet per day
+526	{#} thou. t come from the participants' own farms, {#} thou. t are purchased under contracts for {#}–{#} with a fixed volume, the rest — one-off purchases from farmers.
+527	{#} thou. t of fresh raw material ≈ {#}–{#} thou. t of dried fruit
+528	{#} thou. t/year
+529	{#} thou. t/year ≈ {#} t/day
+530	{#} livestock units
+531	{#} Financial policy and ownership
+532	{#} Financial policy and ownership:
+533	{#} Financial policy and ownership: related parties
+534	{#} Financial policy and ownership: formalised policy
+535	{#} Financial policy and ownership structure
+536	{#} Financial policy and ownership structure\nFormula:
+537	{#} Financial policy and ownership structure — {#}
+538	{#} centner = {#} kg
+539	{#} h
+540	{#} h − planned shutdowns
+541	{#} hours a year minus planned shutdowns.
+542	{#} Debt / EBITDA (actual and forecast)\nFormula:
+543	{#} Debt / EBITDA (actual and forecast) — {#} (Ba)
+544	{#} Debt / EBITDA (actual and forecast) — {#} (Caa)
+545	{#} EBITDA / interest expense (actual and forecast)\nFormula:
+546	{#} EBITDA / interest
+547	{#} EBITDA/interest
+548	{#} RCF / net debt
+549	{#} RCF / net debt (actual and forecast)\nFormula:
+550	{#} RCF / net debt (actual and forecast) — {#} (Aa)
+551	{#} RCF / net debt (actual and forecast) — {#} (Aaa)
+552	{#} RCF / net debt (actual and forecast) — {#} (Ba)
+553	{#} RCF/net debt
+554	{#}–{#}
+555	{#}–{#} bushes
+556	{#}–{#} March {#}: about {#} thou. ha of apricot orchards were damaged
+557	{#}–{#} failed tests — no consequences;
+558	{#}–{#} thou. plants
+559	{#}–{#} January, {#} and {#} March, {#}–{#} May, {#} August, Orozo Ait, Kurman Ait).
+560	{#}–{#}: score = {#} × actual + {#} × forecast; negative EBITDA — {#}.
+561	{#}–{#}: purchase price from ≤ {#} to {#}–{#} som/l, raw material +{#}–{#}% within a few months
+562	{#}, {#} ({#}% of weight; threshold — {#}%).
+563	{#}, {#} of the KR Law “{Q}”); interested-party transactions are approved by the board of directors or the general meeting (Art.
+564	{#}, {#} or {#} (with {#} crews on a continuous schedule — {#} shifts of {#} h or {#} of {#} h).
+565	{#}, {#}-{#}) with a written report for the year. +{#} point.
+567	{#}, {#}), so a dispute between participants quickly becomes a money problem.
+568	{#}, balance sheet {#}.{#}; revenue {#} moves to the previous year
+570	{#}, balance sheet date {#}.{#}
+571	{#}, item
+572	{#}, amount {#} som, concessional {#}%
+573	{#}; confirmed by attached documents:
+574	{#}; files total:
+575	{#}: beef +{#}%, mutton +{#}% over the year; meat export restriction ({#}), neighbouring countries stopped livestock trade due to foot-and-mouth disease ({#})
+576	{#}: taxes overdue > {#} days → {#}
+577	{#}: overdue {#} days → {#}
+578	{#}: overdue more than {#} days — default ({#} points).
+579	{#}: wheat +{#}–{#}%, barley harvest −{#}%
+580	{#}: wheat −{#}%, barley −{#}% (shortage of irrigation water);
+581	{#}: retail vegetable oil +{#}% over the year (KR)
+582	{#}: series of {#} years — not better than {#}; of {#} years — not better than {#}; one year — the subfactor is not calculated; average margin ≤ {#} — {#}.
+583	{#}: hay +{#}–{#}% in a week, hay harvest halved; beef +{#}%, mutton +{#}% over the year
+584	{#}: beet yield {#} c/ha against {#} in {#} (−{#}%)
+585	{#}…{#}, forecast {#}, window {#} months from {#}.{#}
+586	{#}…−{#}; cap
+587	{#}.{#}–{#}.{#} · {#} years:
+588	{#}.{#}: score {#} = {#}
+589	{#}.{#}: score {#}.{#} = {#}
+590	{#}.{#}: reduced area {#} ha → {#}
+591	{#}.A
+592	{#}.A = (own + {#} × under contracts) / annual requirement × {#}%
+593	{#}.A = (own production + {#} × purchases under contracts of {#} months or more with a fixed volume) / annual requirement.
+594	{#}.A Length of credit history
+595	{#}.A Length of credit history, years
+596	{#}.A Share of the largest customer in revenue
+597	{#}.A Share of the largest customer in revenue, %
+598	{#}.A Share of value-added products in revenue
+599	{#}.A Share of value-added products in revenue, %
+600	{#}.A Market share in the key segment
+601	{#}.A Market share in the key segment, %
+602	{#}.A Market share in the key segment;
+603	{#}.A Wear of machinery and equipment
+604	{#}.A Wear of machinery and equipment, %
+605	{#}.A Key raw material security from controlled sources
+606	{#}.A Key raw material security from controlled sources, %
+607	{#}.A Value-added products
+608	{#}.A Safety system and permits, points {#}–{#}
+609	{#}.A Safety system and permits, points {#}–{#};
+610	{#}.A AML/CFT compliance and sanctions clearance, points {#}–{#}
+611	{#}.A Formalised policy, points {#}–{#}
+612	{#}.A Formalised policy, points {#}–{#};
+613	{#}.A Number of key segments
+614	{#}.A Number of key segments;
+615	{#}.A, {#} point each:
+616	{#}.A, {#} point each: beneficial owners disclosed down to individuals and confirmed; no US, EU or UK sanctions (company, owners, manager, banks with {#}% of turnover); cash receipts not more than {#}% of revenue; no transactions with high-risk countries (except documented up to {#}%); no decisions on violations in {#} years.
+617	{#}.A, {#} point each: a debt limit is approved: a decision of the board of directors or the shareholders' meeting with a figure (for example, debt not more than {#} times annual EBITDA); there is a rule on what part of profit may be paid out as dividends (upper limit); over the last {#} years the company has not breached its limits and loan covenants; the company has shown who owns it and whom it is related to: group chart and list of related parties with transactions; there is independent control: a board of directors with an independent member or an internal audit function with a written report; annual statements for the last year are published (Kyrgyz Stock Exchange, media or company website); the participants have approved a debt limit: a general meeting decision, and with a single participant ({#}%) — their written decision; there is a rule on what part of profit the participants may withdraw (upper limit); over the last {#} years the company has not breached its limits and loan covenants; the company has shown who its participants are and whom it is related to: group chart and list of related parties with transactions; there is control over the director: large loans, pledges and transactions are approved by the participants, or there is an internal auditor or a board of directors with a written opinion; ownership is stable: in {#} years shares were not transferred to new owners, not pledged to third parties and not seized, there are no disputes between participants.
+618	{#}.A:
+619	{#}.A′
+620	{#}.A′ = area owned or leased for {#}+ years / total area of annual crops and greenhouses × {#}%
+621	{#}.A′ Area owned or leased for {#}+ years (remaining term at least {#} years)
+622	{#}.A′ Area owned or leased for {#}+ years (remaining term at least {#} years), %
+623	{#}.A″
+624	{#}.A″ Share of plantation area in full bearing
+625	{#}.A″ Share of plantation area in full bearing, %
+626	{#}.B
+627	{#}.B = (loans and advances + receivables + guarantees for related parties) / equity × {#}%
+628	{#}.B = (loans and advances to related parties + their receivables + guarantees for them) / equity.
+629	{#}.B = company share / share of the largest other participant
+630	{#}.B Share of the {#} largest customers
+631	{#}.B Share of the {#} largest customers, %
+632	{#}.B Share of revenue under own trademarks
+633	{#}.B Share of revenue under own trademarks, %
+634	{#}.B Share of the largest segment in gross profit
+635	{#}.B Share of the largest segment in gross profit, %
+636	{#}.B Share of the largest segment in gross profit;
+637	{#}.B Key raw material stock, months of consumption
+638	{#}.B Key raw material stock, months of consumption, months
+639	{#}.B Maximum annual revenue loss over {#} years from biological, sanitary and climate events
+640	{#}.B Maximum annual revenue loss over {#} years from biological, sanitary and climate events, %
+641	{#}.B Renewal: capex on machinery and equipment / their depreciation over {#} years

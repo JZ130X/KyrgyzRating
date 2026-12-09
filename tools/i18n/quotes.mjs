@@ -1,0 +1,10 @@
+import fs from 'fs';
+import { trAlways } from '/home/claude/work/kyrgyz-rating/web/src/i18n.js';
+const CYR=/[А-Яа-яЁё]/;
+const bodies=JSON.parse(fs.readFileSync('bodies.json','utf8'));
+const st=JSON.parse(fs.readFileSync('static_keys.json','utf8'));
+const all=[...bodies,...st.map(o=>o.ex)];
+const qs=new Set();
+for (const b of all) for (const m of b.matchAll(/«([^«»]*)»/g)) if (CYR.test(m[1])) qs.add(m[1]);
+const miss=[...qs].filter(q=>CYR.test(trAlways(q)));
+console.log(qs.size, miss.length); console.log(JSON.stringify(miss,null,0));

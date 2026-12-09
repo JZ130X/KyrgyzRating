@@ -1,0 +1,11 @@
+import fs from 'fs';
+import { trAlways } from '/home/claude/work/kyrgyz-rating/web/src/i18n.js';
+const CYR=/[А-Яа-яЁё]/;
+const cfg=JSON.parse(fs.readFileSync('/home/claude/work/kyrgyz-rating/web/src/config.json','utf8'));
+delete cfg.demos; delete cfg.golden;
+const out=[]; const seen=new Set();
+const walk=(x)=>{ if(Array.isArray(x)) x.forEach(walk); else if(x&&typeof x==='object') Object.values(x).forEach(walk); else if(typeof x==='string'&&CYR.test(x)&&!seen.has(x)){ seen.add(x); const t=trAlways(x); if(CYR.test(t)) out.push([x,t]); } };
+walk(cfg);
+console.log('config strings',seen.size,'with Cyrillic left',out.length);
+fs.writeFileSync('cover_miss.json',JSON.stringify(out,null,1));
+for (const [a,b] of out.slice(0,40)) console.log(JSON.stringify(a).slice(0,160),'\n   ->',JSON.stringify(b).slice(0,160));

@@ -1,0 +1,253 @@
+2108	Loans issued to founders
+2109	Orchard planting
+2110	Conclusion
+2111	The KR Law “{Q}” does not set a special approval procedure for interested-party transactions in an LLC, so disclosure of related parties is the main way to see whether the company's money is going to the participants' other businesses.
+2112	Closure of the largest export market
+2113	Close
+2114	purchases from the largest external supplier
+2115	Purchases from the largest external supplier
+2116	Purchases from the largest external supplier, units/year.
+2117	Purchases from households under purchase certificates are not included.
+2118	There are pledges and equity is not above zero → −{#}.
+2119	pledges for owners
+2120	pledges for owners {#}% of equity
+2121	Pledges for owners and asset withdrawal
+2122	Pledges for owners and asset withdrawal.
+2123	pledges for owners with equity ≤ {#}
+2124	pledged and seized assets, including those pledged for owners' debts (adjustment “{Q}”)
+2125	no comments
+2126	No comments
+2127	no comments — the assessment is passed to the committee meeting.
+2128	No comments.
+2129	Comments described: the assessment will be returned to the analyst for revision.
+2130	Frosts in the sourcing areas: less raw material, and it is more expensive
+2131	Headroom to the notch below
+2132	Key raw material stock, months of consumption
+2133	Key raw material stock, months of consumption (average at quarter ends)
+2134	Inventories are insured
+2135	Inventories are insured under a valid policy.
+2136	Inventories of grain, oilseeds, sugar and cotton fibre — {#} months before the balance sheet date
+2137	Inventories of grain, oilseeds, sugar and cotton fibre — {#} months before the balance sheet date
+2138	Inventories of grain, oilseeds, sugar and cotton fibre — at the balance sheet date
+2139	Inventories are confirmed by warehouse documents of an own or licensed storage facility
+2140	Inventories are confirmed by warehouse receipts or reports of an own or licensed storage facility.
+2141	Inventories are stored for not more than {#} months
+2142	recorded
+2143	Record the review
+2144	Write these weights to all {#} subsectors (you need to click “{Q}”)
+2145	records
+2146	Records and attached documents are stored in this browser.
+2147	Records are stored in the file
+2148	The memo complements the committee report and does not repeat it: the memo contains the company's input data as entered by the analyst (with sources) and the analyst's opinion; the report contains the program's calculation.
+2149	The memo was prepared by the analyst — a presenter without a vote.
+2150	Archive record
+2151	The record and documents are stored in this browser; to move them — “{Q}” → “{Q}”.
+2152	The record and document files will go to the archive folder on the server.
+2153	record not saved:
+2154	Record updated
+2155	The record was made under the previous calculation rules; now:
+2156	Record deleted:
+2157	Record the document the values were taken from: title, number and date (for example, “{Q}”).
+2158	Record the document: title, No., date.
+2159	filled in
+2160	filled in {#} of {#}
+2161	Sections completed:
+2162	fill in all {#} values with numbers
+2163	Fill in the forecast
+2164	committee meeting
+2165	Rating committee meeting
+2166	Drought, water shortage, hail (annual crops); spring frosts (orchards)
+2167	Drought, water shortage, hail (annual crops); spring frosts (orchards); d_v {#}%, v_s {#}; raw materials {#} mln som · Compound feed:
+2168	Drought, water shortage, hail (annual crops); spring frosts (orchards); d_v {#}%, v_s {#}; raw materials {#} mln som (by group)
+2169	Drought: expensive feed, forced sales and livestock deaths; epizootic
+2170	Drought: expensive feed, forced sales and livestock deaths; epizootic; d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som
+2171	Drought: expensive feed, forced sales and livestock deaths; epizootic; d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som (by group)
+2172	Counted in {#}.A
+2173	Counted at half: a contract reduces the risk but does not eliminate it.
+2174	Counted with coefficient {#}
+2175	Only products from the list of its subsector are counted (tab “{Q}”, {#}.{#}).
+2176	Then adjustments shift the rating by whole notches of the scale.
+2177	Then the name, reporting currency and subsector.
+2178	Costs of planting and tending young plantations expensed
+2179	Costs of planting and tending young plantations expensed — {#} years ago
+2180	Costs of planting and tending young plantations expensed — year before last
+2181	Costs of planting and tending young plantations expensed — last year
+2182	Costs of planting and tending young plantations expensed — previous year
+2183	Costs of non-bearing orchards
+2184	Declining
+2185	Record
+2186	Record the decision
+2187	Record the committee decision?
+2188	Protection ({#}.D):
+2189	Protection ({#}.D): backup power from {#}% of critical load — yes; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — yes; veterinary or phytosanitary protection programme ({#}% coverage) — yes.
+2190	Protection ({#}.D): backup power from {#}% of critical load — yes; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes.
+2191	Protection ({#}.D): backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes.
+2192	Protection ({#}.D): backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; storage with temperature and humidity control for {#}+ months of consumption — yes.
+2193	Protection ({#}.D): backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — no; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes.
+2194	Orchard protection and infrastructure, points {#}–{#}
+2195	spring frost protection
+2196	spring frost protection ({#}%)
+2197	Frost protection
+2198	Orchard protection ({#}.E″), {#} point each if done on {#}% of the area or more: drip irrigation; anti-hail net; frost protection; certified planting material; cold storage for {#}% of the {#}-year average harvest.
+2199	Orchard protection:
+2200	Protection:
+2201	Application
+2202	Rating_application_questionnaire.xlsx
+2203	declared — does not vote
+2204	Buildings, equipment and inventories are insured under a valid policy. +{#} point to {#}.D.
+2205	Here
+2206	Here the assessment goes all the way to a decision:
+2207	Unpledged land, buildings and equipment are a backup source of money: they can quickly secure a loan or be partly sold if revenue falls.
+2208	Land, buildings, plantations and construction in progress are not included.
+2209	Strawberry
+2210	Grain
+2211	grain and meal
+2212	Grain, oilseeds, sugar and fibre are stored for not more than {#} months (not stale).
+2213	Grain milled over {#} months
+2214	Grain milled.
+2215	grain, meal and cake, premixes
+2216	Grain, meal and cake, premixes
+2217	Grains
+2218	Grains — {#}% of revenue, gross profit {#} mln som · key
+2219	Grains;
+2220	Winter bee colony losses in Europe (COLOSS): {#}% on average, {#}–{#}% in the worst countries
+2221	Trademarks registered with Kyrgyzpatent, the EAEU or WIPO.
+2222	characters — it is not applied.
+2223	characters.
+2224	characters)
+2225	characters).
+2226	Value
+2227	A value without a source is not counted
+2228	A value without a source is treated as missing ({#} points).
+2229	A value without a source is treated as missing and gets {#} points.
+2230	The value is counted only with a source.
+2231	Value:
+2232	Values:
+2233	values added to the current assessment.
+2234	values must increase from left to right (less is better)
+2235	values must decrease from left to right (more is better)
+2236	The methodology values are shown in the tooltip when hovering over the field.
+2237	values, tables and source documents are transferred to the fields
+2238	and
+2239	and +
+2240	and higher
+2241	and replace outdated documents
+2242	and open http://{#}.{#}:{#}.
+2243	Taxpayer identification number (optional).
+2244	Reconciling with Python…
+2245	of
+2246	from the subsector's “{Q}” (differ from the methodology)
+2247	from the bulletin
+2248	From the bulletin — by segment shares.
+2249	Of revenue: resale of purchased raw materials without processing
+2250	Of revenue: resale of purchased raw materials without processing — {#} years ago
+2251	Of revenue: resale of purchased raw materials without processing — year before last
+2252	Of revenue: resale of purchased raw materials without processing — last year
+2253	Of revenue: resale of purchased raw materials without processing — previous year
+2254	Plantation revaluation excluded from equity
+2255	Plantation revaluation of {#} mln som excluded from equity.
+2256	Of which: short-term — {#} months before the balance sheet date
+2257	Of which: short-term — {#} months before the balance sheet date
+2258	From it the program calculates EBITDA, margin (block {#}), payouts to owners and revenue scale.
+2259	Of which: purchases under contracts of {#} months or longer with a fixed volume
+2260	Of which: own production
+2261	Of which: own production (own or group)
+2262	of which
+2263	Of which — in the first {#} months
+2264	Of which: not broken down
+2265	Of which: not broken down (unknown to whom and for what term)
+2266	from the cash flow statement
+2267	from the income statement
+2268	Of the sum of the fields above: overdue by more than {#} days beyond the contractual term
+2269	Of exports: share of the largest country
+2270	changed
+2271	Outlook changed
+2272	The change in cash per cash flow statement and the difference in cash per balance sheet differ by not more than {#}%
+2273	The change in cash per cash flow statement and the difference in cash per balance sheet differ by not more than {#}%.
+2274	Change in cash for the period
+2275	Change in cash for the period (from the cash flow statement)
+2276	The change in equity per form No.{#} equals profit plus other movements minus dividends
+2277	The change in equity per form No.{#} equals profit plus other movements minus dividends.
+2278	Change in fair value of biological assets
+2279	Change in EBITDA
+2280	Changes are marked in the report and saved with the assessment in the archive — saved assessments are recalculated with their own settings.
+2281	Changed weights and thresholds of all subsectors and the market rate will be replaced with methodology values.
+2282	Changed fields are highlighted.
+2283	changed
+2284	changed in settings
+2285	changed in “{Q}” for this subsector
+2286	changed in “{Q}”:
+2287	changed, but the archive record has not been updated yet.
+2288	Change one value — for example, the share of the largest customer or debt — and see how the rating changes.
+2289	The rating can be changed only by a new assessment (review) or withdrawal.
+2290	Wear {#}.A = {#} − residual / replacement value
+2291	Wear {#}.A = accumulated depreciation / original cost × {#}%
+2292	Wear > {#}% and renewal < {#}% → {#} not better than B ({#})
+2293	Wear over {#}% and renewal below {#}% of depreciation — not better than B ({#})
+2294	Wear of machinery and equipment
+2295	Wear of machinery and equipment over {#}% and renewal below {#}% of depreciation → not better than B ({#})
+2296	Wear of machinery and equipment for the period
+2297	Wear of fixed assets
+2298	Worn-out equipment without renewal
+2299	Owner withdrawals (peasant farm, sole proprietor)
+2300	or any identical units for the company and the market
+2301	or drag files here
+2302	No imported raw materials.
+2303	Imported raw material — less than half of the annual requirement
+2304	Imported raw material — less than half of the annual requirement (the rest is own or bought in Kyrgyzstan)
+2305	Property is insured
+2306	Property, rights or business go to owners and related parties without equivalent payment: the company is left with fewer resources to pay its debts.
+2307	Otherwise the program excludes Kyrgyz non-working public holidays (from {#}:
+2308	Fixed asset inventory cards
+2309	Investment plan or capital budget; contracts for equipment supply and construction
+2310	Individual adjustment
+2311	Analyst's individual adjustment
+2312	The analyst's individual adjustment is selected but not applied: you need to name the circumstance, confirm that it is not in the scorecard and record a justification of at least
+2313	The analyst's individual adjustment is selected but not applied: you need to name the circumstance, confirm that it is not in the scorecard and record a justification of at least {#} characters.
+2314	Indicator
+2315	An indicator is one measurable value (export share, equipment wear).
+2316	Indicator {#}.B (raw material stock) does not apply: the raw material is perishable and processed immediately (raw milk, sugar beet in season, live cattle; for fruit drying — if fresh fruit gives more than {#}% of raw materials).
+2317	an indicator without a value or without a source gets
+2318	an indicator without a value or without a source gets {#} (Ba).
+2319	Indicator and subfactor
+2320	Indicators without data or without a source (score {#}):
+2321	Indicators without data make up more than {#}% of the subfactor weight — not better than B ({#})
+2322	Indicators of metric subfactors
+2323	TIN
+2324	TIN {#}
+2325	Integrated agroholding
+2326	Inflation is needed for this recalculation.
+2327	infrastructure and insurance protection
+2328	Infrastructure and insurance protection, points {#}–{#}
+2329	Claims and additional tax assessments not yet decided can take a noticeable part of equity, and the statements often do not show them.
+2330	Statements of claim and court acts; tax and customs audit reports; a lawyer's letter on the likely outcome
+2331	Used as the market rate for recalculating interest ({#}–{#}) and forecast interest.
+2332	Use the “{Q}” file from the “{Q}” menu.
+2333	true
+2334	source
+2335	Source
+2336	Source ({#}.D*: contracts, customs declarations, bank documents)
+2337	Source (register of fixed assets and depreciation with equipment years of manufacture; passports or inventory cards; for revaluation — appraiser's report)
+2338	Source (veterinary, insurance, phytosanitary or emergency reports)
+2339	Source (state land deeds, lease agreements)
+2340	Source (contracts and invoices for season inputs, purchase register by supplier; customs declarations for seeds and fertilisers)
+2341	Source (supply contracts and raw material purchase register by supplier; own raw material records; inventory records)
+2342	Source (supply contracts and raw material purchase register by supplier; own raw material records; inventory records); import customs declarations
+2343	Source (contracts, policies, reports)
+2344	Source (downtime log; schedule of planned repairs and shutdowns)
+2345	Source (credit bureau report; lender letters; loan agreements)
+2346	Source (note “{Q}”)
+2347	Source (sales by product type; trademark certificates)
+2348	Source (sales by customer and region; export customs declarations)
+2349	Source (decisions of governing bodies, policies)
+2350	Source (certificates, register, contract)
+2351	Source (text in the data)
+2352	Loan data source
+2353	Market share source
+2354	Source recorded, no file attached — attach a document to confirm the data.
+2355	Quarterly revenue source
+2356	Source not recorded and no file attached — the data are not counted (indicator without data).
+2357	The source is not independent — the value is not counted
+2358	Source for payouts to owners
+2359	Source for payouts to owners (dividends, share buybacks and loans to owners from the “{Q}” table)
+2360	Market rate source

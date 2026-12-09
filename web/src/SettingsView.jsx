@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { cfg, normalizeSettings, parseNum, canonical, subsectorParams, defaultSettings, BOUND_KEYS, nbkrExtract, fmtPct, NBKR_SECTORS, NBKR_SECTOR_NAMES, NBKR_DEFAULT_MAP } from './engine.js';
 import { xlsxSheets } from './xlsx.js';
-import { Icon } from './ui.jsx';
+import { Icon, SubIcon } from './ui.jsx';
 import { num } from './format.js';
 import { SubsectorProfile, boundsError } from './SubsectorView.jsx';
 
@@ -151,7 +151,7 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
               const st = subState(c);
               return (
                 <button key={c} className={'sub-btn' + (c === code ? ' active' : '')} onClick={() => setCode(c)} data-sub={c}>
-                  <span>{cfg.subsectors[c].icon}</span><span style={{ flex: 1 }}>{cfg.subsectors[c].name}</span>
+                  <SubIcon code={c} size={17} tile={false} /><span style={{ flex: 1 }}>{cfg.subsectors[c].name}</span>
                   {st.pending ? <span className="chip yellow">не применено</span> : st.applied ? <span className="chip yellow">изменён</span> : null}
                   {c === currentSub && <span className="chip blue">текущая компания</span>}
                 </button>
@@ -163,7 +163,7 @@ export default function SettingsView({ settings, mode, onApply, onReset, onExpor
         <div className="settings-main">
           <div className="card">
             <div className="card-h">
-              <div><div className="eyebrow">Подсектор</div><h2 style={{ margin: 0 }}>{s.icon} {s.name}</h2></div>
+              <div><div className="eyebrow">Подсектор</div><h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}><SubIcon code={code} size={22} />{s.name}</h2></div>
               <div className="actions" style={{ marginLeft: 'auto' }}>
                 <button className="btn sm" onClick={resetSub}><Icon name="reset" size={14} />Методология для подсектора</button>
               </div>

@@ -1,6 +1,7 @@
 // Раздел «Комитет и мониторинг»: проверка вторым аналитиком, протокол комитета с голосованием,
 // рейтинговые действия по компаниям и сроки пересмотра действующих оценок.
 import React, { useEffect, useMemo, useState } from 'react';
+import { fbase } from './i18n.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { cfg, rawStr, canonical } from './engine.js';
 import { Icon, Modal, DocsContext, DocChips, AttachButton } from './ui.jsx';
@@ -163,7 +164,7 @@ function Review({ entries, focusId, setFocusId, onCommit, onOpen, onReport, onMe
       <div className="proc-list">
         <div className="search"><Icon name="search" size={16} /><input placeholder="Компания, ИНН, аналитик" value={q} onChange={(e) => setQ(e.target.value)} /></div>
         <label className="small proc-all"><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> показать все оценки архива, включая решённые</label>
-        {list.length === 0 && <div className="small muted" style={{ padding: 8 }}>{entries.length ? 'Оценок в работе нет. Сохраните оценку в архив или включите «показать все».' : 'Архив пуст: сначала сохраните оценку («Сохранить результат» вверху).'}</div>}
+        {list.length === 0 && <div className="small muted" style={{ padding: 8 }}>{entries.length ? 'Оценок в работе нет. Сохраните оценку в архив или включите «показать все».' : 'Архив пуст: сначала сохраните оценку (кнопка «Сохранить» вверху).'}</div>}
         {list.map((e) => (
           <button key={e.id} className={'proc-item' + (e.id === focusId ? ' on' : '')} onClick={() => setFocusId(e.id)}>
             <div className="proc-item-h"><b>{e.company || 'без названия'}</b>{e.final_national ? <span className={'tag t-' + ratingTone(e.final_index)}>{e.final_national}</span> : null}</div>
@@ -231,6 +232,7 @@ function Protocol({ entry, onCommit, onOpen, onReport, onMemo, setToast, mon }) 
           <div><span>Подготовил (докладчик)</span><b>{entry.analyst || '—'}</b></div>
           <div><span>Дата оценки</span><b>{entry.eval_date || '—'}</b></div>
           <div><span>Оценка программы</span><b>{rated ? `${entry.final_national} (${entry.final_internal}), прогноз «${entry.outlook_label}»` : entry.message || '—'}</b></div>
+          {rated && entry.ind_model_national ? <div><span>В т. ч. индивидуальная корректировка аналитика</span><b>{entry.ind_notches > 0 ? '+' : '−'}{Math.abs(entry.ind_notches)} ступ.; по модели — {entry.ind_model_national}. Комитет голосует по ней отдельно: не согласен — «утвердить с отклонением» с оценкой по модели</b></div> : null}
           <div><span>Балл скоркарда</span><b>{isN(entry.agg) ? num(entry.agg, 2) : '—'}</b></div>
           <div className="proc-sum-btns">
             <button className="btn sm" onClick={() => onOpen(entry)}>Открыть данные</button>
@@ -481,5 +483,5 @@ export function protocolHtml(entry) {
 function printProtocol(entry) {
   const name = (entry.company || 'company').replace(/[^\wа-яёөүң\-]+/gi, '_');
   const num0 = rawStr((entry.process && entry.process.committee && entry.process.committee.number) || '').replace(/[^\wа-яёөүң\-]+/gi, '_');
-  download(`protokol_${num0 || 'proekt'}_${name}.html`, protocolHtml(entry), 'text/html');
+  download(`${fbase('protokol_' + (num0 || 'proekt'), 'minutes_' + (num0 || 'draft'), entry.company)}.html`, protocolHtml(entry), 'text/html');
 }

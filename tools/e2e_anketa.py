@@ -140,7 +140,7 @@ async def main():
         from openpyxl import load_workbook as _lw
         ok('Заявка-анкета — один лист', _lw(TPL1).sheetnames == ['Заявка'], _lw(TPL1).sheetnames)
         for bid, fn in (('#btn-anketa-xlsx', 'Заявка_анкета_на_рейтинг.xlsx'), ('#btn-anketa-docx', 'Перечень_данных_и_документов.docx')):
-            await pg.click('button:has-text("Анкета")')
+            await pg.click('#btn-actions')
             async with pg.expect_download() as dl:
                 await pg.click(bid)
             d = await dl.value

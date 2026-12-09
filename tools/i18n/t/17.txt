@@ -1,0 +1,293 @@
+4408	How many months the interim statements cover.
+4409	How much profit tax the company actually paid during the year.
+4410	How much principal must be repaid in the first {#} months after the balance sheet date.
+4411	How much principal must be repaid over {#} months per schedules
+4412	How many times in {#} years the company was more than {#} days late with a payment — across all lenders.
+4413	How many different lenders granted loans to the company in {#} years.
+4414	How much related parties owe the company for goods and services.
+4415	How much it would cost to buy the same new machinery and equipment today — per the appraiser's report.
+4416	How many hours the main equipment was scheduled to work over {#} months.
+4417	Scorecard
+4418	Kyrgyzstan agribusiness scorecard
+4419	Review soon
+4420	livestock and meat raw materials
+4421	Livestock fattened by third parties under contract is not counted.
+4422	Use the paperclip in the “{Q}” field to attach the document itself (PDF, scan, Excel) — it is stored with the assessment and goes into the report and the dossier.
+4423	The file itself can be attached with the paperclip on the right.
+4424	Weakest block:
+4425	Weaknesses
+4426	Weaknesses: the company is essentially single-product — {#}% of revenue comes from dairy products; the liquidity buffer for {#} months is small (coverage {#}×); raw materials depend on purchases from farmers, including small farms; there are overdue payables ({#} mln som over {#} days).
+4427	weak level
+4428	Next empty
+4429	Next year (
+4430	Next year:
+4431	Next reporting year —
+4432	Next reporting year (
+4433	Next reporting year ({#})
+4434	Next review
+4435	Next review — no later than
+4436	Plum, cherry plum
+4437	Too low interest is recalculated at the market rate
+4438	Too low interest is recalculated at the market rate\nHow many times operating profit covers interest on loans.
+4439	Glossary
+4440	Add up the four fields above from the balance sheet column “{Q}”.
+4441	The internal audit function (formerly the audit commission) is elected by the general meeting; it may not include board members or employees of the company; it reports to the board quarterly and to shareholders at the annual meeting (Art.
+4442	An important event has occurred, but there are no figures yet to recalculate the rating
+4443	see auditor
+4444	shifts
+4445	Shifts per day
+4446	Shifts × hours exceed {#} — {#} hours per day taken.
+4447	mixed
+4448	mixed (share of primary production
+4449	mixed (share of primary production {#}%)
+4450	mixed (I
+4451	mixed (I {#}%, II {#}%, III {#}%)
+4452	mixed by revenue shares
+4453	mixed scale by the share of primary production (group III)
+4454	mixed scale: boundary = Σ group share in revenue × group boundary
+4455	mixed scale: boundary = Σ group share in revenue × group boundary (group I {#}%, II {#}%, III {#}%)
+4456	Will the company be able to continue production if raw materials disappear, livestock falls ill, drought strikes or a market closes; what condition the equipment is in.
+4457	Currant, raspberry, blackberry
+4458	See the result on the right
+4459	First — the last full financial year and the balance sheet date: from them the program sets the years in the “{Q}” table and in the field captions (in {#} with statements for {#}, enter {#} — the program will set the other years {#}, {#}… itself).
+4460	First fill in the profile:
+4461	A decrease is taken in full.
+4462	Rate reduction through a state subsidy
+4463	Building the archive with documents…
+4464	Owned and leased.
+4465	Own laboratory for incoming and outgoing control or a contract with an accredited laboratory
+4466	Own laboratory for incoming and outgoing control or a contract with an accredited laboratory ({#} point)
+4467	Own laboratory for incoming and outgoing control or a contract with an accredited laboratory ({#} point).
+4468	own well or water use agreement
+4469	Owners, governance, reporting, AML/CFT
+4470	Own and purchased.
+4471	Own or contracted cold storage
+4472	Owned
+4473	Equity
+4474	Equity — {#} bln som, {#}% of assets.
+4475	Equity ≤ {#}
+4476	No events — {#}
+4477	No events — enter {#}.
+4478	Event risk
+4479	Credit history events
+4480	The board of directors is a governing body of a joint-stock company (Art.
+4481	Most LLCs do not have a board of directors, so the point is given for any of three ways of controlling the director (executive body):
+4482	A board of directors is mandatory; only a company with up to {#} shareholders may work without it if the charter says so (Art.
+4483	same as current
+4484	Keeping bee colonies; honey, wax, propolis, pollen, bee packages and queens; packing of own honey.
+4485	a new assessment has been created.
+4486	Juices and drinks
+4487	Juices and drinks — {#}% of revenue, gross profit {#} mln som
+4488	som
+4489	Som (KGS)
+4490	The som depreciates by {#}%.
+4491	som, concessional
+4492	som; all amounts converted into som)
+4493	som) by more than {#}% — check that all loans have been entered.
+4494	som) differs from financial debt at the balance sheet date (
+4495	som).
+4496	som/t
+4497	AML/CFT compliance and sanctions clearance, points {#}–{#}
+4498	corresponds to the notch
+4499	Comparability of periods
+4500	Variety, rootstock
+4501	Membership and voting
+4502	Committee membership and voting
+4503	Committee membership, row
+4504	Condition
+4505	Condition of fixed assets and equipment
+4506	Condition of machinery and equipment: old worn-out equipment breaks down and will require large investment.
+4507	sotkas
+4508	The saved decision does not match the minutes.
+4509	Saved assessments are recalculated with their own settings.
+4510	Saved
+4511	Save and go on to the next company
+4512	Save the assessment to the archive or turn on “{Q}”.
+4513	Save
+4514	Save to archive
+4515	Save data (JSON)
+4516	Save documents
+4517	Save and continue
+4518	Save changes
+4519	Save changes?
+4520	Save result
+4521	Save the result to the archive
+4522	Save the current result to the archive
+4523	Save draft minutes
+4524	All data, settings, the list of documents and the result are saved.
+4525	debt write-off by the lender
+4526	write-off or reduction of debt or interest
+4527	Write-off or reduction of the debt amount or interest
+4528	Write-off of payables
+4529	Write-off, capitalisation of interest without interest on it, below-market rate (more than {#} p.p. below the previous one and below the NBKR average rate, except a state subsidy), a second forced restructuring within {#} months, overdue more than {#} days after restructuring
+4530	compression method
+4531	State Tax Service certificate on application of the agricultural producer relief of {#}.{#}
+4532	For reference:
+4533	For reference: revenue and EBITDA −{#}%
+4534	For reference: data annualised, scenario −{#}% revenue and EBITDA
+4535	Comparative columns of the balance sheet, income statement and cash flow statement refer to the same period
+4536	Comparative columns of the balance sheet, income statement and cash flow statement refer to the same period.
+4537	Weighted average rate = Σ (amount × rate) / Σ amounts — appears when the amount and rate of at least one loan are entered.
+4538	NBKR weighted average rate for the month, %
+4539	Weighted average rate on business loans in som for the company's industry for the reporting period — per NBKR statistics or bank letters.
+4540	Weighted average rate on som loans for this type of activity.
+4541	weighted average rate on the company's loans
+4542	Weighted average rate on the company's loans
+4543	The weighted average rate on the company's loans of {#}% is below {#}% — not used; using {#}% (the general rate from “{Q}”).
+4544	Weighted average loan rate:
+4545	Weighted average exchange rate
+4546	Annual average herd in livestock units by species coefficients.
+4547	Annual average herd; conversion coefficient to livestock units {#}.
+4548	Annual average number of bee colonies (average at the beginning and end of the season).
+4549	average at quarter ends
+4550	Average at the beginning and end of the season.
+4551	Average score:
+4552	The average age is weighted by value.
+4553	Average age of the main process equipment
+4554	average debt
+4555	average debt {#} mln som × rate {#}%
+4556	average debt over {#} quarters
+4557	average debt over {#} quarters less {#}% of liquid inventories at each date
+4558	Average NBKR rate for the period, som per currency unit
+4559	Average official NBKR rate for the reporting period: period amounts (revenue, profit, interest) are converted into som at this rate.
+4560	average level
+4561	Average NBKR accounting rate
+4562	{#}-year average
+4563	{#}-year average EBITDA margin = EBITDA / revenue × {#}%;
+4564	Average margin ≤ {#} — {#}
+4565	Average EBITDA margin
+4566	Average EBITDA margin (less than {#} years — the lowest is taken):
+4567	{#}-year average EBITDA margin:
+4568	Average interest rate on foreign currency loans, %.
+4569	Average rate on FX debt
+4570	Average selling price of the orchard harvest over {#} years
+4571	Deadline
+4572	Deadline for submitting annual statements after year end
+4573	review deadlines
+4574	Deadlines:
+4575	Stable
+4576	Stable — in all other cases.
+4577	rate
+4578	rate
+4579	rate {#}% (not above {#}%)
+4580	Rate = Σ (amount × rate) / Σ amounts; for example, {#} mln at {#}% and {#} mln at {#}% give ({#}×{#} + {#}×{#}) / {#} = {#}%.
+4581	analyst's industry rate
+4582	A rate without a source is not used → {#}% and a warning
+4583	rate from the NBKR bulletin
+4584	The company's rate is below {#}% of the key rate → interest is recalculated at the market rate
+4585	below-market rate
+4586	subsector rate from “{Q}”
+4587	Subsector rate from “{Q}” → {#}%
+4588	The portfolio rate is shown for comparison only: it is not used in interest recalculation.
+4589	Rate, % per year
+4590	The analyst may enter the rate on the company's loans or for the industry in the profile, with a source
+4591	Now
+4592	Standard
+4593	Reporting standard
+4594	Old orchard
+4595	Status
+4596	The status is set by a committee decision — it is changed in the “{Q}” section
+4597	Status:
+4598	of the value of biological assets
+4599	of the value of all season inputs
+4600	of the value of season fertilisers and seeds
+4601	Value of company assets pledged for loans of owners and related companies, som.
+4602	Value of biological assets (crops, livestock) that can be insured
+4603	Value of all season inputs
+4604	Value of all season inputs (seeds, fertilisers, crop protection products, fuel)
+4605	Replacement cost
+4606	Value of machinery and equipment net of wear per the appraiser's report.
+4607	Value of plantations by the cost (young) or income (bearing) approach
+4608	Cost of fixed asset acquisitions
+4609	Value of season fertilisers and seeds
+4610	AML/CFT stop factor → no rating is assigned
+4611	Stop factor:
+4612	stop factors
+4613	Stop factors (sanctions lists, refusal to disclose beneficial owners, a sentence) — no rating is assigned.
+4614	AML/CFT stop factors: FIS or UN SC sanctions lists (company, beneficial owner, manager, chief accountant); refusal to disclose beneficial owners or more than {#}% of equity undisclosed; a sentence or court decision for legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity within {#} years.
+4615	Page
+4616	property insurance
+4617	insurance of crops, livestock or biological assets from {#}% of value
+4618	Insurance of crops, livestock or biological assets, % of their value
+4619	sum insured for crops, livestock or biological assets
+4620	Sum insured for crops, livestock or biological assets
+4621	Sum insured for crops, livestock or biological assets, som.
+4622	Insurance compensation
+4623	Insurance contributions payable
+4624	Stress
+4625	Stress C{#}
+4626	stress C{#}
+4627	Stress C{#}
+4628	stress scenarios
+4629	Stress scenarios
+4630	Stress (worst:
+4631	Stress rating
+4632	Stress rating (worst scenario)
+4633	stress rating lower than current by
+4634	stress rating lower than current by {#} notch(es)
+4635	stress rating lower than current by {#} notch(es).
+4636	stress rating C{#}–C{#}
+4637	stress rating C{#}–C{#}.
+4638	The stress rating kgBB is lower than the current one by {#} notches: the worst scenario is C{#}.
+4639	The stress rating kgBB+ is lower than the current one by {#} notches: the worst scenario is C{#}.
+4640	The stress rating kgBBB+ is lower than the current one by {#} notches: the worst scenario is C{#}.
+4641	The stress rating kgCCC− is lower than the current one by {#} notches: the worst scenario is C{#}.
+4642	Stress EBITDA ≤ {#} — {#} and {#} get {#}.
+4643	No rows — click “{Q}”.
+4644	Row
+4645	Row {#}
+4646	Debt structure, lenders, repayment schedules, debt seasonality, restructurings, payment discipline.
+4647	ownership structure, independent control and disclosure of related parties ({#}.A)
+4648	notch
+4649	notch — capped by the limit (not more than −
+4650	notch capped by the limit (not more than −
+4651	notch(es), stress lower by
+4652	notch(es), stress lower by not more than {#} notch(es).
+4653	notches
+4654	notches
+4655	Notches
+4656	Notches for a single indicator.
+4657	notch
+4658	A notch is one step of the rating scale: kgBBB+ → kgBBB → kgBBB− → kgBB+ … “{Q}” — the final rating is one step BETTER (for example, kgBB → kgBB+), “{Q}” — one step WORSE (kgBB → kgBB−).
+4659	Do not enter subsidies the company has received for {#} consecutive years or longer under a current programme — they remain in EBITDA.
+4660	Court acts and rulings; register extracts; meeting minutes; media publications confirmed by official sources
+4661	amount
+4662	total {#}%
+4663	the sum of weights must be greater than {#}
+4664	Total depreciation of machinery and equipment accrued over their service years.
+4665	Revenue from the five largest customers, % of total revenue.
+4666	Sum of revenue shares by type of activity
+4667	The sum of revenue shares by type of activity is {#}% — the program rescaled the shares to {#}%.
+4668	Sum of shares:
+4669	sum of qualitative adjustments
+4670	Loan amount, som
+4671	Total loans in the table (
+4672	Total loans in the table ({#} som) differ from financial debt at the balance sheet date ({#} som) by more than {#}% — check that all loans have been entered.
+4673	Amount of new loans with already signed agreements for {#} months after the balance sheet date.
+4674	Principal (without interest) under repayment schedules of all loans, borrowings and leases for {#} months after the balance sheet date.
+4675	Amount per dividend policy or meeting decision.
+4676	sum of fields {#}–{#} at the beginning of the year
+4677	Related-party transactions over {#} years at prices far from market (selling cheaper, buying dearer) — a way of withdrawing assets.
+4678	Total scheduled hours: seasonal shutdown (the plant stands {#} months in the off-season — about {#} h), planned repairs and turnaround, product changeover, washing and sanitary days, non-working shifts, weekends and holidays.
+4679	Amounts, som
+4680	of total revenue by type of activity
+4681	Planned amounts
+4682	Last-period amounts are multiplied by
+4683	Milk powder and cream bought as semi-finished products are not counted.
+4684	Uncalibrated bulk dried fruit, bulk nuts in shell, processing waste
+4685	Dried fruit and nuts
+4686	Dried fruit and nuts calibrated and packed in consumer packaging; nut kernels; frozen fruit and berries in packaging; certified organic products
+4687	Dried fruit and nuts;
+4688	Drying (dried apricots, raisins, prunes), freezing, calibration and packing of fruit for export, cleaning and calibration of nuts, purées and concentrates.
+4689	Fruit and nut drying and processing
+4690	Material legal and tax disputes
+4691	Significant credit risk; the ability to pay depends on favourable conditions.
+4692	Generated by the program
+4693	Generated by the program {#}.{#}
+4694	Generated by the program
+4695	Generated by the program {#}.{#}
+4696	Scenarios:
+4697	Scenario
+4698	Accounts payable
+4699	calculates a preliminary indicative creditworthiness assessment for an agribusiness company.
+4700	I believe the program's kgA rating with a stable outlook reflects the company's position; I see no grounds for deviation.

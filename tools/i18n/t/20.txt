@@ -1,0 +1,31 @@
+5227	No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — requires explanation; No.{#} Arithmetic of totals — passed
+5228	No.{#} Balance sheet balances: failed (auto: discrepancy {#}%; tolerance {#}% of assets)
+5229	No.{#} Balance sheet balances: passed (auto: discrepancy {#}%; tolerance {#}% of assets)
+5230	No.{#} Capex consistent with fixed asset movements: passed
+5231	No.{#} Capex consistent with fixed asset movements: requires explanation
+5232	No.{#} Cash flow statement matches the balance sheet: passed (auto: discrepancy {#}%; tolerance {#}%)
+5233	No.{#} Profit reflected in changes in equity: failed
+5234	No.{#} Profit reflected in changes in equity: passed
+5235	No.{#} Comparability of periods: passed
+5236	No.{#} Comparability of periods: requires explanation
+5238	PDF or photo of the signed minutes, meeting materials
+5239	PDF, scan, Excel, Word — several files can be selected at once
+5240	Private label is not counted in {#}.B.
+5241	Python ↔ browser: discrepancy
+5242	Python ↔ browser: match
+5243	Python re-checks each record and the minutes).
+5244	Python recalculated the record — the result matches
+5245	Python got a different result
+5246	Python got a different result for
+5247	Python engine connected
+5248	Python server is not running
+5249	Python server not connected: the calculation runs in the browser under the same rules.
+5251	RCF / net debt
+5252	RCF / net debt (actual and forecast)
+5253	RCF / net debt × {#}%;
+5254	RCF = EBITDA − interest − profit tax − payouts to owners; net debt = debt − cash; score = {#} × actual + {#} × forecast
+5255	RCF = EBITDA − interest − profit tax − payouts to owners; net debt = debt − cash; score = {#} × actual + {#} × forecast\nWhat part of debt the company can repay in a year from the money left after interest, tax and payouts to owners.
+5256	RCF = FFO − dividends
+5264	v_s
+5276	ZIP: report, data, all attached documents by section and inventory
+5277	ΔEBITDA = R × d_v × ({#} − v_s) + R × ({#} − d_v) × d_p + C × ({#} − d_v) × r × ({#} − t).

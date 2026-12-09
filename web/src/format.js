@@ -1,3 +1,4 @@
+import { trHtml } from './i18n.js';
 const nf = {};
 function fmt(d) {
   if (!nf[d]) nf[d] = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -55,6 +56,7 @@ export function ratingTone(idx) {
   return 'bad';
 }
 export function download(name, text, type = 'application/json') {
+  if (typeof text === 'string' && type.startsWith('text/html')) text = trHtml(text);
   const blob = new Blob([text], { type: type + ';charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

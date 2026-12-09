@@ -18,6 +18,7 @@ export function entrySummary(res, raw, settings) {
     agg: res.agg ?? null, base_national: res.rating_base ? res.rating_base.national : null,
     notches: res.adj ? res.adj.notches : null,
     final_index: rated ? res.index : null, final_internal: rated ? res.rating.internal : null, final_national: rated ? res.rating.national : null,
+    ind_model_national: rated && res.rating_model ? res.rating_model.national : null, ind_notches: rated ? (res.ind_notches || 0) : 0,
     outlook_code: rated ? res.outlook.code : null, outlook_label: rated ? res.outlook.label : null,
     input_hash: res.input_hash, result_hash: res.result_hash,
     inputs: raw, settings,

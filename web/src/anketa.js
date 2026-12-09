@@ -117,7 +117,7 @@ export async function readAnketa(buffer) {
     map = inlineMap(first[SINGLE]);
     single = true;
   } else {
-    throw new Error('Это не анкета компании: в файле нет разметки шаблона. Используйте файл «Шаблоны анкеты компании» из меню «Анкета».');
+    throw new Error('Это не анкета компании: в файле нет разметки шаблона. Скачайте заявку-анкету: «Действия» → «Анкета компании» → «Заявка-анкета (Excel)».');
   }
   const names = [...new Set(map.map((r) => r[1]).filter(Boolean))];
   const sh = single ? first : await xlsxSheets(buffer, names);

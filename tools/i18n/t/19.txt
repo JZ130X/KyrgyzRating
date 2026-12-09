@@ -1,0 +1,275 @@
+4942	Financial policy, related parties, payouts to owners, audit, results of AML/CFT and sanctions screening.
+4943	Financial policy, governance, transparency
+4944	Financial policy, governance, transparency — average score {#}
+4945	Financial data
+4946	Financial indicators
+4947	Finance costs
+4948	financial difficulties of the company
+4949	Financial difficulties of the company itself
+4950	Financial debt
+4951	Financial debt — quarter end {#} months before the balance sheet date
+4952	Financial debt — quarter end {#} months before the balance sheet date
+4953	Financial debt (end of period)
+4954	Financial debt at {#}.{#} — {#} mln som: bank loans {#} mln (of which short-term {#} mln), other borrowings {#} mln, leases {#} mln.
+4955	Financial debt at the beginning of the period
+4956	Financial debt at the beginning of the period (sum of fields {#}–{#} at the beginning of the year)
+4957	Full name
+4958	form
+4959	Form —
+4960	The form is cleared; the analyst and reporting period are kept, the assessment date is today.
+4961	Legal form not selected — the questions for a joint-stock company are shown.
+4962	Legal form:
+4963	The form will become a new assessment
+4964	formalised policy (OJSC / CJSC)
+4965	formalised policy (LLC)
+4966	Formalised policy, points {#}–{#}
+4967	Formula
+4968	Formula:
+4969	Formula trigger
+4970	Forms {#}–{#} (balance sheet, income statement, cash flow statement) are complete
+4971	forms KRAT-A_{#} — KRAT-A_{#}: sales, cost of sales, fixed assets, loans…
+4972	Will there be enough cash for mandatory payments over the next {#} months without new loans.
+4973	Is there enough raw material: is it own, is there a stock, does the company depend on one supplier or one country.
+4974	Cotton fibre with a quality certificate (HVI), linter, cleaned and treated seeds for sowing
+4975	Cotton ginning
+4976	Cotton (fibre, linter, seeds)
+4977	Cotton (fibre, linter, seeds);
+4978	Raw cotton
+4979	raw cotton becomes cheaper with a lag
+4980	Raw cotton stored without processing is not counted.
+4981	Raw cotton received for processing over {#} months
+4982	Raw cotton received for processing over {#} months (own and purchased).
+4983	Holding: milk {#}%, compound feed {#}%, livestock {#}%, grain {#}%; FX debt.
+4984	Cold store: equipment
+4985	Refrigeration equipment
+4986	cold storage for {#}% of the average harvest
+4987	cold storage for {#}% of the average harvest ({#}%)
+4988	storage for at least {#} months of consumption
+4989	storage with temperature and humidity control for {#}+ months of consumption
+4990	Storage with temperature and humidity control, months of raw material consumption
+4991	browser document storage is unavailable
+4992	Worst point ({#})
+4993	c
+4994	Fields that change the forecast are highlighted in colour:
+4995	h
+4996	h) — check the data.
+4997	h) exceed planned working hours (
+4998	h) together exceed the hours in a year ({#}) — check the data.
+4999	h) and planned shutdowns (
+5000	h) minus planned working hours per the operating schedule: weekends, holidays, non-working shifts, seasonal shutdown, repairs, changeovers.
+5001	h/week
+5002	Hours per shift
+5003	The part of the annual requirement the company or its group produces itself (own herd, own fields).
+5004	The part of debt at this date that must be repaid within {#} months.
+5005	The part of the requirement purchased under contracts of {#} months or longer with a fixed volume.
+5006	The part of the amount in the “{Q}” field for which the company gave no breakdown: it is unknown to whom and when payment is due.
+5007	Hours of emergency (unplanned) downtime of the main equipment over {#} months
+5008	What the company does, history, market position, owners and group, key events of recent years.
+5009	The more there are, the harder the hit in scenario C{#}.
+5010	The lower the score, the more reliable the company — like a ranking: first is better than tenth.
+5011	The lower the score, the more reliable the company.
+5012	The more reliable the statements, the better the score.
+5013	in
+5014	In a year the “{Q}” button shifts past years back by a column.
+5015	In a year:
+5016	How many days after year end the company provided its annual statements.
+5017	Draft
+5018	Draft minutes saved
+5019	Draft minutes saved.
+5020	Number of key segments
+5021	Number of lenders over {#} years
+5022	Number of lenders over {#} years (loans of at least {#}% of current debt)
+5023	Number of lenders over {#} years (loans of at least {#}% of current debt)
+5024	A number from {#} (best level) to {#} (worst).
+5025	Number of overdue episodes over {#} days in {#} years
+5026	The methodology sets no numerical tolerance: if the discrepancy is not explained by documents — “{Q}”, if it is — “{Q}” (considered by the committee).
+5027	the methodology sets no numerical tolerance
+5028	Net revenue
+5029	Net profit (loss)
+5030	Net profit (loss) — year before last
+5031	Net profit (loss) — last year
+5032	Net profit (loss) — previous year
+5033	Net profit for {#} — {#} mln som, dividends — {#} mln som ({#}% of profit).
+5034	Net profit over {#} years ≤ {#}, no payouts
+5035	Net profit over {#} years ≤ {#}, there were payouts
+5036	Net increase (decrease) in cash
+5037	Net assets
+5038	Net cash flow
+5039	Net debt ≤ {#}, RCF
+5040	Net debt ≤ {#}, RCF > {#}
+5041	Net debt ≤ {#}, RCF ≤ {#}
+5042	Reading file…
+5045	Committee member
+5046	member of the IFAC Forum of Firms
+5047	Member of the IFAC Forum of Firms
+5048	A member of the IFAC Forum of Firms is an auditor from an international network with quality control; a licensed firm is any auditor with a KR licence.
+5049	is not a committee member and has no vote
+5050	What is included
+5051	what the company prepares itself, templates, deadlines, where to obtain
+5052	What changes
+5053	What the program selected for the subsector
+5054	What the program selected for the subsector:
+5055	What happened to the company's rating compared with the previous decision: assigned, affirmed, upgraded, downgraded, outlook changed, placed under review, withdrawn.
+5056	What happens when you click “{Q}”:
+5057	What is counted
+5058	What “{Q}” means.
+5059	What needs discussion: disputed data, assumptions, missing documents.
+5060	For {#} to be calculated on actual data, request a breakdown: a reconciliation statement or a trial balance of settlements with suppliers, the budget, the Social Fund and staff with the dates the debt arose.
+5061	To change it — change the loan table below.
+5062	To move the archive with documents to another computer use “{Q}” and “{Q}”; for a shared archive and document folder run
+5064	Template
+5065	Breakdown_templates_Kyrgyz_Rating.xlsx
+5066	Scale {#} per methodology (days):
+5067	Group scale
+5068	Group scale mixed by revenue shares:
+5069	Group I scale:
+5070	Group II scale:
+5071	Group III scale:
+5072	The scale depends on the subsector's margin group.
+5073	Indicator scale
+5074	Final rating scale
+5075	primary production scale (shift of {#} p.p.)
+5076	primary production scale (shift of {#} p.p.):
+5077	Scale per methodology:
+5078	Seasonality scale:
+5079	Seasonality scale: primary production (shifted by {#} p.p.).
+5080	Seasonality scale: processing.
+5081	Seasonality scale: mixed (share of primary production {#}%).
+5082	Scale:
+5083	The scale can be changed in “{Q}”.
+5084	Scales & rules
+5085	Segment scales
+5086	Shock
+5087	Shocks of its own segments
+5088	pcs
+5089	Expert judgement
+5090	Expert judgement, consistent with the orchard shock
+5091	Related-party exposure / equity
+5092	export
+5093	Exports — {#}% of revenue, but {#}% of exports go to one country (Kazakhstan), so the program lowered the export indicator by one category.
+5094	Exports go mainly to one country; an import restriction in Kazakhstan would reduce revenue by about {#}%.
+5095	export:
+5096	No exports — {#}.
+5097	export revenue
+5098	Export revenue
+5099	Export revenue, som.
+5100	of export revenue
+5101	Grain elevator: equipment
+5102	Epizootics, plant diseases, losses above the norm, quarantine, product recall, suspension, export ban, drought, hail, frost, water shortage.
+5103	Epizootic: quarantine and rising livestock prices
+5104	Electronic invoices; customs declarations for exports
+5105	This revenue is added to business-plan growth above the “{Q}” limit, but cautiously (see
+5106	Python reference for the example “
+5107	Python reference for the example “Agroholding “{Q}””
+5108	Python reference for the example “Livestock farm “{Q}””
+5109	Python reference for the example “Mill “{Q}””
+5110	Python reference for the example “Dairy plant “{Q}””
+5111	Python reference for the example “Orchards and grain “{Q}””
+5112	These weights — to all subsectors
+5113	These ratings were made under the previous scorecard with qualitative categories.
+5114	This is {#}% for the security calculation.
+5115	This is an assessment archive — load it on the “{Q}” screen (the “{Q}” button), not via “{Q}”.
+5116	This is a fictitious company for training.
+5117	This protects revenue when demand and prices fall.
+5118	This is not a company questionnaire: the file has no template markup.
+5119	These are not real borrowers: the figures are chosen to show different situations — a large processor, orchards with grain, a mill with seasonal debt, an agroholding and a problem case.
+5120	This is not an Excel file: an NBKR bulletin in .xlsx format (or .xls saved as .xlsx) is expected.
+5121	This justification is printed in the committee report and the analyst memo; the committee checks that the conclusion is based on documents.
+5122	This restriction (revocation, suspension) is in force at the assessment date
+5123	This shows whether the company's money is going to the owners' other businesses. +{#} point.
+5124	This is a preliminary indicative assessment, not a credit rating.
+5125	This reduces the risk of a border closure or an export ban in one country.
+5126	This is also a payout to owners.
+5127	This is also a sign of state support: the final rating is RAISED by {#} notch (together with the state share — not more than +{#}).
+5128	of this company
+5129	The company's effective rate
+5130	effective rate below
+5131	effective rate below {#}% of the key rate
+5132	Apples, apricots, pears
+5133	Intensive apple (dwarf rootstock, trellis)
+5134	Semi-intensive apple (semi-dwarf rootstock)
+5135	Traditional apple (vigorous or seedling rootstock)
+5136	Eggs
+5137	Eggs (for egg poultry farms) over {#} months
+5138	Eggs;
+5139	Yaks
+5140	Yaks — {#};
+5141	Jan
+5142	January
+5143	January
+5144	A — up to {#} days
+5145	A — IFAC ≥ {#} or other auditor ≥ {#};
+5147	Aaa {#} · Aa {#}–{#} · A {#}–{#} · Baa {#}–{#} · Ba {#}–{#} · B {#}–{#} · Caa {#}–{#} · Ca more than {#}; between the boundaries the score changes smoothly.
+5148	Aaa ≥ {#} years;
+5149	Aaa up to
+5150	Aaa up to {#}% · Aa {#}–{#} · A {#}–{#} · Baa {#}–{#} · Ba {#}–{#} · B {#}–{#} · Caa {#}–{#} · Ca more than {#}%.
+5151	Aaa up to {#}%, Baa up to {#}%
+5152	Aaa and Aa — up to {#} days;
+5153	Aaa from
+5154	Aaa from {#} ha, Baa {#}–{#}
+5155	Aaa from {#} bee colonies, Baa {#}–{#}
+5156	Aaa from {#} t/year, Baa {#}–{#}
+5157	Aaa from {#} t/day, Baa {#}–{#}
+5158	Aaa from {#} thou. t/year, Baa {#}–{#}
+5159	Aaa from {#} LU, Baa {#}–{#}
+5160	Aaa from {#}%, Ba from {#}%.
+5161	Aaa from {#}%, Baa {#}–{#}%, Ca below {#}%
+5162	Aaa–A only with full IFRS;
+5164	Baa — IFRS or IFRS for SMEs
+5167	CRP, PRM, API, fish farming
+5168	d_v
+5169	d_p
+5170	DAI, MEA, FRU, fish processing
+5171	Debt / EBITDA (actual and forecast)
+5172	Debt / EBITDA = financial debt / EBITDA; score = {#} × actual + {#} × forecast (base case)
+5173	Debt / EBITDA = financial debt / EBITDA; score = {#} × actual + {#} × forecast (base case)\nIn how many years the company will repay its debts from operating profit.
+5174	Debt/EBITDA without the inventory deduction
+5175	Debt/EBITDA without the inventory deduction {#}×.
+5176	Debt/EBITDA not more than {#}× or debt not more than {#}% of assets.
+5177	EBITDA — {#} mln som, the margin is steadily at {#}–{#}%.
+5178	EBITDA / planned revenue × {#}.
+5179	EBITDA / interest expense (actual and forecast)
+5180	EBITDA / interest expense; score = {#} × actual + {#} × forecast.
+5181	EBITDA / interest
+5182	EBITDA = operating profit + depreciation − biological asset revaluation − one-off income
+5183	EBITDA = operating profit + depreciation − biological asset revaluation − one-off income\nHow many tyiyn of operating profit before depreciation the company earns from each som of revenue.
+5184	EBITDA = operating profit + depreciation − biological asset revaluation − one-off subsidies and income
+5185	EBITDA = operating profit + depreciation − biological asset revaluation − one-off subsidies and income + costs of planting and tending young orchards.
+5186	EBITDA = operating profit + depreciation − biological asset revaluation − one-off subsidies and income.
+5187	EBITDA falls by the lost revenue × ({#} − v)
+5188	Business-plan EBITDA for {#} months
+5189	Business-plan EBITDA for {#} months, som.
+5190	EBITDA falls to {#} mln som, rating — kgBBB+.
+5191	EBITDA decreases by ΔEBITDA = R × d_v × ({#} − v_s) + R × ({#} − d_v) × d_p + C × ({#} − d_v) × r × ({#} − t) with the parameters of its subsector
+5192	EBITDA decreases per the subsector parameters: d_v — loss of production volume, d_p — fall in product price, v_s — share of revenue that can still be saved on costs after the shock, C — purchased raw materials, r — raw material price increase, t — share of the raw material price increase that can be passed on to customers (the calculation uses {#} − t).
+5193	EBITDA, mln som
+5196	FFO = EBITDA − interest − tax
+5197	I — commodity processing
+5198	I; seasonal debt
+5199	I: commodity processing
+5200	I: commodity processing — Baa {#}–{#}%;
+5201	IFAC (≥{#} years) or licensed (≥{#} years)
+5202	II — protein products and fruit
+5203	II; seasonal debt
+5204	II: protein and fruit processing
+5205	II: protein and fruit processing — Baa {#}–{#}%;
+5206	III — primary production
+5207	III; seasonal debt
+5208	III: primary production
+5209	III: primary production — Baa {#}–{#}%
+5210	III: primary production — Baa {#}–{#}%.
+5211	JSON from “{Q}” or a ZIP dossier with documents
+5212	kgA (score {#})
+5213	kgBBB (score {#})
+5214	kgBBB+ (score {#})
+5215	kgCCC (score {#})
+5216	LTM at {#} equals the annual rate).
+5218	No.{#} {#}.{#}: type {#} — forced
+5219	No.{#} {#}.{#}: type {#} — systemic
+5220	No.{#} {#}.{#}: type {#} — technical
+5221	No.{#} Depreciation consistent with fixed assets: passed
+5222	No.{#} Arithmetic of totals: failed
+5223	No.{#} Arithmetic of totals: passed
+5224	No.{#} Balance sheet balances — failed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — failed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — requires explanation; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — passed
+5225	No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — failed
+5226	No.{#} Balance sheet balances — passed (checked by the program); No.{#} Cash flow statement matches the balance sheet — passed (checked by the program); No.{#} Profit reflected in changes in equity — passed; No.{#} Depreciation consistent with fixed assets — passed; No.{#} Comparability of periods — passed; No.{#} Capex consistent with fixed asset movements — passed; No.{#} Arithmetic of totals — passed

@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { cfg, compute, inputContext, migrateSources, normalizeSettings, defaultSettings, settingsChanged, inputHash, rawStr, canonical, nbkrExtract } from './engine.js';
 import { xlsxSheets } from './xlsx.js';
 import { readAnketa, applyAnketa, TABLE_TITLES } from './anketa.js';
-import { ANKETA as ANK_XLSX, PERECHEN as ANK_DOCX } from './anketa_templates.js';
-import { Icon, Menu, Modal, DocsContext, PeriodContext } from './ui.jsx';
+import { ANKETA as ANK_XLSX, PERECHEN as ANK_DOCX, DOCLIST as ANK_DOCS, SHABLONY as ANK_SHR } from './anketa_templates.js';
+import { getLang, setLang, onLang, trHtml, fbase } from './i18n.js';
+import { Icon, SubIcon, Menu, MenuSec, MenuItem, Modal, DocsContext, PeriodContext } from './ui.jsx';
 import { periodInfo, nextYearInputs, syncPeriod } from './period.js';
 import { num, isN, ratingTone, download } from './format.js';
 import InputView from './InputView.jsx';
@@ -22,6 +23,7 @@ import { makeZip, readZip } from './zip.js';
 import { makeEntry, localLoad, localWrite, legacyLoad, upsert, serverList, serverLegacy, serverSave, serverDelete, archiveCsv, archiveJson, shortDate } from './archive.js';
 import { subName } from './labels.js';
 import { LOGO_URL } from './brand.js';
+import { localizeDemo, swapDemoText, demoVariants } from './demotext.js';
 
 const LS_FORM = 'kyrgyz-rating-form-v2';
 const LS_SETTINGS = 'kyrgyz-rating-settings-v2';
@@ -68,10 +70,12 @@ function loadSettings() {
 export default function App() {
   const [settings, setSettings] = useState(loadSettings);
   const [settingsMode, setSettingsMode] = useState('local');
-  const [form, setFormRaw] = useState(() => migrateSources(loadForm() || clone(cfg.demos[0].inputs)));
+  const [form, setFormRaw] = useState(() => migrateSources(loadForm() || localizeDemo(cfg.demos[0].inputs, cfg.demos[0].key, getLang())));
   // любые данные (сохранённые, из архива, из досье, из анкеты) проходят перенос прежних полей «Источник» в общее поле подфактора
   const setForm = useCallback((u) => setFormRaw((f) => migrateSources(typeof u === 'function' ? u(f) : u)), []);
   const [tab, setTab] = useState(() => (loadForm() === null ? 'help' : 'input'));
+  const [lang, setLangState] = useState(getLang());
+  useEffect(() => onLang((l) => { setLangState(l); setFormRaw((f) => swapDemoText(f, l)); }), []);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem('kg-theme') || 'light'; } catch (e) { return 'light'; } });
   const [collapsed, setCollapsed] = useState(false);
   const [toast, setToast] = useState(null);
@@ -144,7 +148,7 @@ export default function App() {
   const memoChanged = !!savedEntry && memoKey(savedEntry.inputs && savedEntry.inputs.memo) !== memoKey(form.memo);
   const docsChanged = (!!savedEntry && docsKey(savedEntry.inputs && savedEntry.inputs.docs) !== docsKey(form.docs)) || memoChanged;
   const saved = !!savedEntry && !docsChanged;
-  const demoHashes = useMemo(() => new Set(cfg.demos.map((d) => inputHash(d.inputs))), []);
+  const demoHashes = useMemo(() => new Set(demoVariants().map((x) => inputHash(x))), []);
   const isDirty = docsChanged || (!savedEntry && !demoHashes.has(result.input_hash) && Object.keys(form).some((k) => rawStr(form[k]) !== '' || form[k] === true));
 
   // ── Документы-основания
@@ -325,7 +329,7 @@ export default function App() {
     let n = 0;
     for (const f of files) {
       const nm = zipPath(f.name);
-      if (!(nm.startsWith(DOCS_DIR) || nm.includes('/' + DOCS_DIR)) || nm.split('/').pop() === INVENTORY) continue;
+      if (![DOCS_DIR, 'documents/'].some((dd) => nm.startsWith(dd) || nm.includes('/' + dd)) || [INVENTORY, 'document inventory.csv'].includes(nm.split('/').pop())) continue;
       await putBytes(f.data.buffer.slice(f.data.byteOffset, f.data.byteOffset + f.data.byteLength), f.name.split('/').pop());
       n += 1;
     }
@@ -348,7 +352,7 @@ export default function App() {
         if (/\.zip$/i.test(file.name)) {
           const files = (await readZip(await file.arrayBuffer())).filter((f) => !zipPath(f.name).includes('__macosx/'));
           const a = files.find((f) => zipBase(f.name) === 'архив.json');
-          const d = files.find((f) => zipBase(f.name) === 'данные.json');
+          const d = files.find((f) => zipBase(f.name) === 'данные.json' || zipBase(f.name) === 'data.json');
           const j = a || d || (() => { const js = files.filter((f) => zipBase(f.name).endsWith('.json')); if (js.length === 1) return js[0]; throw new Error('в ZIP нет файла «архив.json» или «данные.json»'); })();
           text = new TextDecoder().decode(j.data);
           ndocs += await importZipDocs(files);
@@ -399,13 +403,15 @@ export default function App() {
   const downloadDossier = async () => {
     const proc = savedEntry && savedEntry.process ? savedEntry.process : null;
     const pf = proc && Array.isArray(proc.files) ? proc.files : [];
-    const d = await docFiles(form, DOCS_DIR, pf);
+    const en = getLang() === 'en';
+    const dd = en ? 'documents/' : DOCS_DIR;
+    const d = await docFiles(form, dd, pf);
     const data = { format: 'kyrgyz-rating-dossier/1', model: cfg.model_version, saved_at: new Date().toISOString(), inputs: form, settings,
       input_hash: result.input_hash, result_hash: result.result_hash, process: proc };
-    const files = [{ name: 'данные.json', data: JSON.stringify(data, null, 1) },
-      { name: 'отчёт.html', data: reportsHtml([{ result, form, process: proc }], 'Отчёт — ' + (rawStr(form.company) || '')) },
-      { name: 'аналитическая записка.html', data: memoHtml(form, result, 'Аналитическая записка — ' + (rawStr(form.company) || '')) }, ...d.files, { name: DOCS_DIR + INVENTORY, data: d.csv }];
-    download(`dosie_${fileSafe(rawStr(form.company))}_${new Date().toISOString().slice(0, 10)}.zip`, makeZip(files));
+    const files = [{ name: en ? 'data.json' : 'данные.json', data: JSON.stringify(data, null, 1) },
+      { name: en ? 'report.html' : 'отчёт.html', data: trHtml(reportsHtml([{ result, form, process: proc }], 'Отчёт — ' + (rawStr(form.company) || ''))) },
+      { name: en ? 'analyst memo.html' : 'аналитическая записка.html', data: trHtml(memoHtml(form, result, 'Аналитическая записка — ' + (rawStr(form.company) || ''))) }, ...d.files, { name: dd + (en ? 'document inventory.csv' : INVENTORY), data: d.csv }];
+    download(`${fbase('dosie', 'dossier', rawStr(form.company))}_${new Date().toISOString().slice(0, 10)}.zip`, makeZip(files));
     setToast(<span><b>Скачано досье:</b> отчёт, данные и {d.count - d.missing} файл(ов) документов{d.missing ? `; не найдено: ${d.missing}` : ''}.</span>);
   };
 
@@ -447,7 +453,7 @@ export default function App() {
   };
 
   // ── Файл, примеры, новая компания
-  const loadDemo = (d) => guard(() => { setForm(clone(d.inputs)); setTab('input'); setToast(<span><b>Открыт пример:</b> {d.title}. Это вымышленная компания для обучения.</span>); });
+  const loadDemo = (d) => guard(() => { setForm(localizeDemo(d.inputs, d.key, getLang())); setTab('input'); setToast(<span><b>Открыт пример:</b> {d.title}. Это вымышленная компания для обучения.</span>); });
   const newCompany = () => guard(() => {
     const keep = ['analyst', 'report_year', 'bal_date', 'fy_type', 'interim_months', 'key_rate', 'currency'];
     const nf = {};
@@ -503,7 +509,7 @@ export default function App() {
       let text, ndocs = 0;
       if (/\.zip$/i.test(file.name)) {
         const files = await readZip(await file.arrayBuffer());
-        const j = findZipJson(files, 'данные.json', 'архив.json', 'Это архив оценок — загрузите его на экране «Архив» (кнопка «Импорт»), а не через «Открыть».');
+        const j = findZipJson(files, files.some((f) => zipBase(f.name) === 'data.json') ? 'data.json' : 'данные.json', 'архив.json', 'Это архив оценок — загрузите его на экране «Архив» (кнопка «Импорт»), а не через «Открыть».');
         text = new TextDecoder().decode(j.data);
         ndocs = await importZipDocs(files);
       } else text = await file.text();
@@ -566,30 +572,45 @@ export default function App() {
         <header className="topbar">
           <div style={{ minWidth: 0 }}>
             <h1>{nav.find((n) => n[0] === tab)[2]}</h1>
-            <div className="sub">{rawStr(form.company) || 'Компания не указана'} · {result.main ? (result.main === 'INT' ? '🏭 Агрохолдинг' : cfg.subsectors[result.main].icon + ' ' + subName(result.main)) : 'подсектор не выбран'} · {rawStr(form.report_year) ? 'отчётность за ' + rawStr(form.report_year) : 'год не указан'}{result.settings_changed ? ' · изменённые настройки подсектора' : ''}</div>
+            <div className="sub">{rawStr(form.company) || 'Компания не указана'} · {result.main ? <><SubIcon code={result.main} size={14} tile={false} /> {result.main === 'INT' ? 'Агрохолдинг' : subName(result.main)}</> : 'подсектор не выбран'} · {rawStr(form.report_year) ? 'отчётность за ' + rawStr(form.report_year) : 'год не указан'}{result.settings_changed ? ' · изменённые настройки подсектора' : ''}</div>
           </div>
           <div className="kpis">
             <div className="kpi"><div className="l">Балл</div><div className="v">{isN(result.agg) ? num(result.agg, 2) : '—'}</div></div>
-            <div className="kpi kpi-sc" title="Оценка только по баллу, до корректировок"><div className="l">По баллу</div><div className="v">{result.rating_base ? result.rating_base.national : '—'}</div></div>
-            <div className={'kpi hl t-' + (rated ? ratingTone(result.index) : 'none')} title={rated ? '' : result.message}><div className="l">Итоговая</div><div className="v">{rated ? result.rating.national : 'не присв.'}</div></div>
-            <div className="kpi kpi-ol"><div className="l">Прогноз</div><div className="v" style={{ fontSize: 13, fontFamily: 'var(--font)', paddingTop: 3 }}>{rated ? result.outlook.label : '—'}</div></div>
+            <div className={'kpi hl t-' + (rated ? ratingTone(result.index) : 'none')}
+              title={[result.rating_base ? 'По баллу (до корректировок): ' + result.rating_base.national : '', rated && result.rating_model ? 'По модели (без индивидуальной корректировки): ' + result.rating_model.national : '', !rated ? result.message : ''].filter(Boolean).join('\n')}>
+              <div className="l">Итоговая</div>
+              <div className="v">{rated ? result.rating.national : 'не присв.'}</div>
+              {rated && result.rating_base && result.rating_base.national !== result.rating.national ? <div className="kpi-was">по баллу {result.rating_base.national}</div> : null}
+            </div>
+            <div className="kpi kpi-ol"><div className="l">Прогноз</div><div className="v kpi-txt">{rated ? result.outlook.label : '—'}</div></div>
           </div>
           <div className="actions no-print">
+            <div className={'lang-toggle ' + lang} data-notr="" role="group" aria-label="Language">
+              <span className="lang-thumb" aria-hidden="true" />
+              <button id="lang-ru" className={lang === 'ru' ? 'on' : ''} onClick={() => setLang('ru')} title="Русский" aria-pressed={lang === 'ru'}>RU</button>
+              <button id="lang-en" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} title="English" aria-pressed={lang === 'en'}>EN</button>
+            </div>
             {saved
               ? <button id="btn-save" className="btn" onClick={() => setSaveOpen(true)} title="Результат уже в архиве — изменить статус или комментарий"><Icon name="check" size={16} />В архиве</button>
               : savedEntry ? <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Документы или аналитическая записка изменены — обновить запись в архиве"><Icon name="save" size={16} />{memoChanged ? 'Сохранить изменения' : 'Сохранить документы'}</button>
-              : <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Сохранить текущий результат в архив"><Icon name="save" size={16} />Сохранить результат</button>}
-            <button id="btn-new" className="btn" onClick={newCompany} title="Очистить форму для следующей компании"><Icon name="plus" size={16} />Новая компания</button>
-            <Menu label="Файл" icon="download">
-              <button onClick={saveCase}>Сохранить данные (JSON)<small>все введённые данные и настройки</small></button>
-              <button onClick={() => fileRef.current && fileRef.current.click()}>Открыть данные или досье<small>JSON из «Сохранить данные» или ZIP-досье с документами</small></button>
-              <button onClick={downloadDossier}>Скачать досье (ZIP)<small>отчёт, данные, документы по разделам и опись</small></button>
-              <button onClick={() => exportArchive('csv')}>Выгрузить архив в Excel (CSV)<small>все сохранённые оценки</small></button>
-            </Menu>
-            <Menu label="Анкета" icon="upload">
-              <button id="btn-anketa-load" onClick={() => ankRef.current && ankRef.current.click()}>Загрузить заполненную анкету (Excel)<small>значения, таблицы и документы-источники переносятся в поля</small></button>
-              <button id="btn-anketa-xlsx" onClick={() => downloadTemplate(ANK_XLSX, 'Заявка_анкета_на_рейтинг.xlsx')}>Скачать заявку-анкету (Excel)<small>по образцу кредитной заявки: разделы 1–9, для ОсОО и ОАО / ЗАО — выдаётся компании</small></button>
-              <button id="btn-anketa-docx" onClick={() => downloadTemplate(ANK_DOCX, 'Перечень_данных_и_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}>Скачать перечень данных и документов (Word)<small>пункт программы → пункт заявки, единица, документ</small></button>
+              : <button id="btn-save" className="btn green" onClick={() => setSaveOpen(true)} title="Сохранить текущий результат в архив"><Icon name="save" size={16} />Сохранить</button>}
+            <Menu id="btn-actions" label="Действия" icon="menu" wide title="Новая компания, файлы данных, досье, анкета компании">
+              <MenuSec title="Оценка">
+                <MenuItem id="btn-new" icon="plus" onClick={newCompany} hint="аналитик и отчётный период сохраняются, дата оценки — сегодня">Новая компания</MenuItem>
+                <MenuItem id="btn-open" icon="upload" onClick={() => fileRef.current && fileRef.current.click()} hint="JSON из «Сохранить данные» или ZIP-досье с документами">Открыть данные или досье</MenuItem>
+                <MenuItem id="btn-save-json" icon="download" onClick={saveCase} hint="все введённые данные и настройки">Сохранить данные (JSON)</MenuItem>
+              </MenuSec>
+              <MenuSec title="Досье и архив">
+                <MenuItem id="btn-dossier-top" icon="clip" onClick={downloadDossier} hint="отчёт, записка, данные, документы по разделам и опись">Скачать досье компании (ZIP)</MenuItem>
+                <MenuItem id="btn-archive-csv" icon="table" onClick={() => exportArchive('csv')} hint="все сохранённые оценки одной таблицей">Выгрузить архив в Excel (CSV)</MenuItem>
+              </MenuSec>
+              <MenuSec title="Анкета компании">
+                <MenuItem id="btn-anketa-load" icon="upload" onClick={() => ankRef.current && ankRef.current.click()} hint="значения, таблицы и источники переносятся в поля">Загрузить заполненную анкету (Excel)</MenuItem>
+                <MenuItem id="btn-anketa-xlsx" icon="download" onClick={() => downloadTemplate(ANK_XLSX, 'Заявка_анкета_на_рейтинг.xlsx')} hint="выдаётся компании; для ОсОО и ОАО / ЗАО">Заявка-анкета (Excel)</MenuItem>
+                <MenuItem id="btn-anketa-docx" icon="download" onClick={() => downloadTemplate(ANK_DOCX, 'Перечень_данных_и_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')} hint="пункт программы → пункт заявки, единица, источник">Перечень данных и документов (Word)</MenuItem>
+                <MenuItem id="btn-anketa-docs" icon="download" onClick={() => downloadTemplate(ANK_DOCS, 'Перечень_документов.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')} hint="что компания готовит сама, сроки, где получить">Перечень документов (Word)</MenuItem>
+                <MenuItem id="btn-anketa-shr" icon="download" onClick={() => downloadTemplate(ANK_SHR, 'Шаблоны_расшифровок_Kyrgyz_Rating.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')} hint="формы KRAT-A_01 — KRAT-A_13">Шаблоны расшифровок (Excel)</MenuItem>
+              </MenuSec>
             </Menu>
             <input ref={ankRef} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style={{ display: 'none' }} onChange={openAnketa} />
             <input ref={fileRef} type="file" accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={openCase} />

@@ -1,0 +1,288 @@
+3154	Key raw material security from controlled sources
+3155	Bonds
+3156	Update record
+3157	Update record: documents changed
+3158	Renewal {#}.B = capex on machinery and equipment / their depreciation over {#} years
+3159	Renewal: capex on machinery and equipment / their depreciation over {#} years
+3160	The analyst memo and/or supporting documents were updated (files:
+3161	Only the supporting documents will be updated; an entry about this will go to the minutes log.
+3162	Trial balance for account {#} “{Q}” for the year (debit turnover for each customer); register of issued electronic invoices
+3163	Trial balance for account {#} for the year:
+3164	equipment
+3165	Equipment is in satisfactory condition: wear {#}%, average age of main equipment {#} years, {#} mln som invested over three years ({#}% of depreciation), a UHT line was launched in {#}.
+3166	Justification
+3167	Justification and documents: withdrawal of assets from the company
+3168	Justification and documents: guaranteed sales under long-term contracts
+3169	Justification and documents: long-term funding from development institutions
+3170	Justification and documents: key person dependence
+3171	Justification and documents: negative actions or events at the owners
+3172	Justification and documents: support from the owner or a strong group (not the state)
+3173	Justification and documents: rights to land and key assets
+3174	Justification and documents: reputational events
+3175	Justification and documents: unencumbered assets
+3176	Justification and documents: material legal and tax disputes
+3177	Justification of the deviation
+3178	Justification of the deviation from the program — at least
+3179	Justification of the deviation from the program (at least
+3180	The justification is printed in the report and the analyst memo.
+3181	Justification of the decision and documents
+3182	The justification is read by the rating committee and the reviewing analyst.
+3183	Justification:
+3184	The circumstance is not reflected in any subfactor, cap or adjustment of the scorecard
+3185	Circumstance:
+3186	general rate from “{Q}”
+3187	General rate:
+3188	general scale
+3189	general scale:
+3190	LIMITED LIABILITY
+3191	General company documents
+3192	General company documents:
+3193	General parameters: default market rate and interest recalculation threshold ({#}–{#})
+3194	General information about the company
+3195	General words without a figure are not counted. +{#} point to {#}.A.
+3196	General words like “{Q}” are not counted: a figure is needed. +{#} point to {#}.A.
+3197	Rated entity
+3198	volume
+3199	volume
+3200	volume of the largest other participant (in the same units as the market)
+3201	Volume of the largest other participant (in the same units as the market)
+3202	Volume of the largest other participant (in the same units as the market), units.
+3203	Sales volume
+3204	The company's sales (production) volume in the key segment for the year
+3205	Kyrgyz market volume in the key segment for the same year
+3206	Kyrgyz market volume in the key segment for the same year (production or consumption)
+3207	of market volume
+3208	Usually {#}; with two shifts in continuous production — {#}.
+3209	Lease liabilities
+3210	Finance lease liabilities
+3211	Overdraft
+3212	Sheep and goats
+3213	Sheep and goats — {#};
+3214	Does not cancel the “{Q}” cap and stop factors.
+3215	Caps and notes
+3216	The adjustment does not cancel caps on the final rating (not above B{#}) and stop factors
+3217	Subfactor caps
+3218	One key segment and negative EBITDA in two or more of {#} years — Ca ({#})
+3219	One key segment and negative EBITDA in one of {#} years — not better than Caa ({#})
+3220	One key segment and negative EBITDA in one of the last {#} years → not better than Caa ({#}); in two or more → Ca ({#})
+3221	One segment and losses
+3222	One segment and a loss
+3223	One step of the rating scale: … kgBBB → kgBBB− → kgBB+ → kgBB → kgBB− …
+3224	The same data always give the same result and code.
+3225	One of the three conditions for deducting inventories
+3226	Integrity tests {#} (balance sheet) and {#} (cash flow) failed at the same time
+3227	In one or two sentences: what circumstance and in which direction it changes the risk.
+3228	annual {#}% ({#}% with own water); orchards {#}% × share of stone fruit + {#}% × others
+3229	Annual and perennial lines: share of perennial
+3230	Annual and perennial lines: perennial share {#}% of revenue.
+3231	Annual crops ({#}.{#})
+3232	Annual crops (variant {#}.{#})
+3233	Annual crops (grains, pulses, oilseeds, industrial crops, vegetables, potatoes, melons, grasses, seed production, greenhouses) and perennial plantations (orchards, berries, vineyards, nut trees).
+3234	Annual crops: land, seeds, fertilisers, crop protection products, fuel, water.
+3235	expected or requested but not formalised support; support from the agency and its related parties ({#}.{#}); together with “{Q}” — not more than +{#}
+3236	Oct
+3237	October
+3238	October
+3239	They cannot be the person who prepared the assessment.
+3240	It protects against devaluation: the more there is, the smaller the currency mismatch.
+3241	They are kept for viewing only: they cannot be recalculated under the current methodology because the data set is different.
+3243	Transactions over {#} months with counterparties from countries on the FIS list of high-risk countries
+3244	Transactions over {#} months with counterparties from countries on the FIS list of high-risk countries (% of revenue or purchases)
+3245	Operations and raw materials
+3246	transactions with counterparties from listed countries over {#} months
+3247	Transactions with counterparties from listed countries over {#} months
+3248	Transactions with counterparties from listed countries over {#} months, som.
+3249	Transactions with high-risk countries are confirmed by contracts, customs and bank documents.
+3250	Transactions with high-risk countries are confirmed by documents
+3251	Operating profit (loss)
+3252	Operating profit (loss) — {#} years ago
+3253	Operating profit (loss) — year before last
+3254	Operating profit (loss) — last year
+3255	Operating profit (loss) — previous year
+3256	operating profit + depreciation − revaluation − one-off income
+3257	operating profit + depreciation − revaluation − one-off income + young orchard costs
+3258	Operating profit + depreciation, excluding revaluation of biological assets and one-off income.
+3259	Operational resilience and raw materials
+3260	Operating result
+3261	document inventory.csv
+3262	Describe the reviewer's comments (at least
+3263	Describe the facts: what happened, when, with whom, what amount is involved — and list the documents (title, number, date).
+3264	determined by the program from revenue shares (section A.{#})
+3265	Determined by comparing the current, forecast and stress ratings.
+3266	Sprayers
+3267	Legal form
+3268	Total irrigated area
+3269	irrigated area with a water use agreement
+3270	Irrigated area with a water use agreement
+3271	Irrigated area with a water use agreement, ha.
+3272	Basis
+3273	Basis for tax exemption (document)
+3274	main (within {#}% of value)
+3275	Main equipment — items accounting for {#}% of value (in descending order).
+3276	Main source of cash flow
+3277	Fixed assets (machinery and equipment)
+3278	Fixed assets were revalued by an independent appraiser.
+3279	Fixed assets were revalued
+3280	Fixed assets were revalued (there is an appraiser's report)
+3281	LLC
+3282	LLC — limited liability company
+3283	LLC “{Q}”
+3284	LLC “{Q}” is the second-largest milk processor in Kyrgyzstan ({#}% of the market per the National Statistical Committee; the leader has {#}%).
+3285	LLC “{Q}” — kgA.
+3286	LLC “{Q}” — kgBBB+.
+3287	LLC “{Q}” ·
+3288	An LLC may be founded by one person or remain with one participant who acquired all shares (Art.
+3289	The rest — annual crops.
+3290	the rest is own or bought in Kyrgyzstan
+3291	The company produces the rest itself or buys it from Kyrgyz producers.
+3292	other indicators, sources and documents are cleared — they must be entered from the documents of the new year.
+3293	Shutdown for planned repairs and maintenance of equipment over {#} months
+3294	Debt balances at the end of each of the last {#} quarters are confirmed by quarterly statements or bank letters
+3295	Outstanding lease debt for machinery and equipment — short-term and long-term parts together.
+3296	Balance of loans and advances issued to owners, their relatives and group companies.
+3297	remaining term at least {#} years
+3298	Residual (fair) value
+3299	Residual value of machinery and equipment (per appraiser's report)
+3300	from
+3301	From it the program sets the years in the “{Q}” table (this year and four previous ones), the years and dates in field captions, and calculates the age of equipment and plantations.
+3302	The age of plantations is calculated from it (year − planting year).
+3303	From it the program calculates working days by the Kyrgyz calendar.
+3304	depends on a single permit
+3305	Based on the subsector the program selects the weights and thresholds from “{Q}”, the physical volume, margin and seasonality scales, the key raw material, the seasonal debt rule and the stress scenario — the list is shown right under the field.
+3306	Based on the subsector the program selects the weights and thresholds (from “{Q}”), the physical volume scale {#}, margin group {#}, seasonality scale {#}, list of value-added products {#}, key raw material {#}, the seasonal debt rule and the parameters of stress scenario C{#}.
+3307	File detached from the minutes
+3308	The legal form determines the questions of subfactor {#} “{Q}”: for an LLC — under the KR Law “{Q}”, for OJSC and CJSC — under the KR Law “{Q}”.
+3309	Rating withdrawal
+3310	Refusal of consent
+3311	refusal of consent to the bureau enquiry
+3312	Disclaimer of opinion
+3313	The deviation is justified by the committee (see below).
+3314	Deviation from the program's rating:
+3315	Deviation from the program
+3316	Rejected by the committee
+3317	Reject (no rating is assigned)
+3318	The committee may deviate from the program's rating only with a written justification.
+3319	Detach
+3320	Detach document
+3321	Open it in Excel and save it as “{Q}”.
+3322	Open the report
+3323	open an example, go through the cards and see which fields are filled in and how the scores are derived from them.
+3324	Example opened:
+3325	Opened from archive:
+3326	OPEN JOINT-STOCK
+3327	An open company with more than {#} shareholders or that has placed securities publicly must publish its annual report in the media within {#} months after the annual meeting, but not later than {#} June of the following year (Art.
+3328	Open
+3329	Open data
+3330	Open data or dossier
+3331	Open the data of this assessment
+3332	Open example
+3333	Do not include deferred tax.
+3334	Cancel
+3335	Discard changes
+3336	Tick for continuous production.
+3337	Tick if there is no approved plan — then the program will build a cautious forecast itself.
+3338	Tick if in the next {#} months a new plant, line, farm, warehouse, greenhouse or other capacity will start operating and bring additional revenue.
+3339	Tick if the company has a common owner with other companies (holding, family group).
+3340	Tick only if you have checked: the circumstance is not measured by any indicator ({#}–{#}), cap or adjustment, including qualitative ones.
+3341	Relative share = company share / share of the largest other participant (the leader divides by share No.{#}, others — by the leader's share).
+3342	Relative share: company share / share of the largest other participant
+3343	Withdrawn
+3344	withdrawn
+3345	Withdrawn ratings
+3346	Withdrawn
+3347	Withdraw
+3348	Withdraw the active rating
+3349	Only the company's active rating (the latest decision) can be withdrawn
+3350	Only a rating approved by the committee can be withdrawn.
+3351	Withdraw rating
+3352	Industry association
+3353	Industry study
+3354	Industry (IV.{#})
+3355	Industry in the NBKR bulletin (table
+3356	The industry for the subsector is changed in its card above (“{Q}”).
+3357	Adverse
+3358	Adverse auditor's opinion or disclaimer of opinion
+3359	adverse opinion or disclaimer; or one of forms {#}–{#} is missing
+3360	Enter negative equity with a minus sign.
+3361	Report
+3362	Report —
+3363	Bureau report not provided
+3364	Bureau report not provided — {#} points (information deficit rule)
+3365	Bureau report not provided → {#}; refusal of consent → {#} (as without data), the refusal itself — a −{#} notch adjustment; forced restructuring → not better than {#}; current overdue more than {#} days → not better than {#}; default within {#} years → {#}, −{#} notches, result not better than B{#}; history shorter than {#} months → not better than {#}
+3366	Bureau report not provided.
+3367	Bureau report received
+3368	Bureau report received.
+3369	Committee report
+3370	Report for the rating committee
+3371	The report does not need to be filled in.
+3372	Credit bureau report
+3373	Credit bureau report (“{Q}”, “{Q}”)
+3374	Independent appraiser's report (not older than {#} months); extracts from the state agency “{Q}” and the movable property register on the absence of encumbrances; pledge agreements
+3375	Cash flow statement (financing activities); decisions of participants' meetings
+3376	Cash flow statement matches the balance sheet
+3377	Cash flow statement, total
+3378	Cash flow statement, operating activities
+3379	Income statement
+3380	Income statement (form No.{#}), first line
+3381	Income statement, last line
+3382	Income statement, other income; notes
+3383	Income statement; note “{Q}”
+3384	Statement of changes in equity
+3385	The report shows the model rating and the rating with the adjustment; the rating committee votes on it separately.
+3386	report, data and
+3387	report, data, documents by section and inventory
+3388	report.html
+3389	statements for
+3390	statements for {#}
+3391	Reporting and audit
+3392	Reporting and audit:
+3393	Statements are not in som: enter the average NBKR rate for the period and the rate at the balance sheet date.
+3394	Statements not provided
+3395	statements not provided or tax and submitted statements differ in revenue by more than {#}%
+3396	IFRS statements, audit by a licensed firm for {#} consecutive years, unqualified opinion; all integrity tests passed.
+3397	Reporting period
+3398	Reporting period:
+3399	Committee reports (
+3400	Committee reports ({#})
+3401	Official NBKR rate at the balance sheet date: balances (debt, cash, equity) are converted into som at this rate.
+3402	A legal entity that is part of a group is rated without consolidated group statements → not better than Ba ({#})
+3403	Rating
+3404	The rating and outlook match the program — select “
+3405	Committee rating
+3406	No rating assigned: insufficient information
+3407	No rating assigned: AML/CFT stop factor
+3408	no rating assigned
+3409	Rating withdrawn
+3410	Rating withdrawn:
+3411	Rating by score
+3412	Model rating (without the analyst's individual adjustment):
+3413	Model rating and rating with the analyst's individual adjustment
+3414	Program rating
+3415	Rating calculated
+3416	The company's own rating
+3417	The rating becomes active after the committee decision in the “{Q}” tab.
+3418	Rating by score only, before adjustments
+3419	Rating kgAAA … kgC
+3420	Ratings in the archive will not change.
+3421	Ratings of the previous program version (
+3422	Ratings: current
+3423	Ratings: current kgA, forecast kgA, stress kgBBB+.
+3424	Ratings: current kgBBB, forecast kgBBB, stress kgBB.
+3425	Ratings: current kgBBB, forecast kgBBB+, stress kgBB.
+3426	Ratings: current kgBBB+, forecast kgBBB+, stress kgBB+.
+3427	Ratings: current kgCCC+, forecast kgCCC, stress kgCCC−.
+3428	rating
+3429	No ratings in progress.
+3430	Very high creditworthiness, slightly below the highest.
+3431	Very high credit risk; default is real.
+3432	very high level
+3433	very weak level
+3434	Clear the form for the next company
+3435	Osh and each export country separately.
+3436	Loading error:
+3437	Interface error
+3438	Deletion error:
+3439	Error:
+3441	p.p.
+3442	p.p. with an average margin
+3443	Fall in the world price of cotton fibre

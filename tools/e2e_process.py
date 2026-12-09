@@ -115,7 +115,7 @@ async def main(url, server):
         rep = await pg.locator('.report').inner_text()
         ok('В отчёте колонка «Документы» и счёт подтверждённых источников', 'подтверждено прикреплёнными документами' in rep and 'Письмо Минсельхоза' in rep)
         async with pg.expect_download() as dl:
-            await pg.click('#btn-dossier')
+            await pg.click('#btn-report-more'); await pg.click('#btn-dossier')
         d = await dl.value
         path = os.path.join(TMP, 'dossier.zip'); await d.save_as(path)
         z = zipfile.ZipFile(path); names = z.namelist()
@@ -243,7 +243,7 @@ async def main(url, server):
             ok('Чистый браузер: документы найдены (нет отметок «файл не найден»)', await pg.locator('.src-count').count() >= 3 and await pg.locator('.src-count.miss').count() == 0
                and await pg.locator('.doc-chip.miss').count() == 0, (await pg.locator('.src-count').count(), await pg.locator('.src-count.miss').count()))
             # открыть досье через «Файл»
-            await pg.click('#btn-new'); await skip_modal(pg); await pg.wait_for_timeout(200)
+            await pg.click('#btn-actions'); await pg.click('#btn-new'); await skip_modal(pg); await pg.wait_for_timeout(200)
             await pg.set_input_files('.actions input[type=file][accept*=".zip"]', os.path.join(TMP, 'dossier.zip')); await skip_modal(pg); await pg.wait_for_timeout(1200)
             f3 = await form(pg)
             ok('Досье открывается через «Файл → Открыть данные или досье»', f3.get('company') == K.DEMO_CASES['dairy']['inputs']['company'] and len(f3.get('docs', {})) >= 3)

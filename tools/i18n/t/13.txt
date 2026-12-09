@@ -1,0 +1,234 @@
+3444	Bee packages for resale are not counted.
+3445	The panel on the right is updated after each entry: final rating, block and subfactor scores.
+3446	Parameter “
+3447	Main industry shock parameters (C{#})
+3448	Diesel generator passport; water use agreement; property insurance policy; veterinary plan
+3449	Well passport, special water use permit or a water use agreement with a limit.
+3450	Pastures, hayfields, fallow land and repeat sowing are not counted.
+3451	Pasteurised drinking milk, kefir and ayran in simple packaging, whey, bulk cream
+3452	primary production (group III)
+3453	Primary production (livestock)
+3454	Primary production (livestock) · statements for {#}
+3455	Primary production (livestock) {#}%;
+3456	Primary production (livestock):
+3457	primary production (shifted by {#} p.p.)
+3458	Original (historical) cost
+3459	Original cost of machinery and equipment
+3460	Original cost, som
+3461	First year: only months after launch and not more than half of the design capacity
+3462	Transfer to owners or related parties of property, rights, trademarks, profitable contracts or customers without equivalent payment; forgiveness of related-party debts
+3463	Transfer to owners or related parties of property, rights, trademarks, profitable contracts or customers without equivalent payment; forgiveness of related-party debts → −{#};
+3464	Go to data entry
+3465	Go to
+3466	Variable costs are those that rise and fall with production volume: raw materials, materials, feed, seeds, fertilisers, fuel and electricity for production, packaging, piece-rate pay.
+3467	variable costs for the last year
+3468	Variable costs for the last year
+3469	Variable costs for the last year, som.
+3470	Changeovers, washing, sanitary hours per week
+3471	Moved to the archive file:
+3472	Move to file
+3473	Rescheduling to fit the season, extension or refinancing on market terms
+3474	Cannot carry over:
+3475	rescheduling to fit the season or extension on market terms, documents available
+3476	Rescheduling to fit the season, extension or refinancing on market terms without write-offs or rate reduction
+3477	Moved to capital expenditure (added to EBITDA) so that the EBITDA of orchards with different accounting policies is comparable.
+3478	Revaluation of biological assets
+3479	Revaluation of biological assets (income — plus, expense — minus)
+3480	Revaluation of biological assets (income — plus, expense — minus) — {#} years ago
+3481	Revaluation of biological assets (income — plus, expense — minus) — year before last
+3482	Revaluation of biological assets (income — plus, expense — minus) — last year
+3483	Revaluation of biological assets (income — plus, expense — minus) — previous year
+3484	No revaluation — leave empty.
+3485	Resale of purchased raw materials (
+3486	Resale of purchased raw materials ({#} years ago) — {#}% of revenue (more than {#}%): the whole resale amount ({#} mln in the reporting currency) is excluded from revenue.
+3487	Resale of purchased raw materials (year before last) — {#}% of revenue (more than {#}%): the whole resale amount ({#} mln in the reporting currency) is excluded from revenue.
+3488	Resale of purchased raw materials (last year) — {#}% of revenue (more than {#}%): the whole resale amount ({#} mln in the reporting currency) is excluded from revenue.
+3489	Resale of purchased raw materials (previous year) — {#}% of revenue (more than {#}%): the whole resale amount ({#} mln in the reporting currency) is excluded from revenue.
+3490	Resale of purchased feed is not counted.
+3491	Raw material resale
+3492	Processes about {#} thou. t of raw milk a year (≈{#} t per day).
+3493	processing
+3494	processing (groups I and II)
+3495	Grain processing, thou. t per year
+3496	Grain processing, thou. t per year:
+3497	Processing of oilseeds (sunflower, safflower, cotton, rapeseed), refining, margarine, mayonnaise, meal.
+3498	Oilseed processing, thou. t per year
+3499	Oilseed processing, thou. t per year:
+3500	Milk processing: drinking milk, fermented milk products, cheeses, butter, milk powder, ice cream.
+3501	Processing of sugar beet and raw sugar: granulated sugar, refined sugar, icing sugar; beet pulp, molasses.
+3502	Sugar beet processing, thou. t per year
+3503	Sugar beet processing, thou. t per year:
+3504	Raw milk processing, t per day (annual average)
+3505	Raw milk processing, t per day (annual average):
+3506	Raw cotton processing, thou. t per year
+3507	Raw cotton processing, thou. t per year:
+3508	Processing:
+3509	Processing: rising raw fish prices
+3510	Review
+3511	Review in the next
+3512	Review in the next {#} days
+3513	Review by
+3514	Review overdue
+3515	Review overdue or due in the next {#} days
+3516	no recalculation needed
+3517	Recalculation does not reduce interest: if the market rate is not above the actual one, interest stays actual (with a warning).
+3518	Recalculation at the market rate does not reduce interest: the market rate is below the actual one → interest is actual
+3519	Interest recalculation at the market rate ({#}–{#}): the market rate applies
+3520	Interest recalculation at the market rate ({#}–{#}): if the effective rate (interest / average debt) is below
+3521	Interest recalculation at the market rate ({#}–{#}): if the effective rate (interest / average debt) is below {#}% of the NBKR key rate or no interest is accrued while there is debt, interest is calculated at the market rate — for this subsector {#}%; if the analyst entered an industry rate with a source in the profile, that rate is used.
+3522	Interest recalculation at the market rate (previously called normalisation)
+3523	Interest recalculation at the analyst's industry rate ({#}%, with a source)
+3524	recalculated
+3525	recalculated at the market rate
+3526	Converted: t × {#}.
+3527	Converted: t of oil × {#}.
+3528	List of machinery and equipment
+3529	Data_and_documents_list.docx
+3530	Document_list.docx
+3531	FIS, UN SC, OFAC, EU, UK lists
+3532	FIS, UN SC, OFAC, EU, UK lists; extract from the register of legal entities
+3533	Lists of value-added products — in section {#}.
+3534	Segment lists weighted by revenue
+3535	lists, registers, databases
+3536	Period
+3537	The period is typical in terms of seasonality (confirmed by comparison with the same period of the previous year)
+3538	Period:
+3539	Peach
+3540	Print
+3541	No plan → revenue as in the last year, margin — the {#}-year average
+3542	Scheduled vaccination of livestock, treatment of apiaries or crop protection covers {#}% of the herd or area and is confirmed by reports of the veterinary or plant protection service. +{#} point to {#}.D.
+3543	planned shutdowns entered manually
+3544	Planned stops within shifts: product changeover, line washing, sanitary hour.
+3545	Planned shutdowns of the main equipment over {#} months
+3546	planned working hours entered manually
+3547	Planned working hours not entered — the program calculates them itself:
+3548	Planned working hours of the main equipment over {#} months
+3549	Scheduled — {#} months after the committee decision; with outlook “{Q}” — no later than {#} days.
+3550	scheduled review in
+3551	Payments for fixed assets in the cash flow statement are explained by growth in fixed assets, construction in progress or advances
+3552	Payments for fixed assets in the cash flow statement are explained by growth in fixed assets, construction in progress or advances.
+3553	Payment discipline towards non-bank creditors
+3554	Breeding stock
+3555	Breeding stock with pedigree documents, top-grade raw milk under a long-term contract, sorted and washed wool, certified organic products
+3556	Breeding stock;
+3557	Bearer plants
+3558	No bearing plantations — the indicator does not apply
+3559	Fruit and vegetables
+3560	Fruit and vegetables — {#}% of revenue, gross profit {#} mln som · key
+3561	Fruit and vegetables;
+3562	Area owned or leased for {#}+ years (remaining term at least {#} years)
+3563	Protected ground area (greenhouses)
+3564	Area of annual crops (sown)
+3565	Area of annual crops owned or leased for {#}+ years
+3566	Area of annual crops owned or leased for {#}+ years (remaining term at least {#} years)
+3567	Area, ha
+3568	Area actually sown or occupied by perennial plantations (owned and leased).
+3569	By score
+3570	per business plan
+3571	per business plan {#}%, not more than the {#}-year average
+3572	Per bureau data and lender letters.
+3573	Because of the owner's cases, the company's accounts or property have been frozen or the work of its governing bodies has been blocked
+3574	Because of the owner's cases, the company's accounts or property have been frozen or the work of its governing bodies has been blocked → −{#}.
+3575	By revenue shares (rule A.{#}) the company belongs to the subsector
+3576	by segment shares (default)
+3577	by agroholding segment shares
+3578	by segment shares: each segment uses the rate of its subsector from the NBKR bulletin
+3579	Under the KR Law “{Q}” at least {#}% of net profit goes to dividends; a larger amount may not exceed the board of directors' recommendation (Art.
+3580	By law, an LLC's profit is distributed among participants at year end in proportion to their shares unless the charter provides otherwise (Art.
+3581	by indicators
+3582	for each company and reminds about
+3583	Under what rules the statements are prepared.
+3584	per methodology
+3585	per methodology (common for all subsectors)
+3586	per methodology (the same for all subsectors)
+3587	Under the methodology the weights are the same for all subsectors; subsector specifics are reflected in the scales (physical volume, margin, seasonality, raw materials, stress).
+3588	model
+3589	Model
+3590	per settings
+3591	per settings:
+3592	modelled on a loan application: sections {#}–{#}, for LLC and OJSC / CJSC — issued to the company
+3593	by industry and will pick a rate for each company
+3594	Under rule A.{#} an agroholding has at least two types of activity with a revenue share of {#}% or more; now there are
+3595	Under rule A.{#} the company is not an agroholding:
+3596	at the market rate
+3597	at the market rate — as if there were no concession
+3598	at its own (concessional) rate — the actual cost of debt
+3599	by segment
+3600	According to a certificate from the tax service or the Social Fund there is a debt overdue by more than {#} days.
+3601	In essence this is also a withdrawal of money from the company.
+3602	from the loan table:
+3603	By default methodology values apply: the weights are the same for all subsectors, differences are set by thresholds (physical volume, margin group, seasonality, raw materials, stress).
+3604	corrupted ZIP archive
+3605	Re-assessment of the same company on new data.
+3606	A repeated calculation gives the same code
+3607	Upgraded
+3608	Repayments for {#} months are entered but “{Q}” is not: crisis liquidity is calculated without repayments for {#} months.
+3609	Prepared by (presenter)
+3610	prepared the assessment: the presenter does not vote and is not a committee member.
+3611	Support from the owner or a strong group
+3612	Support from the owner or a strong group (not the state)
+3613	To be grubbed up and replaced
+3614	A surety or guarantee agreement for the company's debt or a support letter has been signed, or within {#} years the owner has already contributed capital or provided loans in a difficult period; the supporting party's statements show that it is financially stronger than the company
+3615	A surety or guarantee agreement for the company's debt or a support letter has been signed, or within {#} years the owner has already contributed capital or provided loans in a difficult period; the supporting party's statements show that it is financially stronger than the company → +{#}.
+3616	A loan or credit line for {#} years or longer from a development institution or under a state programme (RKF, EBRD, ADB, EFSD, agricultural financing programmes) has been signed, and after repayments in the first {#} months the available balance covers scheduled debt repayments in the following {#} months (months {#}–{#} after the balance sheet date)
+3617	A loan or credit line for {#} years or longer from a development institution or under a state programme (RKF, EBRD, ADB, EFSD, agricultural financing programmes) has been signed, and after repayments in the first {#} months the available balance covers scheduled debt repayments in the following {#} months (months {#}–{#} after the balance sheet date) → +{#}.
+3618	Signed minutes and meeting materials
+3619	Signature, date
+3620	Details — in the “{Q}” tab.
+3621	Highlight empty fields
+3622	Subsector
+3623	The subsector is selected in the company profile.
+3624	Subsector selected in the company profile:
+3625	Subsector and metric
+3626	subsector not selected
+3627	Subsector not selected — the program determined it from revenue shares (rule A.{#}):
+3628	Subsector not selected.
+3629	Subsector:
+3630	Subsector rules apply to each segment with a revenue share of {#}% or more.
+3631	Subsector scales apply to segments from {#}% of revenue:
+3632	Default subsectors
+3633	Subsectors: groups, raw materials, value-added products
+3634	Filled in from the loan table: weighted average rate on the company's loans (
+3635	Confirms:
+3636	Confirmed by bank letters or certificates of no breaches. +{#} point.
+3637	Confirmed
+3638	confirmed by the bank
+3639	Subfactor
+3640	A subfactor is a group of indicators with a common weight; its score is the weighted average of the indicator scores.
+3641	Subfactor {#}: category
+3642	Subfactor {#}: category A — The best category whose conditions are all met.
+3643	Subfactor {#}: category Aa — The best category whose conditions are all met.
+3644	Subfactor {#}: category Aaa — The best category whose conditions are all met.
+3645	Subfactor {#}: category B — No audit; forms {#}–{#} complete.
+3646	Subfactor {#}: category Baa — The best category whose conditions are all met.
+3647	Subfactor of indicators
+3648	Subfactors
+3649	Subfactors without data:
+3650	Subfactors without data: none ({#}% of weight; threshold — {#}%).
+3651	Subfactors calculated entirely by default (all indicators without data) together weigh more than {#}% of the scorecard
+3652	Subfactors calculated entirely by default (all indicators without data) together weigh more than {#}% of the scorecard (now {#}%:
+3653	year before last
+3654	later than the assessment date
+3655	Positive
+3656	Positive — the forecast rating is higher than the current one by {#} notch or more, and the stress rating is lower than the current one by not more than {#} notch.
+3657	Search: company, TIN, analyst, rating
+3658	Indicators by year, mln som
+3659	Indicator
+3660	Indicator, som
+3661	Show weights, thresholds and rules for the subsector
+3662	show all archive assessments, including decided ones
+3663	Shows how much money the business earns before interest and taxes.
+3664	Liquidity coverage of {#}× is close to the lower boundary; should the bank be asked to confirm the extension of the {#} mln som credit line?
+3665	coverage of payments for the first {#} months (the unused part of the line is included in {#} and in crisis liquidity); only the second year is checked here
+3666	Coverage based on actual interest is shown for reference.
+3667	Customer: related companies, one retail chain and all public customers count as one customer.
+3668	Purchase and construction of fixed assets, orchard planting, purchase of breeding stock under the approved plan or budget for {#} months after the balance sheet date.
+3669	Purchased flour for pasta and bakery products is not counted.
+3670	Purchased key raw material for the last year
+3671	Purchased key raw material of segment “{Q}” for the last year
+3672	Purchased oil sent for refining
+3673	purchased milk
+3674	Purchased nut kernels
+3675	purchased feed
+3676	Purchased dried fruit (calibration and packing only)
+3677	Purchased dried fruit, only calibrated and packed: t × {#}; purchased nut kernels: t × {#}.

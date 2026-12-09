@@ -1,0 +1,221 @@
+3678	The “{Q}” field is filled with the file name — specify the document number and date.
+3679	The field is not needed for the calculation with the selected subsector.
+3680	The field is not used in the calculation; for poultry farms (key raw material — feed) the field opens.
+3681	The field is not used in the calculation.
+3682	Policy and transparency
+3683	Policy, reporting, AML/CFT
+3684	Group policies; note “{Q}”; screening against lists
+3685	Policies approved by the board of directors; note “{Q}”; screening against lists
+3686	Full engine self-check:
+3687	Full name of the legal entity as in the charter.
+3688	Full bearing
+3689	Full bearing, years
+3690	Complete compound feed, concentrates (protein-vitamin-mineral), premixes, aquaculture feed.
+3691	Data completeness and sources
+3692	Data completeness:
+3693	Data completeness: subfactors without data {#}, {#} ({#}% of weight with a threshold of {#}%); indicators without data or without a source — {#}.
+3694	Data completeness: all subfactors calculated from company data; indicators without data or without a source — {#}.
+3695	Position on the rating scale
+3696	Whether a credit bureau report (“{Q}”, “{Q}”) on the company was received.
+3697	The fields below are optional.
+3698	Placed under review
+3699	Milling of wheat and other grains, groats, flakes, pasta and bakery products.
+3700	Downgraded
+3701	Whole-notch formula adjustments: undisclosed liabilities, currency mismatch, state support, event risk, pledges for owners, crisis liquidity, AML/CFT, credit history.
+3702	Threshold and consequences
+3703	Interest recalculation threshold: share of the NBKR key rate, % (methodology:
+3704	Thresholds of quantitative indicators
+3705	Thresholds of metric indicators (shares, check points) are set by the methodology and are not changed here.
+3706	Portfolio at the end of
+3707	Sureties issued
+3708	Outlook selection order
+3709	Market rate selection order: the weighted average rate on the company's own loans (loan table in the profile: Σ amount × rate / Σ amounts, with a source); the industry rate the analyst entered in the profile with a source; the subsector's own rate from “{Q}”, the industry rate from the loaded NBKR bulletin for the reporting period, or the general rate ({#}% per methodology).
+3710	Workflow
+3711	Order:
+3712	Order: weighted average rate on the company's loans (loan table in the profile, with a source) → analyst's industry rate with a source → the subsector's own rate → bulletin → general rate.
+3713	sown area of annual crops ({#}.A′); equipment wear ({#}); water supply (stress scenario C{#})
+3714	Is the debt affordable: how many years to repay it, is profit enough for interest and will there be enough cash for the next year.
+3715	After combining by raw material:
+3716	After the decision it keeps the rating actions on the company and reminds about the review deadline.
+3717	After the decision the program keeps
+3718	After recording, the minutes cannot be edited.
+3719	Over the last {#} years the company has not breached its limits and loan covenants
+3720	last year
+3721	Last year
+3722	last full year
+3723	Last full year
+3724	Last full financial year
+3725	last full financial year —
+3726	The last full financial year {#} has not yet ended at the assessment date {#}.{#}.
+3727	The last full financial year and the balance sheet date are the first fields of the profile.
+3728	The last full financial year is specified incorrectly — a year from {#} to {#} is needed.
+3729	Latest reporting date (balance sheet date)
+3730	Latest rating
+3731	cash receipts from customers for the last year
+3732	Cash receipts from customers for the last year
+3733	Cash receipts from customers for the last year, % of revenue
+3734	Cash receipts from customers for the last year, som.
+3735	Calculated from the operating schedule: calendar working days × shifts × hours per shift, minus repairs, additional non-working days and changeovers.
+3736	losses and seasonality
+3737	Losses from biological and sanitary events over {#} years — not more than {#}% of revenue per year.
+3738	revenue loss
+3739	revenue loss {#} mln som × ({#} − v = {#})
+3740	revenue loss in the year of the event ({#}.B); suspension or ban in force at the assessment date (cap {#}); loss of export approval ({#}.A) and permit revocation (“{Q}”)
+3741	No liquidity needs
+3742	Why this matters: a conflict between participants or a change of owner is a frequent reason why an operating company stops paying; a participant can withdraw at any time, and their share of the property is paid out within {#} days (Art.
+3743	Therefore the forecast base is the {#}-year average revenue converted to last-year prices.
+3744	Management explanations; screening against lists
+3745	Rights to land and key assets
+3746	Credit history rules
+3747	Rules the program applies to the subsector
+3748	Rules the program applies to the subsector:
+3749	Rule
+3750	Selection rule (section A.{#}): the main subsector is the one accounting for {#}% of revenue or more; if none gives {#}%, and two or more give {#}% each — integrated agroholding; otherwise — the subsector with the largest share.
+3751	Boundary rule:
+3752	The right to the main production facility or the land under it is being challenged in court, or the state has started expropriation
+3753	The right to the main production facility or the land under it is being challenged in court, or the state has started expropriation → −{#}.
+3754	Right to land
+3755	The right to land is sufficient if the lease term is at least the remaining productive period (but not more than {#} years).
+3756	Preliminary indicative assessment.
+3757	Customer prepayments
+3758	Orders and reports of the State Inspectorate for Veterinary and Phytosanitary Safety and the sanitary service; letters from retail chains and customers; media publications
+3759	Loans expected but not signed (including refinancing) are not entered.
+3760	Chair
+3761	Chair / reviewer
+3762	The chair declared a conflict of interest — another committee member chairs the meeting.
+3763	Committee chair
+3765	Chair:
+3766	an event with an uncertain outcome is ahead ({#}% of revenue or equity or more)
+3767	Previous rate, %
+3768	With a recorded source it replaces the market rate ({#}% by default) for recalculating interest {#}–{#} and forecast interest.
+3769	Profit before tax
+3770	Profit before tax
+3771	Profit before profit tax
+3772	Profit from core activities
+3773	Operating profit
+3774	Profit from sale of fixed assets and other one-off income
+3775	Profit from sale of fixed assets and other one-off income — {#} years ago
+3776	Profit from sale of fixed assets and other one-off income — year before last
+3777	Profit from sale of fixed assets and other one-off income — last year
+3778	Profit from sale of fixed assets and other one-off income — previous year
+3779	Profit from sale of property
+3780	Profit reflected in the statement of changes in equity
+3781	Profit after tax
+3782	Profitability
+3783	Profitability and stability
+3784	Profitability and stability — average score {#}
+3785	Profitability and stability (calculated from data by year)
+3786	Reduced area, ha
+3787	Reduced area, ha:
+3788	Receiving, drying and cleaning raw cotton: cotton fibre, linter, cotton seeds.
+3789	Criteria
+3790	Criteria:
+3791	Criteria: +{#} — Current contracts of {#} to {#} years with a fixed or minimum volume cover at least {#}% of revenue; the buyer is reliable (public procurement, a large retail chain, a processor, an export contract with prepayment or a letter of credit); the contracts have been performed without failures. +{#} — The same conditions, contract term — {#} years or longer.
+3792	Criteria: +{#} — A surety or guarantee agreement for the company's debt or a support letter has been signed, or within {#} years the owner has already contributed capital or provided loans in a difficult period; the supporting party's statements show that it is financially stronger than the company.
+3793	Criteria: +{#} — A loan or credit line for {#} years or longer from a development institution or under a state programme (RKF, EBRD, ADB, EFSD, agricultural financing programmes) has been signed, and after repayments in the first {#} months the available balance covers scheduled debt repayments in the following {#} months (months {#}–{#} after the balance sheet date).
+3794	Criteria: +{#} — The market value of land, buildings and equipment that are not pledged or seized, per an independent appraiser's report not older than {#} months, is at least equal to total financial debt at the balance sheet date.
+3795	No criteria met ({#})
+3796	Attach document:
+3797	Attach document: company documents
+3798	Attach documents:
+3799	Attach a scan of the minutes
+3800	Attach files
+3801	Attached documents
+3802	Attached documents do not change the calculation
+3803	Attached documents:
+3804	Attached to the minutes:
+3805	Attached:
+3806	The settings used for the assessment have been applied.
+3807	Apply
+3808	The seasonal debt rule applies.
+3809	Applies only if the circumstance is named, it is confirmed that it is not reflected in the scorecard, and a justification with documents of at least {#} characters is recorded.
+3810	applies: average debt over {#} quarters, deduction of {#}% of confirmed liquid inventories
+3811	Example:
+3812	Example: to Russia — {#} mln som, to Kazakhstan — {#} mln som → {#} mln som.
+3813	Example: annual revenue {#} mln som, planned {#} mln som → {#}.
+3814	Example: a new cheese line at full capacity — {#} mln som per year.
+3815	Example: a changeover was planned for {#} h but lasted {#} h — {#} h go here.
+3816	Example: planned revenue {#} mln som, planned EBITDA {#} mln som → {#}.
+3817	Example: apples were sold at {#}, {#} and {#} som/kg → {#} som/t.
+3818	Training examples
+3819	Examples: a new law or EAEU decision that will hit the subsector from next year; departure of a competitor's key technologist and the transfer of their customers; a large investment project completed after the reporting date; an unusual transaction structure.
+3820	Note
+3821	Note “{Q}”
+3822	Note “{Q}”; cash flow statement (adjustments); breakdown of cost of sales
+3823	Note “{Q}”; breakdown of other income
+3824	Only independent sources are accepted
+3825	Acquisition of fixed assets (from the cash flow statement)
+3826	equivalent to default
+3827	Equivalent to default
+3828	The best category whose conditions are all met is assigned.
+3829	Assigned
+3830	Reason
+3831	Reason (per lender's letter)
+3832	Reason for withdrawal
+3833	Reason for the decision (at least
+3834	reason:
+3835	A problem case: forced restructuring, no audit, short series, undisclosed liabilities.
+3836	The owner's problems pass to the company: the owner's money and attention go to rescuing their other businesses, banks and customers lose trust, the company's property may be seized because of the owner's cases.
+3837	Failed
+3838	{#} integrity tests failed — not better than B ({#})
+3839	{#} integrity test(s) failed — not better than Caa ({#})
+3840	Integrity tests failed
+3841	Only “{Q}” counts as a failure.
+3842	check
+3843	Check ({#}.A):
+3844	Check ({#}.A): beneficial owners disclosed and confirmed — yes; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — yes; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes.
+3845	Check ({#}.A): beneficial owners disclosed and confirmed — yes; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — no; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes.
+3846	Check ({#}.A): beneficial owners disclosed and confirmed — no; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — no; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes.
+3847	second analyst review
+3848	Second analyst review
+3849	Second analyst review (
+3850	The second analyst review and the committee decision are recorded in the section
+3851	Second analyst review, committee minutes, withdrawal
+3852	The check is performed when debt and interest are entered.
+3853	Review recorded:
+3854	The review is filled in correctly.
+3855	Review and committee decision
+3856	AML/CFT and sanctions screening carried out on {#}.{#}: no matches on the FIS, UN SC, OFAC, EU and UK lists; cash revenue — {#}% (dairy products are partly sold through markets), no transactions with high-risk countries.
+3857	checks: scorecard examples (revenue {#} mln som → {#}; orchard example {#}.{#}; overdue {#} days → {#}; payables {#}% → {#}), boundary rule, scale, stop factors, seasonal debt, rating committee rules and review deadlines, reference results of the training examples calculated by the Python engine.
+3858	Check the market rate.
+3859	Check the rate or set your own subsector rate.
+3860	Verified using extracts from the register of legal entities (Ministry of Justice of the KR) at the beginning and end of the {#}-year period, information on encumbrances of shares and court databases.
+3861	Reviewer (full name)
+3862	The reviewer is the same
+3863	The reviewer is the same as the analyst who prepared the assessment: the review is carried out by another employee.
+3864	forecast
+3865	Forecast
+3866	outlook “{Q}”: no later than
+3867	Forecast {#} months
+3868	forecast {#}–{#} and forecast rating
+3869	forecast {#}–{#} and forecast rating.
+3870	Forecast of the model score by scenario
+3871	Forecast & stress
+3872	Forecast and stress scenarios
+3873	National Bank inflation forecast for the next year
+3874	Committee outlook
+3875	rating outlook
+3876	Rating outlook
+3877	Rating outlook:
+3878	The forecast is built under the methodology rules, not the analyst's opinion: revenue growth not more than inflation + {#} p.p., margin not above the {#}-year average, new capacity — from the month of commissioning and not more than {#}% of design revenue, debt — only under signed agreements.
+3879	Forecast:
+3880	Forecast ({#}–{#} on forecast)
+3881	Forecast / stress
+3882	Forecast rating
+3883	Forecast rating ({#}–{#} on the base case)
+3884	forecast rating higher than current by
+3885	forecast rating higher than current by {#} notch(es), stress rating lower by {#} notch(es)
+3886	forecast rating higher than current by {#} notch(es), stress rating lower by {#} notch(es).
+3887	forecast rating higher than current by {#} notch(es), stress rating lower by not more than {#} notch(es).
+3888	forecast rating lower than current by
+3889	forecast rating lower than current by {#} notch(es)
+3890	forecast rating lower than current by {#} notch(es).
+3891	The forecast rating kgA is the same as the current one (EBITDA in {#} months — {#} mln som).
+3892	The forecast rating kgBBB is the same as the current one (EBITDA in {#} months — {#} mln som).
+3893	The forecast rating kgBBB+ is higher than the current one by {#} notch (EBITDA in {#} months — {#} mln som).
+3894	The forecast rating kgBBB+ is the same as the current one (EBITDA in {#} months — {#} mln som).
+3895	The forecast rating kgCCC is lower than the current one by {#} notch (EBITDA in {#} months — {#} mln som).
+3896	The program takes no more than the {#}-year average margin: the forecast cannot be more profitable than the company has been on average.
+3897	A vaccination, apiary treatment or phytosanitary protection programme with {#}% coverage, confirmed by the veterinary or plant protection service
+3898	veterinary or phytosanitary protection programme ({#}% coverage)
+3899	veterinary or phytosanitary protection programme with {#}% coverage

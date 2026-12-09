@@ -1,0 +1,188 @@
+1919	Share of fresh fruit in raw materials
+1920	Share of fertilisers and seeds imported from one country
+1921	Export share of revenue
+1922	Share of this type of activity in external revenue (excluding intra-group sales), %.
+1923	Additional revenue = harvest growth × price × {#} (half — in case of crop failure and falling prices).
+1924	Additional non-working days
+1925	Add to the current one
+1926	Tolerance:
+1927	Tolerance: discrepancy up to {#}% of assets.
+1928	Tolerance: discrepancy up to {#}%.
+1929	Tolerance: the methodology sets no numerical tolerance.
+1930	{#}–{#} failed tests are acceptable;
+1931	Acceptable:
+1932	Base case assumptions:
+1933	Base case assumptions: no business plan — revenue without growth; primary production base — average revenue for {#} yrs in last-year prices; margin {#}%; new loans {#} mln som, repayments {#} mln som; rate {#}%; tax {#}%; capex {#} mln som.
+1934	Base case assumptions: revenue growth {#}% (business plan {#}%, limit — inflation + {#} p.p. = {#}%); primary production base — average revenue for {#} yrs in last-year prices; margin {#}%; new loans {#} mln som, repayments {#} mln som; rate {#}%; tax {#}%; capex {#} mln som.
+1935	Base case assumptions: revenue growth {#}% (business plan {#}%, limit — inflation + {#} p.p. = {#}%); primary production base — average revenue for {#} yrs in last-year prices; orchard harvest growth +{#} mln som; margin {#}%; new loans {#} mln som, repayments {#} mln som; rate {#}%; tax {#}%; capex {#} mln som.
+1936	Base case assumptions: revenue growth {#}% (business plan {#}%, limit — inflation + {#} p.p. = {#}%); margin {#}%; new loans {#} mln som, repayments {#} mln som; rate {#}%; tax {#}%; capex {#} mln som.
+1937	Available after a recorded review without comments.
+1938	Available balance of the credit line
+1939	income — plus, expense — minus
+1940	Income (loss) from revaluation of livestock and crops
+1941	Income from disposal of fixed assets
+1942	Sales income
+1943	Income that does not recur every year: sale of machinery, buildings, land, write-off of debts owed to the company.
+1944	Other currency
+1945	Another analyst checks the entered values against the source documents and verifies that the calculation follows the current rules.
+1946	Customs declarations showing a change of supplier; production log
+1948	Euro (EUR)
+1949	units
+1950	units/year
+1951	Unit of measurement
+1952	Unit of measurement: the program will convert it to the scale unit
+1953	Units — the same as for market volume.
+1954	If {#}% or more, the program assumes the state will support the company in hard times, and the final rating is RAISED by {#} notch (improves).
+1955	If the analyst entered an industry rate with a source in the company profile, that rate is used.
+1956	If the carrying amount is higher, the difference is excluded from equity (subsection {#}.{#}).
+1957	If more than half of the subfactor weight has no data, the subfactor is not better than {#} (B).
+1958	If more than {#}%, the export indicator is lowered by one category, but not below Ba.
+1959	If the statements show the tax amount, enter it: it will replace the calculation.
+1960	If the plan has no EBITDA, it can be built like this: operating profit (revenue − cost of sales − selling and administrative expenses) + depreciation.
+1961	If there is no FX debt, FX revenue or imports (fields empty or {#}), the scenario changes nothing.
+1962	If you enter an amount, the percentage is calculated automatically: amount / external purchases (requirement minus own raw material).
+1963	If you enter an amount, the percentage is calculated automatically: amount / total irrigated area.
+1964	If you enter an amount, the percentage is calculated automatically: amount / all loans received.
+1965	If you enter an amount, the percentage is calculated automatically: amount / revenue in the statements.
+1966	If you enter an amount, the percentage is calculated automatically: amount / business-plan revenue.
+1967	If you enter an amount, the percentage is calculated automatically: amount / last year's revenue (growth).
+1968	If you enter an amount, the percentage is calculated automatically: amount / last year's revenue.
+1969	If you enter an amount, the percentage is calculated automatically: amount / crops and horticulture revenue.
+1970	If you enter an amount, the percentage is calculated automatically: amount / fisheries revenue.
+1971	If you enter an amount, the percentage is calculated automatically: amount / revenue of the same year.
+1972	If you enter an amount, the percentage is calculated automatically: amount / annual raw material requirement.
+1973	If you enter an amount, the percentage is calculated automatically: amount / critical load.
+1974	If you enter an amount, the percentage is calculated automatically: amount / market volume.
+1975	If you enter an amount, the percentage is calculated automatically: amount / value of biological assets.
+1976	If you enter an amount, the percentage is calculated automatically: amount / value of all season inputs.
+1977	If you enter an amount, the percentage is calculated automatically: amount / value of season fertilisers and seeds.
+1978	If you enter an amount, the percentage is calculated automatically: amount / total revenue by type of activity.
+1979	If all debt is fixed-rate (field empty or {#}), the scenario changes nothing.
+1980	If the owner does not repay the debt, the company will lose these assets.
+1981	If there is no ready-made share: share = company volume / market volume × {#}
+1982	If there is no debt, enter {#}.
+1983	If the shares are confirmed by a non-independent source (National Statistical Committee, ministry, association, customs statistics, industry study), both indicators {#} are treated as “{Q}”.
+1984	If it is revoked, the revenue will be lost.
+1985	If data for {#} years are available — the {#}-year average share.
+1986	If you have your own schedule-based calculation, enter it: it will replace the calculation.
+1987	If only interim statements are available, revenue and EBITDA are annualised (quarter × {#}, half-year × {#}, {#} months × {#}/{#}), and the program additionally shows a reference scenario −{#}%.
+1988	If a decrease is expected — with a minus (−{#}).
+1989	If inventories are confirmed only at the balance sheet date, leave the quarterly ones empty.
+1990	If at least one debt field is filled in, the other empty ones are treated as zero.
+1991	If the indicators of a subfactor are confirmed by one set of documents, they share one “{Q}” field.
+1992	If the source gives a ready-made share, enter it: it will replace the calculation.
+1993	If each line gives {#}% or more, score {#} is weighted by shares; otherwise the variant of the larger line applies.
+1994	If quarterly balances are confirmed, the average debt for the year is used, and {#}% of insured exchange-traded inventories is deducted from debt.
+1995	If the key raw material is imported, it is included both here and in the field above — this is not double counting: the fields serve different scenarios.
+1996	If the company pays less than
+1997	If the company pays less than {#}% of the NBKR key rate or pays no interest while having debt, interest for {#}–{#} and the forecast is calculated at this rate.
+1998	If the company pays less than half of the key rate (concessional loan, no interest accrued), interest for {#}–{#} is calculated at the market rate so that the concession does not improve the rating; actual coverage is shown for reference.
+1999	If there is short-term debt but the field is empty, the program will warn you.
+2000	If each line accounts for {#}% or more, subfactor {#} is weighted by shares.
+2001	If no type of activity gives {#}% of revenue, and two or more give {#}% or more each, select “{Q}” and enter the revenue shares.
+2002	If nothing has been decided — {#}; the program will still use the average payouts to owners over {#} years if they are larger.
+2003	If there is no new capacity — do not tick, the two fields below will not appear.
+2004	If it is already taken into account, the adjustment would be double counting.
+2005	If the statements are in another currency, enter the NBKR rates: period amounts are converted at the average rate, balances at the balance sheet date — at the rate on that date.
+2006	If a plan actually exists, liquidity ({#}) and crisis liquidity will look better than they are.
+2007	If the field is empty, the subsector rate from “{Q}” is used ({#}% per methodology).
+2008	If empty — the last full financial year.
+2009	If fresh fruit gives more than {#}% of raw materials, the raw material stock indicator ({#}.B) does not apply: perishable raw materials are processed during the season.
+2010	if seasonal types of activity give {#}% of revenue or more
+2011	if seasonal types of activity give {#}% of revenue or more — applies
+2012	If there is an amount, the program takes it first.
+2013	If this amount exceeds {#}% of total liabilities, the final rating is lowered (adjustment “{Q}”).
+2014	If the current calculation is not saved, the program will first offer to save it.
+2015	If the company has several loans and credit lines (some concessional, some at the bank rate), each is entered as a row in the profile table: amount (outstanding debt at the balance sheet date) and rate; concessional ones are ticked.
+2016	If the company has no debt, enter {#} in the “{Q}” field.
+2017	If prices were restricted, the mill cannot fully pass the wheat price increase on to customers.
+2018	If exports exceed {#}% of revenue — the share in Kyrgyzstan's exports for the HS code.
+2019	If there are no exports (field empty or {#}), the scenario changes nothing.
+2020	If the same restriction is ticked in {#} (“{Q}”), it has already lowered {#}, and the adjustment stays at −{#} so that one event is not counted twice.
+2021	yes
+2022	All three statements are available: balance sheet, income statement, cash flow statement — for the full period.
+2023	There is a document of a governing body — a borrowing policy or a decision — with a numerical debt limit: for example, Debt/EBITDA not more than {#}× or debt not more than {#}% of assets.
+2024	There are comments
+2025	there are comments —
+2026	there are comments — the assessment is returned to the analyst for revision.
+2027	There are consolidated group statements
+2028	There is control over the director: large loans, pledges and transactions are approved by the participants, or there is an internal auditor or a Board of Directors with a written opinion
+2029	Is there overdue right now, at the assessment date, days.
+2030	There is independent control: a board of directors with an independent member or an internal audit function with a written report
+2031	There are unapplied changes — click “{Q}”.
+2032	there is an appraiser's report
+2033	There is a signed contract (or framework agreement) with a backup supplier from another country or another producer, or in the last {#} years the company has already replaced a supplier without stopping production.
+2034	There is a rule on what part of profit may be paid out as dividends
+2035	There is a rule on what part of profit may be paid out as dividends (upper limit)
+2036	There is a rule on what part of profit the participants may withdraw
+2037	There is a rule on what part of profit the participants may withdraw (upper limit)
+2038	There is a backup supplier with a signed contract, or in {#} years the supplier was already changed without stopping production
+2039	There is a lender's letter / emergency documents
+2040	another document: title, No., date
+2041	has not yet ended at the assessment date
+2042	Awaiting the committee meeting
+2043	Live and chilled whole fish without packaging
+2044	Live cattle and poultry; for poultry farms — feed
+2045	Live cattle and poultry; for poultry farms — feed; raw material stock ({#}.B) is not assessed
+2046	Livestock farm “{Q}”
+2047	Livestock farm “{Q}”.
+2048	Livestock farms without industrial processing: cattle, sheep, horse, yak and pig breeding, pedigree breeding; sale of raw milk, live animals, wool.
+2049	no
+2050	Log
+2051	Milk intake log, contracts with suppliers for {#}–{#}
+2052	Equipment downtime log (date, cause, duration)
+2053	Feed log {#}
+2054	for
+2055	For
+2056	over {#} years
+2057	Within {#} years there are final decisions on violations of currency, customs or AML/CFT legislation
+2058	Within {#} years the company was penalised for violating currency, customs or AML/CFT rules — countering the financing of criminal activity and the legalisation (laundering) of criminal proceeds (KR Law of {#} August {#} No. {#} as amended on {#} January {#}).
+2059	Within {#} years bankruptcy, rehabilitation or liquidation was initiated against the company because it could not pay.
+2060	Within {#} years bankruptcy, rehabilitation or liquidation proceedings were initiated due to insolvency
+2061	Within {#} years a sentence or court decision for legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity has entered into force
+2062	Within {#} years a sentence or court decision for legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity has entered into force (company, beneficial owner, manager)
+2063	Within {#} years debt was recovered under a court decision
+2064	Within {#} years the company's debt was recovered through the court (there is a court decision on recovery).
+2065	Within {#} years a lender wrote off the company's debt
+2066	for its reporting period
+2067	For which reporting year is the new assessment made?
+2068	For the company's reporting period the program itself took the rate
+2069	In the last {#} years there was a product recall, poisoning, suspension of operations for sanitary violations or a public scandal, and the consequences continue at the assessment date: a large retail chain, customer or market has not returned
+2070	In the last {#} years there was a product recall, poisoning, suspension of operations for sanitary violations or a public scandal, and the consequences continue at the assessment date: a large retail chain, customer or market has not returned → −{#}.
+2071	In the last {#} years a sentence or court decision for laundering criminal proceeds or financing criminal (including terrorist) activity has entered into force against the company, its beneficial owner or manager.
+2072	In how many years the company will repay its debts from operating profit.
+2073	for the next reporting year:
+2074	Key person dependence
+2075	Dependence on individual customers and markets: how much revenue is lost if the main customer leaves or a region closes.
+2076	Depends on the fields
+2077	procurement and processing
+2078	Procurement and processing
+2079	Records loaded:
+2080	Load the bulletin file from the NBKR website: the program itself will find the rate on new loans in som for the company's industry for its reporting period.
+2081	Load the ZIP saved by the program without unpacking and repacking it.
+2082	The bulletin can also be loaded directly in the company profile (block “{Q}”).
+2083	Load NBKR bulletin
+2084	Load NBKR bulletin (.xls, .xlsx)
+2085	Load another bulletin
+2086	Load a completed questionnaire (Excel)
+2087	Load settings
+2088	Load a new bulletin
+2089	Load JSON / ZIP
+2090	are set incorrectly — methodology thresholds are used.
+2091	Tax liabilities
+2092	Payables to employees
+2093	Payables to suppliers and contractors
+2094	Payables to the Social Fund
+2095	Social Fund contributions payable
+2096	Taxes payable
+2097	Wages payable
+2098	Payables to suppliers and contractors
+2099	Interest-free loans issued to owners during the year.
+2100	Loans issued to related parties
+2101	Loans from other organisations
+2102	Loans and advances issued to related parties
+2103	Non-bank loans with a term of more than {#} months: from owners, other companies, state and international funds, bonds.
+2104	Loans with a term of up to {#} months
+2105	Loans to participants
+2106	Loans from founders
+2107	loans, advances, receivables and guarantees for related parties ({#}.B); transactions at non-market prices and pledges for owners (adjustment “{Q}”); if that adjustment has already given a downgrade, this one does not apply

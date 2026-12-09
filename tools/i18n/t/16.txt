@@ -1,0 +1,252 @@
+4156	backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes
+4157	backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — yes; insurance of crops, livestock or biological assets from {#}% of value — no; storage with temperature and humidity control for {#}+ months of consumption — yes
+4158	backup power from {#}% of critical load — no; guaranteed water source — yes; property insurance — no; insurance of crops, livestock or biological assets from {#}% of value — no; veterinary or phytosanitary protection programme ({#}% coverage) — yes
+4159	Backup power covers {#}% of the critical load; suppliers have no livestock insurance.
+4160	Backup power, % of critical load
+4161	Result
+4162	result not saved.
+4163	Program result
+4164	Calculation result
+4165	Result saved to the archive
+4166	Result saved to the archive:
+4167	The result is already in the archive — change the status or comment
+4168	Summary and analyst's opinion
+4169	Rating withdrawn
+4170	Rating action
+4171	rating actions
+4172	Rating actions
+4173	Rating committee
+4174	No rating actions yet: they appear after committee decisions.
+4175	Do not include repairs that are expensed.
+4176	Reputational events
+4177	restructurings
+4178	Loan restructurings over {#} years
+4179	Restructurings:
+4180	Restructuring of type {#} within {#} months — not better than {#} (no separate adjustment)
+4181	restructuring equivalent to default (No.
+4182	restructuring equivalent to default (No.{#})
+4183	inputs from the largest supplier
+4184	Inputs from the largest supplier
+4185	Inputs from the largest supplier, som.
+4186	Season inputs purchased or contracted {#} days before the season starts
+4187	inputs purchased or contracted {#} days before the season starts
+4188	Inputs purchased or contracted {#} days before the season starts
+4189	Inputs purchased or contracted {#} days before the season starts, som.
+4190	Decision
+4191	The decision has entered into force.
+4192	Decision recorded:
+4193	Decision or recommendation of the NBKR or the Government; state of emergency
+4194	Decision or recommendation of the NBKR or the Government; state of emergency; no overdue of more than {#} days after it
+4195	Committee decision
+4196	Committee decision — minutes No.
+4197	The committee decision differs from the program's rating by
+4198	Committee decision, minutes No.
+4199	NBKR/Government decision or state of emergency, documents available
+4200	Decision not recorded.
+4201	No decision taken:
+4202	Rating committee decision
+4203	General meeting decisions; note “{Q}”
+4204	Decisions and negotiations with banks and the main customers are concentrated in one person; there is no deputy with authority (power of attorney, order) and no succession plan
+4205	Decisions and negotiations with banks and the main customers are concentrated in one person; there is no deputy with authority (power of attorney, order) and no succession plan → −{#}.
+4206	Money laundering and sanctions risk.
+4207	Risks that can stop production: diseases, drought, sanitary bans, power and water outages.
+4208	Role
+4209	Role of the analyst.
+4210	Russian rouble (RUB)
+4211	revenue growth
+4212	revenue growth {#}% (business plan {#}%, limit — inflation + {#} p.p. = {#}%)
+4213	Business-plan revenue growth
+4214	Rising raw milk purchase price
+4215	Rising raw milk purchase price; d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som
+4216	Rising raw milk purchase price; d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som · Crops and horticulture:
+4217	Interest rate rise of {#} p.p.
+4218	Rising grain and meal prices
+4219	Rising grain and meal prices; d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som · Primary production (livestock):
+4220	Rising oilseed prices
+4221	Rising wheat prices (for example, when neighbouring countries restrict exports)
+4222	Rising wheat prices (for example, when neighbouring countries restrict exports); d_v {#}%, r {#}%, t {#}, v_s {#}; raw materials {#} mln som
+4223	Russian
+4224	Fish
+4225	raw fish
+4226	Fish grown and processed by the company itself is not counted twice.
+4227	Fish;
+4228	Fisheries
+4229	Fisheries: farming
+4230	Fisheries: processing
+4231	Fisheries: per methodology the margin is group III, with fish processing from {#}% of revenue — group II; if margin thresholds are changed here, they apply in both cases.
+4232	Markets:
+4233	Market — the national KR market for the commodity products of the key segment.
+4234	Market — the national Kyrgyz market for the commodity products of the segment giving the largest gross profit.
+4235	Market and competitors, product range, largest customers and sales markets, exports, changes in recent years.
+4236	The milk processing market in the KR is growing along with household incomes and exports to Kazakhstan and Russia.
+4237	Market, products and sales
+4238	Market position
+4239	market rate — a number from {#} to {#}%
+4240	Industry market rate
+4241	Industry market rate of {#}% is outside the allowed range {#}–{#}% — using {#}% (the general rate from “{Q}”).
+4242	The industry market rate is entered without a source — not used; using
+4243	The industry market rate is entered without a source — not used; using {#}% (the general rate from “{Q}”).
+4244	Market rate for interest recalculation
+4245	The market rate for interest recalculation of {#}% (the general rate from “{Q}”) is below the NBKR key rate of {#}%: banks usually lend above the key rate, the rate probably includes concessional programmes.
+4246	The market rate for interest recalculation of {#}% (weighted average rate on the company's loans) is below the NBKR key rate of {#}%: banks usually lend above the key rate, the rate probably includes concessional programmes.
+4247	Market rate for interest recalculation and the forecast:
+4248	Market rate for the subsector: interest recalculation ({#}–{#})
+4249	Market rate for subsectors without their own rate, % (methodology:
+4250	Market rate below the key rate → warning about concessional programmes
+4251	Market rate on som loans for the company's industry
+4252	Subsector market rate
+4253	Market rate: interest recalculation ({#}–{#})
+4254	The market value of land, buildings and equipment that are not pledged or seized, per an independent appraiser's report not older than {#} months, is at least equal to total financial debt at the balance sheet date
+4255	The market value of land, buildings and equipment that are not pledged or seized, per an independent appraiser's report not older than {#} months, is at least equal to total financial debt at the balance sheet date → +{#}.
+4256	Market value net of wear
+4257	Series
+4258	Series of {#} years; the largest annual margin decline {#} p.p. with an average margin of {#}% → MMD
+4259	Series of {#} years; the largest annual margin decline {#} p.p. with an average margin of {#}% → MMD
+4260	Series of {#} years — not better than A ({#})
+4261	Series of {#} years — not better than Baa ({#}); incomplete calculation
+4262	Series of {#} years → not better than A ({#}); of {#} years → not better than Baa ({#}); one year → the subfactor is not calculated
+4263	Margin series of one year — the subfactor is not calculated
+4264	with filled-in data.
+4265	With the analyst's individual adjustment
+4266	with quorum and voting →
+4267	Qualified
+4268	qualified (or unqualified)
+4269	Qualified → not better than Ba; adverse or disclaimer → Caa
+4270	Orchards are added from the blocks table (block {#}): in full bearing intensive × {#}, others × {#}, in other phases × {#}.
+4271	Orchards and grain “{Q}”
+4272	Orchards and grain “{Q}”.
+4273	Orchards, berries, vineyards, nut trees — in % of the line's revenue.
+4274	Orchards: fruit trees, land, water
+4275	Website of the National Bank of the KR: inflation review, monetary policy statement
+4276	The attached file itself does not affect the score — it is needed for verification, but an entry in the field is mandatory.
+4277	The document file itself is attached with the paperclip; the file does not affect the calculation — the source entry does.
+4278	The longest overdue in {#} years, days.
+4279	The longest payment overdue in the last {#} months on loans from banks, microfinance and leasing companies, days — per the bureau report.
+4280	Self-check
+4281	The most severe stress is C{#} (milk shortage and price rise):
+4282	US, EU or UK sanctions — result not above B{#}
+4283	US, EU or UK sanctions — final rating not above B{#}
+4284	US, EU or UK sanctions → result not above B{#}; criminal case on legalisation (laundering) of criminal proceeds or financing of criminal activity → −{#}
+4285	US, EU, UK sanctions
+4286	Sugar (including pulp and molasses)
+4287	Sugar (including pulp and molasses);
+4288	Granulated sugar in {#}–{#} kg bags, raw sugar, beet pulp, molasses
+4289	Granulated and refined sugar in consumer packaging up to {#} kg, icing sugar, sugar with additives
+4290	Raw sugar processed off-season
+4291	Raw sugar processed off-season: t × {#}.
+4292	Sugar beet processed over {#} months
+4293	Sugar beet processed over {#} months.
+4294	Sugar beet; for raw sugar processing — raw sugar
+4295	Sugar beet; for raw sugar processing — raw sugar; raw material stock ({#}.B) is not assessed
+4296	Sugar production
+4297	Sugar production: import risk management
+4298	Reset saved data and reload
+4299	Sales diversification
+4300	fresh raw material
+4301	Fresh fruit and nuts in shell input over {#} months
+4302	Fresh fruit and nuts in shell input, t per year
+4303	Fresh fruit and nuts in shell input, t per year:
+4304	Fresh fruit and nuts in shell sent for processing.
+4305	Fresh fruit, nuts in shell
+4306	reconciling the calculation…
+4307	Reconciliation with Python
+4308	Reconciling with Python…
+4309	Collapse all
+4310	Collapse menu
+4311	Light theme
+4312	Certificates and extracts on state registration of rights (state agency “{Q}”); lease agreements; court documents
+4313	Pork
+4314	Pork;
+4315	Pigs (all groups)
+4316	Pigs (all groups) — {#};
+4317	Unencumbered assets
+4318	Consolidated statements of the whole group, with intra-group sales and debts eliminated.
+4319	own or group
+4320	Own schedule — enter the number of working days
+4321	An own laboratory testing incoming raw materials and outgoing products, or a contract with an accredited laboratory. +{#} point to {#}.A.
+4322	Subsector's own market rate, %
+4323	Subsector's own market rate, % — currently common for all subsectors
+4324	The subsector's own rate takes precedence over the bulletin
+4325	The subsector's own rate takes precedence over the NBKR bulletin.
+4326	Related companies of one owner count as one participant.
+4327	Related companies, one retail chain and all public customers count as one customer.
+4328	Related companies, one retail chain and all public customers count as one customer.
+4329	related parties
+4330	Related parties are owners and their close relatives, managers, companies under common control (parent, subsidiaries, “{Q}”), and companies in which owners or managers have a share or influence (IAS {#} “{Q}”).
+4331	Related parties are participants and their close relatives, the director, companies under common control (parent, subsidiaries, “{Q}”), and companies in which participants or the director have a share or influence (IAS {#} “{Q}”).
+4332	Shifts the result by the selected number of notches after the other adjustments.
+4333	Related-party transactions at non-market prices over {#}% of assets in {#} years → −{#}.
+4334	Related-party transactions at non-market prices over {#} years
+4335	Cost of sales, som
+4336	Segment reporting (note {#} to the IFRS consolidated statements)
+4337	Segment reporting for {#}
+4338	Segments
+4339	segments {#}
+4340	Segments by commodity group (last year)
+4341	today
+4342	The seasonal shutdown and holidays are already deducted; the program will deduct repairs and additional non-working days itself.
+4343	Seasonality: revenue share of the largest quarter
+4344	Seasonal debt
+4345	Seasonal debt and liquid inventories
+4346	Seasonal debt less inventories:
+4347	Now
+4348	Now applies
+4349	Committee secretary
+4350	agriculture
+4351	Agriculture
+4352	agriculture (default)
+4353	Farm machinery
+4354	colonies
+4355	Seeds and planting material
+4356	Seeds and planting material;
+4357	seeds, fertilisers, crop protection, fuel
+4358	Seeds, fertilisers, crop protection products, fuel — % of the season requirement.
+4359	Sep
+4360	September
+4361	September
+4362	Separators and pasteurisers
+4363	the server responded
+4364	“{Q}” certificate, organic or other industry certification
+4365	“{Q}” certificate, organic or other industry certification ({#} point);
+4366	FSSC {#} certificate No. {#}; HACCP audit {#}; EAEU register; “{Q}” certificate; contract with a laboratory
+4367	GlobalG.A.P. certificate; EAEU exporters register; contract with an accredited laboratory
+4368	Certificates, reports, quarterly statements, policies, fixed asset register
+4369	Certificates, exporters register, quarterly statements, policies
+4370	Certified seeds (elite, first reproduction), certified planting material, fruit from cold storage sold off-season, calibrated packaged fruit and vegetables, dried fruit, frozen and processed vegetables and fruit, certified organic products
+4371	Certified material
+4372	certified planting material
+4373	certified planting material ({#}%)
+4374	Strengths
+4375	Strengths: stable profitability, moderate debt (debt / EBITDA {#}×, EBITDA / interest {#}×), a full set of certificates (FSSC {#}, HACCP, “{Q}”, EAEU export approval), audited IFRS statements without qualifications, own trademarks give {#}% of revenue.
+4376	A strong owner or group will help the company in hard times: provide money, guarantee to the bank, inject capital.
+4377	A hazard analysis and critical control points system under CU technical regulation {#}/{#}, implemented and confirmed by an external audit or a government inspection. +{#} point to {#}.A.
+4378	Safety system and permits, points {#}–{#}
+4379	HACCP system under CU TR {#}/{#}, confirmed by an external audit or inspection
+4380	HACCP system under CU TR {#}/{#}, confirmed by an external audit or inspection ({#} point);
+4381	systemic
+4382	Systemic
+4383	Download the latest bulletin from the NBKR website (Excel file) and load it here.
+4384	Archive with documents downloaded:
+4385	Report pack downloaded:
+4386	Dossier downloaded:
+4387	Download dossier (ZIP)
+4388	Download memo (HTML)
+4389	Download memo (PDF)
+4390	Download application questionnaire (Excel)
+4391	Download settings
+4392	Download report (HTML)
+4393	Download report (PDF)
+4394	Download the data and documents list (Word)
+4395	Download the document list (Word)
+4396	Download calculation (JSON)
+4397	Download with documents (ZIP)
+4398	Download breakdown templates (Excel)
+4399	Download JSON
+4400	How much revenue per year the new capacity will bring at full load — per the project or business plan.
+4401	How much more can be drawn on open credit lines: limit minus drawn amount.
+4402	How much key raw material the company needs per year, in physical units (tonnes, head, etc.).
+4403	How much the company earns from each som of revenue and how reliable these earnings are in a bad year.
+4404	How much the company spent over {#} years on new machinery, equipment and vehicles (including leases).
+4405	How many tyiyn of operating profit before depreciation the company earns from each som of revenue.
+4406	How many consecutive years the statements have been audited.
+4407	How many years have passed from the company's first loan to the assessment date.

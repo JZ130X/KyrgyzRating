@@ -1,10 +1,11 @@
 // Аналитическая записка: аналитик (докладчик) представляет комитету все данные компании.
 // Данные подставляются из введённого; текст аналитика пишется прямо в документе. Аналитик не член комитета и не голосует.
 import React, { useRef } from 'react';
+import { fbase } from './i18n.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { cfg, fieldVisible, fieldLocked, inputContext, parseNum, parseMonths, MONTH_SHORT, rawStr, rawBool } from './engine.js';
 import { LOGO_URL, BRAND_RU, BRAND_EN } from './brand.js';
-import { Icon, srcText } from './ui.jsx';
+import { Icon, srcText, PdfButton, Menu, MenuItem } from './ui.jsx';
 import { num, isN, download } from './format.js';
 import { mlnSom, subName } from './labels.js';
 
@@ -81,9 +82,9 @@ function DataGroups({ cards, form, ctx, lctx }) {
   const gs = cards.flatMap((c) => groupsOf(c, form, ctx, lctx));
   if (!gs.length) return <p className="memo-empty">Данные не введены.</p>;
   return gs.map((G, i) => (
-    <div key={i} className={'memo-block' + (G.rows.length + G.src.length > 10 ? ' flow' : '')}>
+    <div key={i} className={'memo-block' + (G.rows.length + G.src.length > 5 ? ' flow' : '')}>
       {G.g && <h3>{G.g.replace(/^\d\.\d\s*/, '')}</h3>}
-      <table className={'tbl memo-kv' + (G.rows.length + G.src.length > 10 ? ' tbl-flow' : '')}><tbody>
+      <table className={'tbl memo-kv' + (G.rows.length + G.src.length > 5 ? ' tbl-flow' : '')}><tbody>
         {G.rows.map(([l, v], k) => <tr key={k}><td>{l}</td><td>{v}</td></tr>)}
         {G.src.map((s, k) => <tr key={'s' + k} className="memo-src"><td>Источник</td><td>{s}</td></tr>)}
       </tbody></table>
@@ -219,9 +220,12 @@ export default function MemoView({ form, set, result }) {
       <div className="callout no-print report-help">
         <b>Аналитическая записка готовится аналитиком, который вводил данные.</b> Записка дополняет отчёт для комитета и не повторяет его: в записке — исходные данные компании, как их ввёл аналитик (с источниками), и мнение аналитика; в отчёте — расчёт программы. Данные программа подставляет сама; аналитик пишет пояснения и мнение прямо в документе — в полях под заголовками разделов. Аналитик представляет записку комитету как докладчик: <b>членом комитета не является и права голоса не имеет</b>. Текст сохраняется вместе с оценкой в архиве. Заполнено разделов: {filled} из {total}.
       </div>
-      <div className="no-print" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
-        <button className="btn primary" onClick={() => window.print()}><Icon name="printer" size={16} />Печать / PDF</button>
-        <button id="btn-memo-html" className="btn" onClick={() => download(`zapiska_${name}.html`, memoHtml(form, result, 'Аналитическая записка — ' + (str(form.company) || '')), 'text/html')}><Icon name="download" size={16} />Скачать записку (HTML)</button>
+      <div className="doc-actions no-print">
+        <button className="btn" onClick={() => window.print()} title="Отправить записку на принтер"><Icon name="printer" size={16} />Печать</button>
+        <PdfButton id="btn-memo-pdf" target={ref} file={`${fbase('zapiska', 'memo', str(form.company))}.pdf`} label="Скачать записку (PDF)" primary />
+        <Menu id="btn-memo-more" label="Другие форматы" icon="download">
+          <MenuItem id="btn-memo-html" icon="download" onClick={() => download(`${fbase('zapiska', 'memo', str(form.company))}.html`, memoHtml(form, result, 'Аналитическая записка — ' + (str(form.company) || '')), 'text/html')} hint="открывается в браузере, можно переслать">Записка (HTML)</MenuItem>
+        </Menu>
       </div>
       <div ref={ref}><MemoDoc form={form} result={result} onEdit={onEdit} /></div>
     </>

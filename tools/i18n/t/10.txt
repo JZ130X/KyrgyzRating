@@ -1,0 +1,286 @@
+2623	Loans and borrowings in dollars, euros, roubles and other currencies converted into som at the balance sheet date rate.
+2624	Loans and borrowings at the end of the quarter
+2625	Loans and borrowings at the beginning of the year
+2626	Loans and borrowings to be repaid within {#} months, including the part of long-term loans due within the next year.
+2627	The company's loans and credit lines
+2628	The company's loans and credit lines — weighted average rate
+2629	loans of at least {#}% of current debt
+2630	Floating-rate loans (linked to the NBKR policy rate, etc.) and loans where the bank may contractually revise the rate in the next {#} months.
+2631	Do not include loans with a rate fixed for the whole term.
+2632	loans repaid without overdue over {#} days
+2633	Loans repaid without overdue over {#} days
+2634	Loans repaid without overdue over {#} days, som.
+2635	Crisis liquidity
+2636	Critical load
+2637	Critical load (without which production would stop)
+2638	critical level
+2639	of critical load
+2640	The largest export country closes its market: export revenue there falls by half, EBITDA loses this revenue minus variable costs.
+2641	The largest external supplier — {#}% of purchases.
+2642	The largest sales market — Bishkek ({#}%).
+2643	A large milk processor with a full data set and an audit.
+2644	Who enters the data and is responsible for checking them.
+2645	Who the company is, key figures, strengths and weaknesses, your opinion on creditworthiness and on what matters for the decision.
+2646	Processed by (full name)
+2647	Who confirms the shares
+2648	Who audited the statements.
+2649	Rate at the end of the period
+2650	NBKR rate at the balance sheet date, som per currency unit
+2651	Do not include exchange differences and bank fees.
+2652	Peasant farm “{Q}”
+2653	Peasant farm “{Q}” — kgBBB.
+2654	Peasant farm “{Q}” — kgCCC+.
+2655	Peasant farm “{Q}” ·
+2656	Kyrgyz Rating
+2657	Kyrgyz Stock Exchange, media or company website
+2658	l
+2659	l of oil
+2660	l of milk
+2662	years
+2663	years ·
+2664	Years of audit
+2665	Consecutive years of audit
+2666	Years with negative EBITDA out of the last {#}:
+2667	The market leader enters share No.{#}, others — the leader's share.
+2668	Lease liabilities
+2669	Liquidity: coverage of {#}-month needs — {#}×; if sales fail the company will depend on bank credit lines.
+2670	Qualitative adjustments limit
+2671	Judgemental adjustments limit
+2672	Pasta line
+2673	UHT filling line
+2674	Sheet “
+2675	Licensed audit firm
+2676	false
+2677	Horses
+2678	Horses — {#};
+2679	The best category whose conditions are all met
+2680	Best point ({#})
+2681	The best categories {#} are available only with full IFRS.
+2682	Best block:
+2683	Agricultural producer tax relief or another basis confirmed by tax returns or a tax authority letter.
+2684	Concessional
+2685	Concessional loans in the company's weighted average loan rate (methodology: at their own rate)
+2686	Concessional loans go at their own rate by default; in “{Q}” they can be counted at the market rate.
+2687	Tick a concessional loan (state and donor programmes, interest rate subsidies).
+2688	any licensed
+2689	Any change in the data changes the report immediately.
+2690	any
+2691	Any record can be opened, its report printed or a new assessment started from it.
+2692	m²
+2693	May
+2694	May
+2695	May
+2696	Maximum annual revenue loss over {#} years from biological, sanitary and climate events
+2697	Maximum overdue in {#} years
+2698	Maximum overdue in {#} months
+2699	Maximum overdue in {#} months on bank, microfinance and leasing obligations
+2700	Maximum overdue in {#} months:
+2701	Maximum margin drop (MMD)
+2702	Maximum margin drop (MMD) = the largest annual decline in EBITDA margin in the series / average margin × {#}%
+2703	Maximum margin drop (MMD) = the largest annual decline in EBITDA margin in the series / average margin × {#}%\nHow sharply profitability can collapse in a bad year: the smaller the drops, the more stable the business.
+2704	Maximum EBITDA margin drop
+2706	Mar
+2707	Margin {#}:
+2708	Margin {#}: less than {#} years of data — the lowest taken = {#}%;
+2709	Margin {#}: {#}-year average = {#}%;
+2710	Margin = the smaller of the business-plan margin and the {#}-year average.
+2711	EBITDA margin
+2712	EBITDA margin ({#}-year average)
+2713	Business-plan EBITDA margin
+2714	EBITDA margin:
+2715	of EBITDA margin ({#})
+2716	March
+2717	Oilseeds and oil (including meal)
+2718	Oilseeds and oil (including meal);
+2719	Oils and fats
+2720	Oils and fats: import risk management
+2721	oilseeds
+2722	Oilseeds processed over {#} months
+2723	Oilseeds processed.
+2724	Oilseeds; for refining — crude oil
+2725	Scale: revenue
+2726	Scale: physical production volume
+2727	Machinery and equipment — including vehicles, farm machinery and leases; excluding land, buildings, plantations and construction in progress.
+2728	Machinery, equipment, vehicles and farm machinery, including leases.
+2729	May
+2730	MB
+2731	Honey in labelled consumer packaging; monofloral and organic honey with a certificate; bee packages and queens for sale; propolis and pollen in packaging
+2732	Bulk honey (barrels, flasks), raw wax
+2733	Between the points the score changes smoothly.
+2734	An international food safety system certificate valid at the assessment date (for farms and orchards — GlobalG.A.P.).
+2735	Mill “{Q}”
+2736	Mill “{Q}”.
+2737	Bühler mill ({#} sections)
+2738	less is better
+2739	Less is better.
+2740	Less than {#} year → {#} not better than {#}
+2741	Less than {#} characters — the adjustment is not applied.
+2742	less than {#} years of data — the lowest taken
+2743	lower score — higher rating
+2744	A lower notch number on the scale means a higher rating.
+2745	months
+2746	months to
+2747	A place for the analyst's professional judgement: a circumstance that changes the company's credit risk but is not measured by any subfactor, cap or adjustment of the scorecard.
+2748	The company's position in the market of its main segment.
+2749	Month of new capacity launch ({#}–{#})
+2750	months
+2751	months after the decision, and with outlook “{Q}” — no later than
+2752	months after the decision)
+2753	Months of seasonal shutdown
+2754	Months when the main equipment stands idle by schedule (off-season).
+2755	Methodology for the subsector
+2756	methodology:
+2757	Metric subfactors: indicators and thresholds
+2758	metric
+2759	A metric indicator gets the fixed score of its category:
+2760	Almond, pistachio (in shell)
+2761	Minus shutdown for planned repairs and maintenance
+2762	mln
+2763	mln in the reporting currency) excluded from revenue.
+2764	mln l
+2765	mln som
+2766	mln pcs
+2767	Opinion
+2768	The analyst's opinion is not part of the calculation — the analyst is responsible for the completeness and correctness of the data entered and for the source documents.
+2769	Analyst's opinion: the company's creditworthiness is high; the main risk is a sharp rise in the price or a shortage of raw milk (stress scenario C{#} reduces EBITDA to {#} mln som and the rating to kgBBB+).
+2770	Auditor's opinion for the last year
+2771	Perennial plantations ({#}.{#})
+2772	Perennial plantations (variant {#}.{#})
+2773	Perennial plantations (fixed assets)
+2774	Perennial plantations in equity
+2775	Perennial plantations: standards and phases
+2776	You can also enter revenue amounts — the shares will be calculated automatically.
+2777	You can enter the planned revenue amount — the percentage will be calculated automatically.
+2778	You can enter the amount of variable costs — the percentage will be calculated automatically.
+2779	You can enter the next company.
+2780	Can the company's figures be trusted.
+2781	Optional: the program will calculate it from the operating schedule (working week, shifts, holidays, season, repairs) or take {#} h minus planned shutdowns.
+2782	can be filled from item
+2783	can be filled: liabilities + equity
+2784	Young orchard
+2785	Young orchards yield more every year.
+2786	Milk, fermented milk products, cheeses, butter
+2787	Dairy products
+2788	Dairy products — {#}% of revenue, gross profit {#} mln som · key
+2789	Dairy products;
+2790	Dairy
+2791	Dairy · statements for {#}
+2792	Dairy ({#}%), Crops and horticulture ({#}%), Compound feed ({#}%), Primary production (livestock) ({#}%)
+2793	Dairy ({#}%), Crops and horticulture ({#}%), Compound feed ({#}%), Primary production (livestock) ({#}%).
+2794	Dairy {#}%, Crops and horticulture {#}%, Compound feed {#}%, Primary production (livestock) {#}%
+2795	Dairy {#}%, Crops and horticulture {#}%, Compound feed {#}%, Primary production (livestock) {#}%.
+2796	Dairy {#}%;
+2797	Dairy:
+2798	Dairy plant “{Q}”
+2799	Dairy plant “{Q}”.
+2800	Dairy plant: lines
+2801	Monitoring
+2802	Monitoring:
+2803	capacity of backup sources (diesel generators, etc.)
+2804	Capacity of backup sources (diesel generators, etc.)
+2805	Capacity of backup sources (diesel generators, etc.), kW.
+2806	MMD {#}:
+2807	IFRS (full)
+2808	IFRS for SMEs
+2809	IFRS or IFRS for SMEs
+2810	Full IFRS
+2811	Flour in {#}–{#} kg bags, bran, grain waste
+2812	Flour and bakery products
+2813	Flour and bakery products — {#}% of revenue, gross profit {#} mln som · key
+2814	Flour and bakery products;
+2815	Flour, pasta
+2816	Flour, oil, meal, compound feed and other finished products are not counted.
+2817	Flour milling
+2818	Flour milling · statements for {#}
+2819	Flour milling:
+2820	Flour milling: seasonal debt, deduction of grain inventories, regulated prices.
+2821	Flour milling: import risk management
+2822	Meat processing
+2823	Meat raw material in slaughter weight over {#} months
+2824	Meat raw material in slaughter weight, t per year
+2825	Meat raw material in slaughter weight, t per year:
+2826	Poultry meat
+2827	Poultry meat;
+2828	Meat from own slaughter plus purchased meat sent for processing.
+2829	by
+2830	For {#} months new loans of {#} mln som and repayments of {#} mln som are planned, capital investments — {#} mln som (second packing line).
+2831	at {#}.{#}
+2832	There is no registered right to the main production facility (plant, farm, warehouse, orchard, greenhouse) or the land under it; the lease is not registered or expires in the next {#} months without an agreement on renewal; land of the Agricultural Land Redistribution Fund with a short lease term
+2833	There is no registered right to the main production facility (plant, farm, warehouse, orchard, greenhouse) or the land under it; the lease is not registered or expires in the next {#} months without an agreement on renewal; land of the Agricultural Land Redistribution Fund with a short lease term → −{#};
+2834	At the assessment date a quarantine, export ban or suspension of operations is in force — not better than Caa ({#})
+2835	At the assessment date a quarantine, export ban or suspension of operations by a regulator is in force
+2836	At the assessment date a quarantine, export ban or suspension of operations by a regulator is in force → not better than Caa ({#})
+2837	At the assessment date the company is prohibited from operating or exporting: quarantine, export ban, suspension by a regulator.
+2838	The amount for which the company provided guarantees or pledges for the debts of owners and group companies.
+2839	based on the record of
+2840	Under review
+2841	Under review — an event from the adjustments table or an AML/CFT stop factor has occurred, but there are no data for recalculation yet (the review is completed within {#} days).
+2842	Under review by the second analyst
+2843	Before the committee
+2844	Does not affect the calculation — warnings only.
+2845	For how many months of raw material consumption own or leased storage with temperature and humidity control is sufficient.
+2846	For how many months of operation the key raw material stock is sufficient: the average of balances at the end of each quarter divided by monthly requirement.
+2847	By what percentage the company plans to increase revenue over {#} months compared with the last year.
+2848	This page collects all the rules the program uses to calculate the rating.
+2849	Deadlines are checked at this date:
+2850	Observed data
+2851	Hover over the scenario name: what happens in plain words, which fields it depends on and what happens if they are empty.
+2852	Hover over a field — it says at what value and in which direction the rating changes.
+2853	Click a subfactor — the program will go to its fields.
+2854	Click to open or detach
+2855	click to go
+2856	Click to fill in; better to check against total liabilities and equity in the balance sheet (line
+2857	Click to fill in; enter own raw material and contract purchases in the same units.
+2858	largest annual revenue loss over {#} years
+2859	Largest annual revenue loss over {#} years
+2860	Largest annual revenue loss over {#} years, som.
+2861	Largest annual revenue loss over {#} years from biological, sanitary and climate events
+2862	The highest creditworthiness among Kyrgyz borrowers.
+2863	the best level
+2864	Name
+2865	Company name
+2866	Discrepancies found:
+2867	found:
+2868	Find a field: for example, “{Q}”, “{Q}”, “{Q}”
+2869	Accumulated depreciation of machinery and equipment
+2870	Accumulated wear
+2871	Availability
+2872	The existence, request or expectation of a guarantee and the volume of business relations with the organisation using the rating are not rating factors.
+2873	cash receipts not more than {#}% of revenue
+2874	Tax = last year's rate ({#}–{#}%) × forecast profit.
+2875	Profit tax
+2876	Profit tax paid
+2877	Profit tax paid (from the cash flow statement)
+2878	Profit tax:
+2879	tax paid per cash flow statement
+2880	Tax:
+2881	Taxes or Social Fund contributions overdue more than {#} days (per certificate)
+2882	Taxes or contributions overdue more than {#} days — not better than {#}
+2883	Taxes payable
+2884	Taxes overdue
+2885	Taxes overdue more than {#} days
+2886	Tax and submitted statements differ in revenue by more than {#}%
+2887	Write: facts and figures; why the scorecard does not see this; why −{#} and not −{#} (or +{#} and not +{#}); which documents you rely on.
+2888	For example, revenue of {#} mln som lies between {#} and {#} (Ba, scores {#}–{#}):
+2889	for example, debt not more than {#} times annual EBITDA
+2890	For example, completion of a large investment project, sale or merger of the company, a major lawsuit, a decision to issue or renew a key licence.
+2891	for example, KR-{#}/{#}
+2892	For example, according to National Statistical Committee production data.
+2893	For example:
+2894	for example: the company ended cooperation; insufficient information for monitoring
+2895	For example: State Tax Service certificate No. … of …
+2896	for example: what was clarified in the data
+2897	Plantations in full bearing: intensive orchards and trellised vineyards × {#}, other orchards, berries and nut trees × {#}; in other phases × {#}.
+2898	Plantations on land with rights for at least the remaining productive period
+2899	Plantations:
+2900	How rich and clean the company's borrowing experience is: how long it has borrowed, from how many lenders, without breaches.
+2901	How well the owners protect creditors: are there rules on debt and dividends, is money not being withdrawn through related companies.
+2902	How much revenue in the tax returns differs from revenue in the submitted statements, % (absolute).
+2903	How much more valuable the company's products are than raw materials: the deeper the processing and the stronger the brands, the more stable the prices and margin.
+2904	How firmly the company stands in the market: size, position among competitors, product value and dependence on individual customers.
+2905	How sharply profitability can collapse in a bad year: the smaller the drops, the more stable the business.
+2906	Settings
+2907	Settings loaded.
+2908	settings are not saved to the file on the server.
+2909	Settings applied
+2910	Settings are stored in a file on the server.

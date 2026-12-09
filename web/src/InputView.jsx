@@ -1,6 +1,6 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
 import { cfg, fieldVisible, fieldLocked, inputContext, parseNum, gardenPhase, isNum, fmtPct, fmtNum, rawStr, rawBool, MARKET_SRC, loansRate } from './engine.js';
-import { Field, Icon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
+import { Field, Icon, SubIcon, Tag, Toggle, DocsPanel, PeriodContext, PeriodChip, HintBox, LabelText, useHlEmpty, EmptyFieldsBar } from './ui.jsx';
 import { periodChecks, downPlanHours, workTime, MONTH_SHORT, pctAutoRaw, pctAutoValue, pctDen } from './engine.js';
 import { periodText, groupPeriod } from './period.js';
 import { isoRu } from './process.js';
@@ -94,7 +94,7 @@ export function suggestFor(f, form) {
   }
   if (f.pct && pn(form[f.key]) === null) {
     const v = pctAutoRaw(form)[f.key];
-    if (isNum(v)) return { ...f, suggest: { calc: true, value: Math.round(v * 100) / 100, short: 'авто: из суммы', note: 'Процент посчитан из суммы, введённой под полем: ' + f.pct.label.toLowerCase() + ' / ' + f.pct.den_text + '. Введённый вручную процент заменит расчёт.' } };
+    if (isNum(v)) return { ...f, suggest: { calc: true, value: Math.round(v * 100) / 100, short: 'авто: из суммы', note: 'Процент посчитан из суммы, введённой под полем: ' + (/^[A-ZА-ЯЁ]{2}/.test(f.pct.label) ? f.pct.label : f.pct.label.toLowerCase()) + ' / ' + f.pct.den_text + '. Введённый вручную процент заменит расчёт.' } };
   }
   if (f.key === 'i23_plan' && pn(form.i23_plan) === null) {
     const [v, auto] = downPlanHours(form);
@@ -237,7 +237,7 @@ function PctAmount({ f, form, set }) {
   const tip = sp.label + (sp.unit ? ', ' + sp.unit : '') + '. Процент = сумма / ' + sp.den_text + (denTxt ? ' (' + denTxt + ')' : '') + '.';
   return (
     <div className="pct-amt" title={tip}>
-      <div className="pct-amt-h">↳ или суммой: <span>{sp.label.charAt(0).toLowerCase() + sp.label.slice(1)}</span></div>
+      <div className="pct-amt-h">↳ или суммой: <span>{/^[A-ZА-ЯЁ]{2}/.test(sp.label) ? sp.label : sp.label.charAt(0).toLowerCase() + sp.label.slice(1)}</span></div>
       <div className="pct-amt-row">
         <div className="pct-amt-in"><Field def={{ ...ad, label: sp.label, hint: '', imp: '' }} value={form[sp.num]} onChange={onAmt} bare
           unitSel={ad.units ? { value: form[sp.num + '_u'], options: ad.units, onChange: (x) => set(sp.num + '_u', x || null) } : undefined} /></div>
@@ -416,7 +416,7 @@ function Shares({ form, set, ctx, search }) {
       <div className="shares">
         {cfg.segment_subs.map((c) => (
           <div key={c} className={'share-cell' + (ctx.segs.includes(c) ? ' on' : '')}>
-            <span className="share-ic">{cfg.subsectors[c].icon}</span>
+            <span className="share-ic"><SubIcon code={c} size={18} tile={false} /></span>
             <span className="share-name">{cfg.subsectors[c].name}</span>
             {byAmt && amtDef(c) ? (
               <div className="share-amt">
@@ -978,7 +978,7 @@ export default function InputView({ form, set, setMany, result, ctx, settings, o
       case 'b5': return <Block5 {...props} />;
       case 'b6': return <Block6 {...props} />;
       case 'adj': return <><div className="callout small adj-note"><b>Что такое «ступень».</b> Один шаг шкалы оценки: … kgBBB → kgBBB− → kgBB+ → kgBB → kgBB− … <b>«+1 ступень» — итоговая оценка на шаг лучше</b> (например, kgBB → kgBB+), <b>«−1 ступень» — на шаг хуже</b> (kgBB → kgBB−). Корректировки применяются к оценке по баллу скоркарда. Наведите курсор на поле — там написано, при каком значении и в какую сторону меняется оценка.</div>
-        <PlainCard card="adj" {...props} /><div className="group"><div className="group-t">Корректировки итоговой оценки (считаются автоматически)</div><AdjPreview result={result} /></div></>;
+        <PlainCard card="adj" {...props} /><div className="group"><div className="group-t">Корректировки итоговой оценки: количественные считаются автоматически, качественные и индивидуальная — по выбору аналитика с обоснованием</div><AdjPreview result={result} /></div></>;
       default: return null;
     }
   };

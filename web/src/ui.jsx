@@ -3,6 +3,8 @@ import { parseNum, parseMonths, MONTH_SHORT } from './engine.js';
 import { catTone, isN } from './format.js';
 import { fmtSize } from './docstore.js';
 import { periodText } from './period.js';
+import { SUB_ICONS } from './subicons.js';
+import { tr } from './i18n.js';
 
 const P = {
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -57,6 +59,13 @@ export function Icon({ name, size = 18, stroke = 1.8 }) {
       <path d={P[name]} />
     </svg>
   );
+}
+
+export function SubIcon({ code, size = 20, tile = true }) {
+  const ic = SUB_ICONS[code];
+  if (!ic) return null;
+  const svg = <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ic.d} /></svg>;
+  return <span className={'subic' + (tile ? ' tile' : '')} style={{ color: ic.c, '--subic-bg': ic.c + '1f' }}>{svg}</span>;
 }
 
 export function Tag({ cat, children }) {
@@ -289,7 +298,12 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
   } else if (def.type === 'text' || def.type === 'source' || def.type === 'date') {
     const ph = placeholder ?? (def.placeholder || (def.type === 'source' ? 'документ: название, №, дата' : def.type === 'date' ? 'ДД.ММ.ГГГГ' : ''));
     const badDate = def.type === 'date' && typeof value === 'string' && value.trim() !== '' && !/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*$/.test(value);
-    control = <input id={id} className={'inp' + (filled ? ' filled' : '') + emptyCls + (badDate || warn ? ' err' : '') + (def.type === 'source' ? ' src-inp' : '')} placeholder={ph} value={value ?? ''}
+    const short = def.min_len && typeof value === 'string' && value.trim() !== '' && value.trim().length < def.min_len;
+    control = def.multi
+      ? <><textarea id={id} rows={3} className={'inp inp-multi' + (filled ? ' filled' : '') + emptyCls + (short ? ' err' : '')} placeholder={ph || 'Факты, даты, суммы; документы: название, №, дата'} value={value ?? ''}
+          aria-label={bare ? def.label : undefined} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />
+        {def.min_len ? <div className={'small ' + (short || !filled ? 'warn-t' : 'muted')}>{(typeof value === 'string' ? value.trim().length : 0)} из {def.min_len} знаков минимум{short || !filled ? ' — пока корректировка не применяется' : ''}</div> : null}</>
+      : <input id={id} className={'inp' + (filled ? ' filled' : '') + emptyCls + (badDate || warn ? ' err' : '') + (def.type === 'source' ? ' src-inp' : '')} placeholder={ph} value={value ?? ''}
       aria-label={bare ? def.label : undefined} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />;
     if (def.type === 'source' && docs) {
       // несколько источников: каждая строка — свой документ (название, №, дата) и свои файлы; в данных — строки через перевод строки
@@ -333,7 +347,7 @@ export function Field({ def: def0, value, onChange, extra, highlight, className 
     const cur = value === null || value === undefined ? '' : String(value);
     const has = opts.some((o) => String(o.value) === cur);
     control = (
-      <select id={id} className={'inp' + (has && cur !== '' ? ' filled' : ' is-empty')} value={has ? cur : ''} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
+      <select id={id} className={'inp' + (has && cur !== '' ? ' filled' : (def.optional ? '' : ' is-empty'))} value={has ? cur : ''} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
         aria-label={bare ? def.label : undefined} onChange={(e) => onChange(e.target.value)}>
         {!has && cur === '' && !opts.some((o) => o.value === '') && <option value="">— выберите —</option>}
         {opts.map((o) => <option key={String(o.value)} value={String(o.value)}>{o.label}</option>)}
@@ -430,15 +444,36 @@ export function useOutside(ref, fn) {
   }, [ref, fn]);
 }
 
-export function Menu({ label, children, icon }) {
+export function Menu({ label, children, icon, id, cls = '', wide, title, caret = true }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useOutside(ref, () => setOpen(false));
+  useEffect(() => {
+    if (!open) return undefined;
+    const h = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', h);
+    return () => document.removeEventListener('keydown', h);
+  }, [open]);
   return (
-    <div className="menu" ref={ref}>
-      <button className="btn" onClick={() => setOpen(!open)}>{icon && <Icon name={icon} size={16} />}{label}</button>
-      {open && <div className="menu-pop" onClick={() => setOpen(false)}>{children}</div>}
+    <div className={'menu' + (open ? ' open' : '')} ref={ref}>
+      <button id={id} className={'btn ' + cls} onClick={() => setOpen(!open)} title={title} aria-haspopup="menu" aria-expanded={open}>
+        {icon && <Icon name={icon} size={16} />}{label}{caret && <span className="caret" aria-hidden="true">▾</span>}
+      </button>
+      {open && <div className={'menu-pop' + (wide ? ' wide' : '')} role="menu" onClick={(e) => { if (e.target.closest('button')) setOpen(false); }}>{children}</div>}
     </div>
+  );
+}
+// раздел выпадающего меню: заголовок и пункты
+export function MenuSec({ title, children }) {
+  return <div className="menu-sec"><div className="menu-sec-h">{title}</div>{children}</div>;
+}
+// пункт меню: значок, название и пояснение
+export function MenuItem({ id, icon, onClick, children, hint }) {
+  return (
+    <button id={id} role="menuitem" onClick={onClick}>
+      {icon && <span className="mi-ic"><Icon name={icon} size={16} /></span>}
+      <span className="mi-t">{children}{hint && <small>{hint}</small>}</span>
+    </button>
   );
 }
 
@@ -457,4 +492,19 @@ export function Modal({ title, children, onClose, actions, wide }) {
       </div>
     </div>
   );
+}
+
+export function PdfButton({ id, target, file, label, primary }) {
+  const [busy, setBusy] = useState(null);
+  const run = async () => {
+    if (busy || !target.current) return;
+    setBusy('…');
+    try {
+      const { saveElementPdf } = await import('./pdf.js');
+      await saveElementPdf(target.current, file, { pageLabel: (n, m) => tr(`Стр. ${n} из ${m}`), onProgress: (n, m) => setBusy(`${n} / ${m}`) });
+    } catch (e) {
+      alert(tr('Не удалось сохранить PDF: ') + (e && e.message ? e.message : e));
+    } finally { setBusy(null); }
+  };
+  return <button id={id} className={'btn' + (primary ? ' primary' : '')} onClick={run} disabled={!!busy}><Icon name="download" size={16} />{busy ? tr('Готовится PDF… ') + busy : label}</button>;
 }

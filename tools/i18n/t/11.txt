@@ -1,0 +1,241 @@
+2911	Settings are stored in this browser; to move them to another computer — “{Q}”.
+2912	Set up the schedule: the program itself will calculate working days by the Kyrgyz calendar (weekends and public holidays), planned working hours and planned shutdowns and fill them into the fields below.
+2913	of physical volume ({#})
+2914	Physical volume
+2915	National
+2916	National standards / tax forms
+2917	National Statistical Committee of the KR: consumer price index for the year
+2918	National Statistical Committee
+2919	National Statistical Committee (production by product type, “{Q}”); Ministry of Water Resources, Agriculture and Processing Industry; industry association; export customs statistics
+2920	National Statistical Committee, dairy production by organisations, {#}
+2921	National Statistical Committee, dairy production, {#}
+2922	National Statistical Committee, flour production, {#}
+2923	National Statistical Committee: production of main products in physical terms (stat.gov.kg, publications “{Q}”, “{Q}”)
+2924	Start a review: a new assessment based on the data of the active one
+2925	Accrued depreciation
+2926	Accrued wages
+2927	Wages accrued but not yet paid.
+2928	Interest accrued for the year on loans, borrowings and leases.
+2929	Accrued liabilities
+2930	Social Fund contributions accrued but not yet paid.
+2931	Taxes accrued but not yet paid at the balance sheet date.
+2932	Depreciation and amortisation of fixed and intangible assets for the year (included in cost of sales and expenses).
+2933	NBKR, {#}
+2934	Not more than inflation + {#} p.p.; a decrease — in full
+2935	not entered
+2936	Are the owners withdrawing funds to the detriment of creditors, can the statements be trusted, are there money laundering and sanctions risks.
+2937	Not above the {#}-year average margin
+2938	not the state
+2939	Not loaded:
+2940	not filled in
+2941	Not filled in — the program uses one shift.
+2942	Not filled in — the program uses a {#}-hour shift.
+2943	Not counted
+2944	At least {#} characters, otherwise the adjustment is not applied
+2945	At least {#} characters.
+2946	At least {#}% of revenue depends on a single permit or a single regulator → −{#}; such a restriction in force at the assessment date → −{#}, if it has not already capped subfactor {#} (“{Q}”); if it has — −{#}
+2947	the circumstance is not named
+2948	Not found in this computer's storage:
+2950	not needed: the rate is taken from the loan table (source — below)
+2951	not needed
+2952	not needed for the subsector
+2953	not recalculated
+2954	not supported
+2955	it is not confirmed that the circumstance is absent from the scorecard
+2956	Not provided → {#} = {#}; refusal of consent → {#} = {#} and result −{#} notch
+2957	Not attached:
+2958	not attached
+2959	not applied
+2960	not applicable
+2961	Not applicable ({#})
+2962	not applicable:
+2963	not applicable: debt at the balance sheet date
+2964	not assigned
+2965	not checked
+2966	failed
+2967	Failed
+2968	not recognised: industry rows or columns “{Q}” / “{Q}” not found.
+2969	does not match the end
+2970	does not match the end of the last full financial year ({#}.
+2971	Not considered a change of owner: transfer of a share by inheritance (Art.
+2972	failed to read the archive on the server:
+2973	Failed to save PDF:
+2974	The minutes number is not specified.
+2975	the last full financial year is not specified
+2976	The last full financial year is not specified: the years in the “{Q}” table and the age of equipment and plantations cannot be determined.
+2977	The reviewer — the second analyst — is not specified.
+2978	not specified in the questionnaire
+2979	balance sheet date not specified
+2980	Not counted
+2981	Not counted here: final decisions on violations of currency and customs legislation ({#}.A); overdue taxes and contributions ({#}); disputes over rights to land and key assets (adjustment “{Q}”); disputes over permit revocation (“{Q}”).
+2982	Not counted here: share of the largest customers and markets ({#}): the adjustment assesses the term and binding nature of the contract, {#} — concentration; one does not replace the other.
+2983	Not counted here: loans, advances, receivables and guarantees for related parties ({#}.B); transactions at non-market prices and pledges for owners (adjustment “{Q}”); if that adjustment has already given a downgrade, this one does not apply.
+2984	Not counted here: pledged and seized assets, including those pledged for owners' debts (adjustment “{Q}”).
+2985	Not counted here: expected or requested but not formalised support; support from the agency and its related parties ({#}.{#}); together with “{Q}” — not more than +{#}.
+2986	Not counted here: coverage of payments for the first {#} months (the unused part of the line is included in {#} and in crisis liquidity); only the second year is checked here.
+2987	Not counted here: sown area of annual crops ({#}.A′); equipment wear ({#}); water supply (stress scenario C{#}).
+2988	Not counted here: revenue loss in the year of the event ({#}.B); suspension or ban in force at the assessment date (cap {#}); loss of export approval ({#}.A) and permit revocation (“{Q}”).
+2989	Not counted here: owners' overdue loans (cap {#}); sanctions and money laundering cases ({#} and adjustment “{Q}”); for an LLC — disputes between participants, pledge and seizure of shares ({#}.A, item {#}).
+2990	Not counted here: ownership structure, independent control and disclosure of related parties ({#}.A).
+2991	Not counted until a source is recorded (field below).
+2992	Not counted: final decisions on violations of currency and customs legislation ({#}.A); overdue taxes and contributions ({#}); disputes over rights to land and key assets (adjustment “{Q}”); disputes over permit revocation (“{Q}”)
+2993	Not counted: share of the largest customers and markets ({#}): the adjustment assesses the term and binding nature of the contract, {#} — concentration; one does not replace the other
+2994	Not counted: loans, advances, receivables and guarantees for related parties ({#}.B); transactions at non-market prices and pledges for owners (adjustment “{Q}”); if that adjustment has already given a downgrade, this one does not apply
+2995	Not counted: pledged and seized assets, including those pledged for owners' debts (adjustment “{Q}”)
+2996	Not counted: expected or requested but not formalised support; support from the agency and its related parties ({#}.{#}); together with “{Q}” — not more than +{#}
+2997	Not counted: coverage of payments for the first {#} months (the unused part of the line is included in {#} and in crisis liquidity); only the second year is checked here
+2998	Not counted: sown area of annual crops ({#}.A′); equipment wear ({#}); water supply (stress scenario C{#})
+2999	Not counted: revenue loss in the year of the event ({#}.B); suspension or ban in force at the assessment date (cap {#}); loss of export approval ({#}.A) and permit revocation (“{Q}”)
+3000	Not counted: owners' overdue loans (cap {#}); sanctions and money laundering cases ({#} and adjustment “{Q}”); for an LLC — disputes between participants, pledge and seizure of shares ({#}.A, item {#})
+3001	Not counted: ownership structure, independent control and disclosure of related parties ({#}.A)
+3002	Rows not counted:
+3003	Not a credit rating
+3004	Not a credit rating.
+3005	Negative actions or events at the owners
+3006	Negative
+3007	Negative — the forecast rating is lower than the current one by {#} notch or more, or the stress rating is lower than the current one by {#} notches or more.
+3008	Insufficient data
+3009	Empty fields are highlighted with a pink background and a dashed border.
+3010	unknown to whom and for what term
+3011	Unknown subsector “
+3012	Unknown subsector “{Q}” — select a subsector from the list.
+3013	Unused credit lines
+3014	Unused credit lines (confirmed by the bank)
+3015	Unused limit
+3016	Cannot apply: correct the values marked in red
+3017	Not allowed: counting again what is already in the scorecard, or “{Q}” the rating to the desired one.
+3018	unqualified
+3019	Unqualified (without reservations)
+3020	Irreversibly damaged (per report)
+3021	optional
+3022	Unsupported compression in the Excel file.
+3023	An inapplicable indicator is not counted; its weight is shared among the others.
+3024	Undisclosed part of equity
+3025	Undisclosed part of equity {#}% (not more than {#}%) — not better than B ({#})
+3026	Undisclosed part of equity not more than {#}% → not better than B ({#}); more than {#}% — stop factor
+3027	Undisclosed liabilities
+3028	Undisclosed liabilities;
+3029	Retained earnings of the reporting year
+3030	undisclosed liabilities
+3031	Undisclosed liabilities
+3032	undisclosed liabilities {#}% of total liabilities
+3033	Undisclosed other liabilities / total liabilities: more than {#}% → −{#}; more than {#}% → −{#}
+3034	Unrefined bulk oil, meal, cake, husk
+3035	Unresolved claims, demands, additional assessments from a tax or customs audit that the company may lose, amounting to {#}% of equity or more, or the dispute threatens the core business
+3036	Unresolved claims, demands, additional assessments from a tax or customs audit that the company may lose, amounting to {#}% of equity or more, or the dispute threatens the core business → −{#};
+3037	non-market transactions
+3038	Several documents — the “{Q}” button: each row has its own files, several files can be attached to a row at once.
+3039	Several restructurings — the worst type is counted.
+3040	Inconsistent dates → warning, the calculation does not change
+3041	Mismatch = share of FX debt in debt − share of FX revenue in revenue, p.p.
+3042	Mismatch > {#} p.p. → {#} notch worse; > {#} p.p. → by {#}
+3043	no
+3044	No — {#} not better than Ba ({#})
+3045	None — {#}.
+3046	No ageing analysis → {#}; no payables → {#}; taxes or contributions overdue more than {#} days → not better than {#}
+3047	No audit
+3048	No audit → {#} not better than B ({#})
+3049	No audit or {#} failed integrity tests → not better than B ({#});
+3050	No audit or failed tests
+3051	no base:
+3052	no annual rate for
+3053	no data
+3054	no data — default score
+3055	No data — default score
+3056	no assessment data
+3057	No data:
+3058	No data: share of variable costs v — group I
+3059	No data: share of variable costs v — group I {#}, II {#}, III {#}; purchased raw materials C — {#}, {#}, {#} of revenue.
+3060	No document
+3061	no records
+3062	no value
+3063	No imports — {#}.
+3064	no source
+3065	No quorum
+3066	No quorum: voting
+3067	One of forms {#}–{#} is missing
+3068	One of the forms is missing → {#} = Caa ({#})
+3069	no transactions with high-risk countries (or up to {#}% with documents)
+3070	No shutdown — do not tick.
+3071	No report — leave empty.
+3072	No cash flow statement — leave empty.
+3073	No statements → insufficient information
+3074	No group statements
+3075	No resale — {#} or empty.
+3076	no monthly data for
+3077	No overdue — {#}.
+3078	No discrepancy — {#}.
+3079	no result
+3080	no decisions on violations of currency, customs and AML/CFT legislation in {#} years
+3081	no US, EU, UK sanctions (company, owners, banks)
+3082	No such transactions — {#}.
+3083	No such debt — {#}.
+3084	no files
+3085	No financial statements for at least one full year (or for the last {#} months)
+3086	No financial statements for at least one full year (or for the last {#} months) (the interim period is not confirmed as typical — conversion to annual data is not allowed)
+3087	No exports — enter {#} (this is not below Ba).
+3088	No exports — enter {#}: the indicator will be not below Ba
+3089	Net revenue
+3090	Sugar beet crop failure, plant underutilisation
+3091	No type of activity of the agroholding gives {#}% of revenue — segments for the calculation are not defined.
+3092	No rule requires the analyst's opinion: each value is entered as a number or a “{Q}” tick with a source document, and the category and score are derived from the thresholds below.
+3093	Below — balance sheet, interest and tax for block {#} and integrity tests.
+3094	Below {#}% — not used.
+3095	below the NBKR key rate {#}%
+3096	lower by
+3097	below the threshold, but the market rate is not higher — interest is actual
+3098	below average
+3099	Below the average — taken as in the plan.
+3100	lower than current by
+3101	lower than current by {#} notch
+3102	New company
+3103	New company.
+3104	New assessment
+3105	new assessment in progress:
+3106	New assessment for the same reporting year:
+3107	New assessment from the questionnaire
+3108	New assessment of this company for the next year: the “{Q}” table is shifted, the profile and registers are kept
+3109	New assessment of this company based on saved data
+3110	New assessment:
+3111	New products — a new recipe, format, crop, variety or breed; a change of packaging does not count.
+3112	New rate, %
+3113	New loans under already signed agreements for {#} months
+3114	New loans,
+3115	New capacity — from the month of commissioning and not more than {#}% of design revenue; orchard harvest growth — per standards with coefficient {#}.
+3116	Minutes number
+3117	Nov
+3118	November
+3119	November
+3120	The whole NBKR bulletin is needed.
+3121	Needed for the currency mismatch and the devaluation stress scenario (C{#}).
+3122	Needed for yield against standard over {#} years ({#}.B″).
+3123	Needed if there is no ready-made share: the program will calculate share = company volume / market volume × {#}.
+3124	Needed to cap business-plan revenue growth: not more than inflation + {#} p.p.
+3125	Needed to calculate the average debt and the average interest rate.
+3126	Needed for {#}.C: what part of profit the owners took out of the company.
+3127	Needed for interest recalculation at the market rate ({#}–{#}): if the company pays less than {#}% of the key rate or pays no interest while having debt, interest is calculated at this rate; forecast interest is calculated at the same rate.
+3128	Needed for interest recalculation at the market rate ({#}–{#}): if the company's effective rate (annual interest / average debt) is below {#}% of the key rate, interest is recalculated at the market rate.
+3129	Needed for liquidity coverage ({#}).
+3130	Needed to check that the balance sheet balances (test {#}).
+3131	Needed for the devaluation stress scenario: interest on FX debt grows with the exchange rate.
+3132	Needed for scenarios C{#} and C{#}: if sales fall, the company does not incur variable costs on unsold goods, and EBITDA falls less than revenue.
+3133	Needed for EBITDA = operating profit + depreciation.
+3134	Needed only if both tax fields are empty: then the program calculates tax as {#}% of this profit (for profit tax payers).
+3135	Needed to identify a default.
+3136	Needed to bring past years' revenue to last-year prices.
+3137	Needed for the program to convert the amount to a percentage (the “{Q}” field).
+3138	Needed for crisis liquidity.
+3139	Needed to check whether the cash flow statement agrees with the balance sheet (test {#}).
+3140	Needed for scenario C{#} (the largest country closes its market): this revenue falls by half, EBITDA loses it minus variable costs.
+3141	Needed for scenario C{#} (the som depreciates by {#}%): everything bought for foreign currency becomes {#}% more expensive, part of the increase the company passes on to customers.
+3142	Needed for scenario C{#} by segment.
+3143	Needed for scenario C{#}: if the key raw material becomes more expensive, costs grow by this amount × the price increase.
+3144	Needed for scenario C{#}: interest on this debt grows by {#} p.p.
+3145	At least {#} consecutive years are needed.
+3146	Needed for crisis liquidity.
+3148	OJSC “{Q}”
+3149	OJSC “{Q}” — kgBBB.
+3150	OJSC “{Q}” ·
+3151	OJSC / CJSC
+3152	OJSC / CJSC — joint-stock company
+3153	Both tax fields are empty — the program itself takes tax of {#}% of profit before tax (field {#}); with a loss — {#}.

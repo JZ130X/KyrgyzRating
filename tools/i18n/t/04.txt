@@ -1,0 +1,248 @@
+1118	Check points:
+1119	Within {#} years a bank or other lender wrote off part of the company's debt as uncollectible or forgave it.
+1120	A bank handling {#}% of turnover or more is under US, EU or UK sanctions
+1121	The bank through which half or more of the company's money passes is under US, EU or UK sanctions.
+1122	Banks raise rates by {#} percentage points: interest grows by {#}% of the entered amount of floating-rate or repriceable debt (at the balance sheet date).
+1123	Bank credit history
+1124	Without audited statements — not better than B ({#})
+1125	subfactors without data
+1126	subfactors without data {#}, {#} ({#}% of weight with a threshold of {#}%)
+1127	without data:
+1128	Without data:
+1129	no date
+1130	Without a document in the “{Q}” column:
+1131	Without a document the program assumes there is no own water.
+1132	Without a recorded source document the values of this indicator are not counted: the indicator is treated as “{Q}” and gets {#} points.
+1133	Without a recorded source the entered market rate is not used — the rate from “{Q}” or the NBKR bulletin applies.
+1134	Without a recorded source the weighted average rate on the company's loans is not used — the market rate from the profile, “{Q}” or the NBKR bulletin applies.
+1135	Without the analyst's individual adjustment the model rating is
+1136	no source
+1137	Without a source the value is not used (as if there were no data).
+1138	Without a source the weighted average loan rate is not used.
+1139	Without a source the rate is not used — the rate from “{Q}” applies.
+1140	Without the key rate this check is not performed.
+1141	untitled
+1142	Without it the group's debt cannot be seen as a whole.
+1143	Without the tick the adjustment is not applied.
+1144	Without a report the history is not verified.
+1145	Without a supporting document the share of area with own water source is treated as zero, and the drought stress scenario becomes harsher.
+1146	Without confirmation no point is given.
+1147	Without confirmation of quarterly balances the program takes debt only at the balance sheet date.
+1148	Without confirmation interim data cannot be annualised: no rating is assigned.
+1149	Without a lender's letter or emergency documents the restructuring is classed as type {#}.
+1150	Without a lender's letter or emergency documents the restructuring is treated as type {#} (forced) — even if the reason is systemic or technical.
+1151	Excluding financial debt and advances received.
+1152	without which production would stop
+1153	Without this confirmation interim data cannot be annualised — no rating is assigned.
+1154	Grants received free of charge
+1155	safety and permits
+1156	beneficial owners disclosed and confirmed
+1157	beneficial owners disclosed and confirmed — yes; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — yes; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes
+1158	beneficial owners disclosed and confirmed — yes; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — no; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes
+1159	beneficial owners disclosed and confirmed — no; no US, EU, UK sanctions (company, owners, banks) — yes; cash receipts not more than {#}% of revenue — no; no transactions with high-risk countries (or up to {#}% with documents) — yes; no decisions on violations of currency, customs and AML/CFT legislation in {#} years — yes
+1160	Beneficial owners not fully disclosed
+1161	The larger of the two is used: this amount or the average payouts to owners over {#} years.
+1162	Taken from the latest statement or monetary policy review of the National Bank of the KR.
+1163	Used if the “{Q}” field is empty.
+1164	Interest-free loans issued to owners
+1165	Interest-free loans issued to owners — year before last
+1166	Interest-free loans issued to owners — last year
+1167	Interest-free loans issued to owners — previous year
+1168	Business plan or budget for the next year approved by management or the meeting
+1169	The business plan for {#} assumes revenue growth of {#}% (to {#} bln som) through new cheese lines and exports; margin — {#}%.
+1170	The business plan is needed to assess not only the past but also the next year: subfactors {#}–{#} (debt / EBITDA, interest coverage, RCF / net debt) are calculated half on actual and half on forecast data.
+1171	Business plan, investments, new loans and repayments, what the assumptions are based on, what can go wrong.
+1172	Business plan: forecast income statement for the next year
+1173	no business plan — base without growth
+1174	no business plan — revenue without growth
+1175	Business profile
+1176	Business profile and market
+1177	Business profile and market — average score {#}
+1178	Biological assets (livestock, poultry, crops, orchards, bees, fish) exist only in livestock farming, crop growing, beekeeping, fisheries and in dairy and meat producers with their own herd.
+1179	Bishkek city
+1180	Block
+1181	Block {#}: seasonal debt
+1182	Block {#}.
+1183	Blocks
+1184	Blocks, subfactors and weights
+1185	More than {#}% of exports to one country — the export indicator is one category lower, but not lower than Ba.
+1186	More than {#}% of exports to one country — one category lower
+1187	more is better
+1188	More is better.
+1189	More than {#} days → {#} not better than {#}
+1190	More than {#} days → default:
+1191	The program does not take more than {#} h per day.
+1192	More than {#}% → {#} = Ca ({#})
+1193	More than {#}% of assets → {#} notches worse
+1194	More than {#}% of equity → {#} notch worse; more than {#}% → by {#}
+1195	More than {#}% of exports to one country → the export indicator is {#} category lower (but not lower than Ba)
+1196	the larger of policy (
+1197	the larger of policy ({#} mln som) and the {#}-year average ({#} mln som)
+1198	Paper (non-cash) result from revaluation of livestock, crops and harvest on the trees.
+1199	Was
+1200	NBKR bulletin
+1201	NBKR bulletin (
+1202	NBKR bulletin loaded and applied:
+1203	NBKR bulletin not loaded — the rate from “{Q}” applies (
+1204	NBKR bulletin not loaded — the rate from “{Q}” applies ({#}%).
+1205	NBKR bulletin not loaded.
+1206	NBKR bulletin:
+1207	NBKR bulletin: livestock for {#} → “{Q}” {#}%
+1208	NBKR bulletin: market rates by industry
+1209	The bulletin applies right after loading; if settings have other unapplied changes, it waits for “{Q}” together with them.
+1210	Bulletin, LTM: average of {#} monthly rates, like the NBKR annual rate ({#}%)
+1211	In archive
+1212	In archive (outdated)
+1213	In archive:
+1214	the NBKR bulletin has no rate for the reporting period, general rate from “{Q}”
+1215	The NBKR bulletin data contain no rates — the bulletin is not used.
+1216	The assessment data do not specify the analyst who prepared the assessment (the “{Q}” field in the profile).
+1217	Live weight; fish grown and processed by the company itself is not counted twice.
+1218	In each subfactor only measurable values are entered: shares in percent, amounts, quantities, “{Q}” ticks.
+1219	In which month of the forecast year the capacity will start producing:
+1220	In equity, plantations are recognised at the lower of carrying amount and the value per the methodology.
+1221	In companies that have publicly placed securities, at least {#}% of the board are independent directors (Art.
+1222	In March {#} the schedule of one loan was moved to fit the season without changing the rate (technical restructuring, bank documents available).
+1223	The report has two lines: the model rating and the rating with the adjustment; the committee votes on the adjustment separately.
+1224	The report contains no opinions or recommendations — only the calculation under the methodology rules.
+1225	Equipment works on public holidays
+1226	The forecast takes the smaller of two: revenue for the months after launch (design capacity × number of remaining months / {#}) or half of the design capacity.
+1227	In family agribusinesses everything rests on the founder; their illness or departure can stop operations and break ties with banks and customers.
+1228	in som at the balance sheet date rate
+1229	The committee must have exactly one chair (now:
+1230	On time
+1231	In stress scenarios the program treats them as debt.
+1232	In stress scenarios other current liabilities (
+1233	In stress scenarios other current liabilities ({#} mln som) are treated as debt; {#}–{#}, currency mismatch (C{#}) and crisis liquidity are recalculated.
+1234	In scenario C{#} the share of the grain price increase passed on to customers is {#} instead of {#}.
+1235	Incl. the analyst's individual adjustment
+1236	The file has no table
+1237	on the scale
+1238	In these cases the program shows the message “{Q}” and the reason.
+1239	This browser has
+1240	file not found in the ZIP “
+1241	the ZIP has no “{Q}” or “{Q}” file
+1243	C.{#}: revenue {#} mln som → {#}
+1244	C.{#}: example {#} → {#}
+1245	Important for the result:
+1246	Important for the result.
+1247	Gross profit of all segments is not positive
+1248	Balance sheet total
+1249	Balance sheet total (liabilities and equity)
+1250	Reporting currency
+1251	Reporting currency:
+1252	Currency, key and market rates
+1253	FX revenue
+1254	FX revenue +
+1255	FX revenue +{#} mln som, imports −{#} mln som, FX debt +{#} mln som, interest +{#} mln som
+1256	Currency mismatch
+1257	Currency mismatch.
+1258	Foreign currency borrowings
+1259	FX debt — {#} mln som ({#}% of debt), it is covered by FX export revenue ({#} mln som).
+1260	FX debt and interest on it +{#}%; FX revenue +{#}%; imported raw materials become {#}% × ({#} − t) more expensive
+1261	FX debt and interest on it in som grow by {#}%, FX revenue also grows by {#}%, imported raw materials become {#}% more expensive (part of the increase is passed on to customers).
+1262	Purchase currency risk is covered: payment in som, FX revenue covers half of imports or the exchange rate is fixed in the contract
+1263	A manually entered value takes precedence over the calculation.
+1264	A manually entered value will replace the calculation.
+1265	A manually entered percentage will replace the calculation.
+1266	Enter the revenue of each type of activity — the program will calculate the shares from their total.
+1267	Enter the company data and click “{Q}” at the top of the page.
+1268	Enter the repayments for the first {#} months (section “{Q}”).
+1269	Enter the repayments according to payment schedules (section “{Q}”).
+1270	enter a number
+1271	Data entry
+1272	import of key raw material from one country
+1273	Import of key raw material from one country
+1274	Import of key raw material from one country, units/year.
+1275	Raw material imported from abroad over the last {#} months is less than {#}% of the annual key raw material requirement.
+1276	Fixed asset register at {#}.{#}
+1277	Fixed asset register at {#}.{#}; downtime log
+1278	Fixed asset register; downtime log
+1279	Restore methodology
+1280	Restore methodology for all
+1281	Return for revision
+1282	Restore methodology settings for all subsectors?
+1283	Restore methodology thresholds
+1284	Vertical integration and raw material security
+1285	upper limit
+1286	weight
+1287	Weight
+1288	weight {#}% · average score
+1289	Block weight:
+1290	weight must be a number not less than {#}
+1291	Weights for subsector “
+1292	Weights for subsector “{Q}” — per methodology.
+1293	Weights and thresholds —
+1294	Weights and thresholds — per methodology.
+1295	Weights are the same.
+1296	Subfactor weights
+1297	Subfactor weights, %
+1298	Weights, thresholds and the market rate are set for each subsector.
+1299	Revenue-weighted score of segments
+1300	debt recovery under a court decision
+1301	Type
+1302	Types {#}–{#} are assigned by the program under the rules of subsection {#}.{#}.
+1303	Type of activity
+1304	Kind and type
+1305	Kind and type of plantations
+1306	type not confirmed by documents
+1307	types of activity with a revenue share of {#}% or more (shares are entered below)
+1308	Restructuring types
+1309	Trellised grapes
+1310	Cherry, sweet cherry
+1311	Contribution to the result:
+1312	The “{Q}” tab is a finished document without analyst opinions: values, categories, scores, caps, adjustments, outlook, sources.
+1313	The “{Q}” tab: business plan (if any), new loans and repayments, capex, dividends, data for stress scenarios.
+1314	Including feed for the group's own farms.
+1315	including exports priced in foreign currency
+1316	Ownership is stable: in {#} years shares were not transferred to new owners, not pledged to third parties and not seized, there are no disputes between participants
+1317	Affects the base forecast
+1318	Affects the base forecast:
+1319	Affects the rating outlook
+1320	Affects the rating outlook:
+1321	Affects stress scenarios
+1322	Affects stress scenarios:
+1323	Together with qualitative adjustments — not more than {#} notches down and {#} up.
+1324	Instead of a percentage you can enter an amount or volume in the “{Q}” box — the program will convert it to a percentage; volumes — in any of the offered units.
+1325	Enter the financial statements
+1326	external purchases (requirement minus own raw material)
+1327	Attention:
+1328	newly issued loans in som
+1329	Internal control is run by the chief accountant, there is no separate internal audit function.
+1330	Domestic
+1331	How many times operating profit covers interest on loans.
+1332	A criminal case has been opened — {#} not better than Caa ({#});
+1333	A criminal case has been opened on legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity
+1334	A criminal case has been opened on legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity (pending a court decision)
+1335	A criminal case has been opened on legalisation (laundering) of criminal proceeds or financing of criminal (including terrorist) activity (pending a court decision) → {#} not better than Caa ({#}) and −{#} notch
+1336	Returned for revision
+1337	Abstained
+1338	The possible amount is from {#}% of equity, or the court of first instance has already ruled against the company and the decision has not yet been enforced
+1339	The possible amount is from {#}% of equity, or the court of first instance has already ruled against the company and the decision has not yet been enforced → −{#}.
+1340	NBKR may have changed the format.
+1341	Possible direction of rating change over {#}–{#} months: stable, positive, negative, developing, under review.
+1342	Age = harvest year − planting year.
+1343	Fibre without a quality certificate, untreated cotton seeds, ulyuk and waste
+1344	Questions and comments for the committee
+1345	The formalised policy questions are based on the KR Law “{Q}”: general meeting of participants, Board of Directors, internal audit function, profit distribution, participant exit.
+1346	The formalised policy questions are based on the KR Law “{Q}”.
+1347	Replacement value
+1348	Replacement value of machinery and equipment (per appraiser's report)
+1349	An event with an uncertain outcome is ahead that will affect {#}% of revenue or equity or more
+1350	All {#} debt fields empty → {#}–{#} without data; no debt → enter {#}
+1351	All {#} conditions → {#}% of inventories are deducted from debt
+1352	all entered data and settings
+1353	All qualitative adjustments together — not more than {#} notches down and {#} up; each applies only if a justification with documents is recorded (at least {#} characters)
+1354	All qualitative adjustments together — not more than −{#} and +{#} notches.
+1355	All quarters together.
+1356	All current and non-current liabilities excluding equity.
+1357	all loans in som
+1358	all subfactors calculated from company data
+1359	All loans received over the credit history
+1360	All applicable indicators are filled in and confirmed by sources.
+1361	All checks passed
+1362	All calculations are in som.
+1363	Everything is broken down — enter {#}.
+1364	all saved assessments
+1365	All statuses
+1366	Everything is calculated by the methodology formulas: the same data always give the same result, regardless of who enters them.

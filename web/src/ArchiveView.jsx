@@ -43,7 +43,7 @@ export default function ArchiveView({ archive, legacy, localOnly, currentHash, o
         <input ref={fileRef} type="file" multiple accept=".json,application/json,.zip,application/zip" style={{ display: 'none' }} onChange={(e) => { onImport(e); e.target.value = ''; }} />
       </div>
       {archive.entries.length === 0 ? (
-        <div className="empty">Архив пуст. Введите данные компании и нажмите «Сохранить результат» вверху страницы.</div>
+        <div className="empty">Архив пуст. Введите данные компании и нажмите «Сохранить» вверху страницы.</div>
       ) : (
         <div className="tbl-wrap">
           <table className="tbl arch">

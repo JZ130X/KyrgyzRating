@@ -1,0 +1,235 @@
+1684	Devaluation of the som by {#}%
+1685	Nine points: the best extreme ({#} points), seven category boundaries, the worst extreme ({#}).
+1686	Action
+1687	The action is determined by comparison with the previous decision on the same company (by TIN, without a TIN — by name).
+1688	Actions
+1689	cap applies
+1690	methodology settings apply.
+1691	Caps apply:
+1692	Current supply contracts of {#} months or longer with a fixed volume cover at least half of the imported raw material for the next year.
+1693	Current contracts of {#} to {#} years with a fixed or minimum volume cover at least {#}% of revenue; the buyer is reliable (public procurement, a large retail chain, a processor, an export contract with prepayment or a letter of credit); the contracts have been performed without failures
+1694	Current contracts of {#} to {#} years with a fixed or minimum volume cover at least {#}% of revenue; the buyer is reliable (public procurement, a large retail chain, a processor, an export contract with prepayment or a letter of credit); the contracts have been performed without failures → +{#};
+1695	A valid “{Q}” certificate, organic production or other industry certificate. +{#} point to {#}.A.
+1696	Valid ISO {#} / FSSC {#} certificate
+1697	Valid ISO {#} / FSSC {#} certificate (for primary production — GlobalG.A.P.)
+1698	Valid ISO {#} / FSSC {#} certificate (for primary production — GlobalG.A.P.) ({#} points);
+1699	Active ratings
+1700	No active ratings yet.
+1701	Dec
+1702	December
+1703	December
+1704	Customs declarations for imports over {#} months; raw material purchase log; contracts with local suppliers
+1705	Customs declarations for imports; contracts with foreign suppliers
+1706	Customs declarations for exports for the year; FX account statements
+1707	Customs declarations for exports; export sales register
+1708	Customs declarations for exports: column “{Q}”
+1709	Customs declarations: column “{Q}”; import deliveries register
+1710	Cash
+1711	Cash — {#} mln som, unused credit lines — {#} mln som.
+1712	Cash and cash equivalents
+1713	Cash at the end of the period
+1714	Cash at the beginning of the year
+1715	Cash at the beginning of the period
+1716	day
+1717	Cash on hand, in current and FX accounts and deposits of up to {#} months at the balance sheet date.
+1718	Cash in accounts
+1719	Money paid to owners for their shares or stakes.
+1720	Money the company received (or is due to receive) for products and services sold during the year, excluding VAT and excise.
+1721	Trees per planting scheme
+1722	Default
+1723	Default (including restructuring equivalent to default), write-off or recovery within {#} years → −{#} and result not better than B{#} (deliberate reinforcement: subfactor {#} weighs {#}% and alone does not reflect the severity of a default); refusal to consent to a bureau enquiry → −{#} ({#} is then {#}, as without data); forced restructuring gives no separate adjustment — it is reflected in {#} (not better than {#}); systemic and technical → {#}
+1724	Default is likely or imminent; partial recovery is expected.
+1725	default within {#} years — result not better than B{#}
+1726	Default within {#} years — final rating not better than B{#}
+1727	Default within {#} years (
+1728	Default within {#} years (debt recovery under a court decision; bankruptcy, rehabilitation or liquidation proceedings) — {#} = {#}, −{#} notches, result not better than B{#}
+1729	Default within {#} years (debt recovery under a court decision; restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1730	Default within {#} years (debt recovery under a court decision) — {#} = {#}, −{#} notches, result not better than B{#}
+1731	Default within {#} years (overdue more than {#} days within {#} years; restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1732	Default within {#} years (overdue more than {#} days within {#} years) — {#} = {#}, −{#} notches, result not better than B{#}
+1733	Default within {#} years (overdue more than {#} days within {#} months) — {#} = {#}, −{#} notches, result not better than B{#}
+1734	Default within {#} years (bankruptcy, rehabilitation or liquidation proceedings; restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1735	Default within {#} years (bankruptcy, rehabilitation or liquidation proceedings) — {#} = {#}, −{#} notches, result not better than B{#}
+1736	Default within {#} years (restructuring equivalent to default (No.{#}); restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1737	Default within {#} years (restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1738	Default within {#} years (debt write-off by the lender; debt recovery under a court decision) — {#} = {#}, −{#} notches, result not better than B{#}
+1739	Default within {#} years (debt write-off by the lender; bankruptcy, rehabilitation or liquidation proceedings) — {#} = {#}, −{#} notches, result not better than B{#}
+1740	Default within {#} years (debt write-off by the lender; restructuring equivalent to default (No.{#})) — {#} = {#}, −{#} notches, result not better than B{#}
+1741	Default within {#} years (debt write-off by the lender) — {#} = {#}, −{#} notches, result not better than B{#}
+1742	Default within {#} years:
+1743	Default or very close to it.
+1744	The company's own default does not cap {#}: it is reflected in {#}, the −{#} adjustment and the cap on the result
+1745	Default:
+1746	No defaults within {#} years according to the data entered.
+1747	Segment diversification
+1748	The dividend policy or a loan agreement condition caps payouts: for example, not more than {#}% of net profit or payouts only with Debt/EBITDA below {#}×.
+1749	Dividends
+1750	Dividends = the larger of the policy and the {#}-year average.
+1751	Dividends and other payouts
+1752	Dividends payable
+1753	dividends, share buybacks and loans to owners from the “{Q}” table
+1754	Dividends paid to shareholders
+1755	Dividends paid to owners
+1756	Dividends paid to owners — year before last
+1757	Dividends paid to owners — last year
+1758	Dividends paid to owners — previous year
+1759	Dividends the company plans to pay over {#} months
+1760	Dividends to be paid in the first {#} months after the balance sheet date.
+1761	Trends in revenue, EBITDA and margin, reasons for changes, one-off income and expenses, quality of statements and audit.
+1762	Length of the interim period
+1763	A long-term loan from a development institution removes the risk that in the second year the bank will refuse to roll over: the company does not need to refinance every year.
+1764	Length of credit history
+1765	For “{Q}” the points decrease from left to right, for “{Q}” — they increase.
+1766	for {#} and {#}: consecutive years from the latest
+1767	For an agricultural company, losing a plant, farm, orchard or the land under them means losing the business.
+1768	For an agroholding the thresholds {#} and {#} are taken from the subsectors of its segments.
+1769	For an agroholding the program checks this rule against the entered revenue shares.
+1770	For an agroholding also enter revenue shares by type of activity.
+1771	For a joint-stock company these are also affiliates: they notify the company of their shares, and the list of affiliates is available to shareholders (Art.
+1772	For annual statements this is {#} of the last full year — the program fills it in itself when you enter the year.
+1773	For an integrated agroholding enter revenue shares by type of activity.
+1774	For a new assessment the program sets today's date.
+1775	For reference
+1776	for primary production — GlobalG.A.P.
+1777	For a food and agricultural company reputation means access to retail chains, export markets and customers; if trust has not returned, revenue continues to be lost.
+1778	To re-assess the company, enter its data again.
+1779	for “{Q}” indicators the lower boundary belongs to the better category ({#}% with the “{Q}” threshold is A); for “{Q}” — the upper boundary ({#}% largest customer with the “{Q}” threshold is A).
+1780	For interim statements or LTM enter the date of the latest balance sheet.
+1781	For refining purchased oil: t of oil × {#}.
+1782	For reconciliation and a shared archive run
+1783	For agricultural producers (crops, livestock, beekeeping, fish farming) revenue fluctuates strongly with the harvest.
+1784	For farms and sole proprietors also include money the owner took out of the business for personal needs.
+1785	For a holding — excluding sales between group companies.
+1786	For this company the weighted average rate on its loans applies:
+1787	For this company the analyst's industry rate applies:
+1788	d.
+1789	days
+1790	days.
+1791	days)
+1792	Days declared non-working by government decision (for example, extended holidays), corporate days off — if they fall on working days.
+1793	days
+1794	until
+1795	up to {#}
+1796	Up to {#}% inclusive — subfactor {#} not better than B ({#}); more than {#}% — no rating is assigned.
+1797	pending a court decision
+1798	Add another source document with its own files
+1799	Add loan
+1800	Add row
+1801	Add committee member
+1802	Added
+1803	Add committee members.
+1804	Water use agreement No. {#} of {#}.{#} with a limit
+1805	Water use agreement; property insurance policy; agricultural insurance policy; phytosanitary protection plan
+1806	Contract or framework agreement with a backup supplier;
+1807	There are no contracts between them — the program counted this raw material as own based on the company's data.
+1808	Water use agreements with the district water management authority, {#}
+1809	Contracts of {#} months or longer cover at least half of the imported raw material
+1810	Contracts for transfer of property and rights; decisions on debt forgiveness; account statements; note “{Q}”; reconciliation statements
+1811	Surety and guarantee agreements; a support letter signed by an authorised person; decisions on capital contributions; statements of the supporting party
+1812	Supply contracts (payment currency); FX account statements; breakdown of export revenue; agreement with a bank on fixing the exchange rate
+1813	Grain supply contracts, warehouse certificates, customs declarations for {#}
+1814	Supply and contract-farming agreements with term and volume; reconciliation and shipment statements for {#}–{#} years; information about the buyer (statements, public procurement, letter of credit)
+1815	Supply contracts with foreign suppliers (term, volume, schedule)
+1816	Milking parlours and farms
+1817	Presenter —
+1818	Attach a document to a specific indicator with the paperclip in its “{Q}” field.
+1819	Document for field
+1820	Document for field {#}
+1821	Document for fields {#}–{#}
+1822	Document with the rate: for example, “{Q}”.
+1823	Source document
+1824	Document confirming water
+1825	Document confirming the value: National Statistical Committee report, customs declaration, contract, report, certificate.
+1826	document: title, No., date
+1827	Documents
+1828	documents:
+1829	Documents:
+1830	Documents
+1831	Documents or the analyst memo changed — update the archive record
+1832	company documents
+1833	Company documents
+1834	Supporting documents
+1835	Supporting documents updated (files:
+1836	Supporting documents for
+1837	documents/
+1838	Debt / EBITDA —
+1839	Debt / EBITDA — {#}×, forecast — {#}×.
+1840	Debt / EBITDA — {#}×, EBITDA / interest — {#}×.
+1841	Debt = current + signed loans − scheduled repayments.
+1842	Debt in {#}:
+1843	Debt in {#}: debt at the balance sheet date — {#} mln som; in {#}:
+1844	Debt in {#}: debt at the balance sheet date =
+1845	Debt in {#}: average debt over {#} quarters — {#} mln som; in {#}:
+1846	Debt in {#}: average debt over {#} quarters =
+1847	Debt in {#}: average debt over {#} quarters less {#}% of liquid inventories at each date — {#} mln som; in {#}:
+1848	Debt in {#}: average debt over {#} quarters less {#}% of liquid inventories at each date =
+1849	FX debt
+1850	FX debt {#}% − FX revenue {#}% = {#} p.p.
+1851	FX debt {#}% − FX revenue {#}% = −{#} p.p.
+1852	Foreign currency debt
+1853	Foreign currency debt (in som at the balance sheet date rate)
+1854	there is debt but interest is zero
+1855	Debt and liquidity
+1856	Debt will decrease to {#} mln som by the end of the period.
+1857	debt at the balance sheet date
+1858	debt at the balance sheet date less {#}% of liquid inventories
+1859	Debt at the beginning of the reporting period
+1860	Debt not entered
+1861	Debt not entered → {#}–{#} without data and a warning; debt {#} → {#} = {#}
+1862	Debt not entered or zero — no recalculation needed.
+1863	Debt not entered: the fields “{Q}”, “{Q}”, “{Q}” and “{Q}” are empty — subfactors {#}–{#} (actual, forecast and stress) are treated as without data, currency mismatch is not calculated.
+1864	floating-rate debt
+1865	Floating-rate debt — {#} mln som.
+1866	floating-rate debt {#} mln som × {#} p.p. = +{#} mln som of interest
+1867	Debt, liquidity and credit history
+1868	Debt whose rate the bank can change in the next {#} months
+1869	No debt and no interest
+1870	Debt burden and base case
+1871	Debt burden, coverage, liquidity
+1872	Debt burden, coverage, liquidity — average score {#}
+1873	Long-term funding from development institutions
+1874	Long-term bank loans
+1875	Long-term bank loans
+1876	Other long-term loans and borrowings
+1877	Must match “{Q}”.
+1878	Agroholding revenue shares by type of activity
+1879	Shares are counted only from an independent source.
+1880	The company's and the competitor's shares are taken from one source for one period.
+1881	Shares, %
+1882	US dollar (USD)
+1883	Share of the {#} largest customers
+1884	Share = pledges / equity × {#}%
+1885	Share = transactions / total assets × {#}%
+1886	Share of revenue under own trademarks
+1887	Share of revenue with state-regulated prices
+1888	Share of revenue dependent on a single permit or a single regulator
+1889	State share in equity
+1890	Share of debt in foreign currency minus share of revenue in foreign currency: more than {#} p.p. → −{#}; more than {#} p.p. → −{#}
+1891	Share of equity whose ultimate owners (individuals) are not disclosed
+1892	Share of key raw material imported from one country
+1893	Company share in the key segment market
+1894	Share of stone fruit and almonds in orchard revenue
+1895	Share of the largest external supplier of key raw material
+1896	Share of the largest other market participant
+1897	Share of the largest customer in revenue
+1898	Share of the largest supplier of season inputs
+1899	Share of the largest sales market
+1900	Share of the largest sales market (KR region or export country)
+1901	Share of the largest segment in gross profit
+1902	share of the largest customers and markets ({#}): the adjustment assesses the term and binding nature of the contract, {#} — concentration; one does not replace the other
+1903	Share of perennial plantations in crops and horticulture revenue
+1904	The share is not confirmed by an independent source — indicators {#}.A and {#}.B are treated as without data
+1905	Share of loan volume repaid without overdue over {#} days
+1906	Share of loan volume repaid without overdue over {#} days in the volume of all loans received
+1907	Share of irrigated area covered by an agreement with the water user
+1908	Share of variable costs in revenue
+1909	Share of plantation area in full bearing
+1910	Share of annual crop area with own water
+1911	Share of value-added products in revenue
+1912	Share of overdue payables
+1913	Share of fish processing in fisheries revenue
+1914	Market share in the key segment
+1915	Market share not confirmed
+1916	Market share not confirmed by an independent source (National Statistical Committee, the relevant ministry, an industry association, customs statistics, an industry study) → indicators {#}.A and {#}.B are treated as without data
+1917	Share of the largest external supplier in key raw material purchases (excluding the group's own production), %.
+1918	Share of the largest supplier of seeds, fertilisers, crop protection products and fuel in season purchases, %.

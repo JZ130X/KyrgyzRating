@@ -1,0 +1,353 @@
+1	-{#} notch
+2	-{#} notch — worse
+3	— {#} checks: scorecard examples (revenue {#} mln som → {#}; orchard example {#}.{#}; overdue {#} days → {#}; payables {#}% → {#}), boundary rule, scale, stop factors, seasonal debt, rating committee rules and review deadlines, reference results of the training examples calculated by the Python engine.
+4	— No audit; forms {#}–{#} complete
+5	— No audit; forms {#}–{#} complete.
+6	— no change
+7	— will be rescaled proportionally to {#}%
+8	— weight
+9	— weight {#}%, average score {#}
+10	— select —
+11	— select a subsector —
+12	— vote —
+13	— prepares the assessment and the analyst memo, presents the data to the committee; is not a committee member and has no vote
+14	— questionnaire values replace matching fields, everything else stays.
+15	— significant deviation
+16	— changed in “{Q}” (* — differs from the methodology)
+17	— the general rate from “{Q}” is used (
+18	— what comments (required)
+19	— year end: select annual statements and the last full financial year
+20	— all data of the record are copied from
+21	— The best category whose conditions are all met
+22	— The best category whose conditions are all met.
+23	— better
+24	— the largest quarterly
+25	— not set: the NBKR bulletin applies
+27	— NOT APPLIED: no justification (at least
+28	— not applied: the same circumstance is already taken into account in a quantitative adjustment
+29	— not applicable
+30	— not checked —
+31	— new loans in som
+32	— a source for the loan data is needed
+33	— the general rate from “{Q}”.
+34	— recalculated at the market rate
+35	— per methodology
+36	— subsectors:
+37	— the adjustment is not applied yet
+38	— thresholds changed in “{Q}”
+39	— last full year
+40	— applies
+41	— check the subsector selection.
+42	— forecast rating higher than current by {#} notch(es), stress rating lower by {#} notch(es)
+43	— forecast rating lower than current by {#} notch(es)
+44	— program
+45	— currently common for all subsectors
+46	— average score
+47	— stress rating lower than current by {#} notch(es)
+48	— notch from Aaa (best) to Ca (worst).
+49	— current company
+50	— conditions of other outlooks are not met.
+51	— set by committee decision (minutes No.
+52	— the form is cleared and filled from the questionnaire (analyst and rates are kept, assessment date — today).
+53	— worse
+54	— a number from {#} (best level) to {#} (worst).
+57	, FX debt +
+58	, product types:
+59	, ha
+60	, balance sheet date
+61	, balance sheet date —
+62	, balance sheet date {#}.{#}
+63	, assessment date — today;
+64	, days
+65	, documents — in the kyrgyz_rating_files folder next to it (the program runs via the Python server;
+66	, headroom to the notch below
+67	, import −
+68	, sources with a document:
+69	, conflict of interest:
+70	, years
+71	, months
+72	, mln som
+73	, at the balance sheet date
+74	, not more than inflation + {#} p.p. =
+75	, at least
+76	, limit — inflation + {#} p.p. =
+77	, repayments
+78	, confirmed by attached documents —
+79	, coverage on them for reference
+80	, customers:
+81	, outlook “
+82	, forecast
+83	, interest +
+84	, bee colonies
+85	, line
+86	, stress
+87	, amount
+88	, t/year
+89	, t/day
+90	, table
+91	, thou. t/year
+92	, livestock units
+93	, document files:
+94	, cell
+97	; primary production base — average revenue for
+98	; primary production base — average revenue for {#} yrs in last-year prices
+99	; in {#}:
+100	; the seasonal debt rule applies
+101	; the restriction in force is already reflected in {#} (“{Q}”), therefore −{#} and not −{#}
+102	; remaining headroom to the notch below
+103	; documents:
+104	; if the analyst entered an industry rate with a source in the profile, that rate is used.
+105	; raw material stock ({#}.B) is not assessed
+106	; indicators without data or without a source —
+107	; the adjustment requires a separate rating committee decision.
+108	; loans:
+109	; concessional — at the market rate
+110	; margin
+111	; at the balance sheet date
+112	; largest margin decline in a year
+113	; files not found:
+114	; not found:
+115	; new loans
+116	; new capacity +
+117	; processing:
+118	; planned shutdowns
+119	; confirmed by attached documents:
+120	; purchased raw materials C —
+121	; orchard harvest growth +
+122	; orchard harvest growth +{#} mln som
+123	; forecast
+124	; forecast (base case):
+125	; forecast by construction
+126	; market rate {#}–{#}%, threshold {#}–{#}%
+127	; with adjustment
+128	; segments from {#}% of revenue:
+129	; segments from {#}% of revenue:
+130	; seasonal shutdown:
+131	; seasonal debt
+132	; rate
+133	; raw materials
+134	; tables —
+135	; files total:
+136	; d_v
+137	, v_s
+138	; tolerance
+139	; growth
+140	: subfactor weights are set incorrectly — methodology weights are used.
+141	: type
+142	: farming
+143	: vote
+144	: FX debt {#}% − FX revenue {#}% = {#} p.p.
+145	: FX debt {#}% − FX revenue {#}% = −{#} p.p.
+146	: for a year — the annual rate, for LTM and interim statements — the average of monthly rates for the required months (this is how NBKR also calculates the annual rate:
+147	: pledges for owners {#}% of equity
+148	: records of the previous program version)
+149	: value “
+150	: conflict of interest
+151	: {#}-month coefficient {#}×
+152	: not all rows show where the products were delivered — such sales are treated as a separate market “{Q}”.
+153	: no vote specified.
+154	: full name not specified.
+155	: unknown NBKR bulletin industry “
+156	: undisclosed liabilities {#}% of total liabilities
+157	: industry “
+158	: processing
+159	: thresholds
+160	: thresholds “
+161	: interim statements and LTM refer to
+162	: regulated prices from {#}% of revenue (−{#})
+163	: role
+164	: market rate set incorrectly (must be {#}–{#}%) — the general rate is used.
+165	: rate for the company's reporting year
+166	: sales by customer total (
+167	: sales by product total (
+168	: product “
+169	: worst scenario —
+170	: in
+171	: {#} months after the decision, and with outlook “{Q}” — no later than {#} days.
+172	: effective rate
+174	… and
+175	· {#} yrs:
+176	· weight
+177	· weight {#}% · quantitative
+178	· weight {#}% · metric
+179	· weight {#}% · decision table
+180	· segment weight
+181	· segment weight {#}%
+182	· added
+183	· loading…
+184	· modified subsector settings
+185	· changed
+186	· TIN
+187	· key
+188	· conflict of interest:
+189	· coeff.
+190	· Kyrgyz Rating
+191	· cap B{#}
+192	· deviation from the program:
+193	· open now
+194	· against
+195	· result
+196	· same as the program.
+197	“{Q}”
+198	“{Q}” — the final rating is one notch better
+199	“{Q}” — one notch worse
+200	“{Q}” → “{Q}” → “{Q}” — past years will be shifted, only the new year remains to be entered.
+201	“{Q}” gives {#}% of revenue ({#}% or more) — check the subsector selection.
+202	“{Q}” for the year); list of value-added products of its subsector
+203	“{Q}” clears the form; saved assessments remain in the “{Q}” tab.
+204	“{Q}” saves it as PDF.
+205	“{Q}”, “{Q}”
+206	“{Q}”, “{Q}”, “{Q}”
+207	“{Q}”, “{Q}”, “{Q}”.
+208	“{Q}”, review by {#}.{#} — soon
+209	“{Q}”.
+210	“{Q}”).
+211	“From {#}.{#} the EAEU introduces a {#}% duty on imports of dried fruit from third countries:
+212	” — select a subsector from the list.
+213	” — the default industry is used.
+214	” more
+215	” in column “
+216	” is out of the allowed range — the standard one is used.
+217	” is selected, but the justification is shorter than
+218	” gives
+219	” are set incorrectly — methodology thresholds are used.
+220	” no commodity group selected — assigned to “{Q}”.
+221	” not found in the document storage
+222	” not recognised — field skipped.
+223	” not recognised.
+224	”, rate for the company's reporting year
+225	”, row
+226	”): value “
+227	({#} with price regulation)
+228	({#}) list of related parties with transactions and balances for the year; and the list of participants matches the extract from the Ministry of Justice register of legal entities. +{#} point.
+229	({#}) list of related parties with transactions and balances for the year.
+230	({#}) group chart — who owns whom and with what shares;
+231	(→ {#}.A–D)
+232	(→ {#}.A, {#}.B, {#})
+233	(auto: discrepancy {#}%; tolerance {#}% of assets)
+234	(auto: discrepancy {#}%; tolerance {#}%)
+236	(company questionnaire,
+237	(score
+238	(without
+239	(the bulletin has no rate for the reporting period or no subsector is selected)
+240	(the browser storage may be full — use “{Q}”)
+241	(revenue, margin, debt ratios, overdue) is calculated by the formula:
+242	(group
+243	(group I
+244	(balance sheet date not specified — year end used)
+245	(cash + unused credit lines + FFO of the forecast year) / (short-term debt + capex + dividends + refundable advances)
+246	(cash + unused credit lines + FFO of the forecast year) / (short-term debt + capex + dividends + refundable advances)\nWill there be enough cash for mandatory payments over the next {#} months without new loans.
+247	(cash + unused lines + FFO of the forecast year) / (short-term debt
+248	(cash + unused lines + FFO of the forecast year) / (short-term debt — the largest quarterly + capex + dividends + refundable advances) = {#} mln som / {#} mln som =
+249	(cash + unused lines + FFO of the forecast year) / (short-term debt + capex + dividends + refundable advances) = {#} mln som / {#} mln som =
+250	(Cash + unused confirmed lines + FFO for {#} months) / (debt repayments for {#} months + {#} × capex for {#} months + dividends for {#} months): below {#} → −{#}; below {#} → −{#}; below {#} → −{#}
+251	(of which company dossiers:
+252	(changed in settings)
+253	(source
+254	(source:
+255	(adj.
+256	(margin
+257	(less than {#} years — the lowest is taken)
+258	(method.
+259	(highest scores)
+260	(lowest scores)
+261	(for example, kgBB → kgBB+),
+262	(no amount or rate, amount not above zero or rate outside {#}–{#}%).
+263	(no amount or rate).
+264	(new loans, repayments, dividends for {#} months, capex) are treated as {#} when empty: if the company has them — enter them, otherwise liquidity will look better than it is.
+265	(by group)
+266	(default)
+267	(with inflation of {#}% — not more than {#}%).
+268	(checked by the program)
+269	(checked by the program)
+270	(outlook “{Q}”:
+271	(interim)
+272	(the interim period is not confirmed as typical — conversion to annual data is not allowed)
+273	(skipped
+274	(fish processing from {#}% of revenue — group II)
+275	(now
+276	(average rate
+277	(older than {#} years, not counted)
+278	(older than {#} years)
+279	(older than {#} months)
+280	(members with a conflict of interest do not vote).
+281	(effective rate
+282	(effective rate {#}%; no recalculation needed).
+283	(A{#}) on the national scale, outlook —
+284	(Baa{#}) on the national scale, outlook —
+285	(Caa{#}) on the national scale, outlook —
+287	(EBITDA in {#} months —
+288	(EBITDA in {#} months — {#} mln som)
+291	) — {#} = {#}, −{#} notches, result not better than B{#}
+292	) — data entered by the analyst are used in the calculation.
+293	) — check the year and the balance sheet date.
+294	) by more than {#}% — shares are calculated from the table total.
+295	) by more than {#}%.
+296	) and averages for {#} years (
+297	) not above it — interest left as actual.
+298	) below the NBKR key rate
+299	) differs from last year's revenue (
+300	) on the national scale, outlook —
+301	) are treated as debt; {#}–{#}, currency mismatch (C{#}) and crisis liquidity are recalculated.
+302	), industry “
+303	), outlook “
+304	); notch range
+305	); actual
+306	): the committee can only return the assessment for revision or reject it.
+308	{#} — all disclosed; up to {#}% → {#} not better than B ({#}); more than {#}% → no rating is assigned
+309	{#} — forced
+310	{#} — the company is tax-exempt
+311	{#} — all disclosed.
+312	{#} — systemic
+313	{#} — technical
+314	{#} — January, {#} — December.
+325	{#} ({#} with price regulation)
+326	{#} (no events)
+328	{#} / {#} and higher
+331	{#} → {#} not better than B ({#});
+332	{#} + {#} × (age − bearing start year) / (full bearing start − bearing start year)
+333	{#} = {#}, −{#} notches, result not better than B{#} for {#} years
+334	{#} = {#}, result −{#} notches and not better than B{#}
+335	{#} = overdue / total payables × {#}%.
+336	{#} = overdue more than {#} days / total payables (sum of fields {#}–{#}) × {#}%
+337	{#} − residual / replacement value; otherwise — per accounting records.
+338	{#} $/kg ({#}) → {#} ({#}), −{#}%; → {#} ({#}), −{#}% over two years
+339	{#} point
+340	{#} point.
+341	{#} points
+342	{#} Bank credit history
+343	{#} Bank credit history\nFormula:
+344	{#} Bank credit history — {#} (Aaa)
+345	{#} Vertical integration and raw material security
+346	{#} Vertical integration and raw material security\nFormula:
+347	{#} Vertical integration and raw material security — {#}
+348	{#} revenue
+349	{#} Revenue
+350	{#} Revenue for the year
+351	{#}
+352	{#} ha
+353	{#} ha = {#} m²
+354	{#} ha of protected ground = {#} ha.
+355	{#} ha of reduced area ≈ {#} ha of intensive orchard in full bearing
+356	{#} ha of greenhouses = {#} ha.
+357	{#} ha of greenhouses count as {#} ha
+358	{#} ha; standard harvest by year {#} / {#} / {#} t; actual {#} / {#} / {#} t.
+359	{#} Depth and diversity of credit history
+360	{#} Depth and diversity of credit history\nFormula:
+361	{#} Depth and diversity of credit history — {#}
+362	{#} Depth and diversity of credit history — {#} (Aa)
+363	{#} years ago
+364	{#} head
+365	{#} Segment diversification
+366	{#} Segment diversification\nFormula:
+367	{#} Segment diversification — {#}
+368	{#} Segment diversification — {#} (B)
+369	{#} Segment diversification — {#} (Caa)
+370	{#} d.
+371	{#} days
+372	{#} days (no weekends)
+373	{#} days (Mon–Fri)
+374	{#} days (Mon–Sat)
+376	{#} Share of overdue payables
+377	{#} units/year
+378	{#} of the KR Law “{Q}” of {#} March {#} No. {#}), major transactions are approved by the general meeting of shareholders (Art.

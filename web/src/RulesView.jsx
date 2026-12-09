@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { cfg, subsectorParams, defaultSettings, fmtPct } from './engine.js';
 import { SubsectorProfile } from './SubsectorView.jsx';
-import { Icon } from './ui.jsx';
+import { Icon, SubIcon } from './ui.jsx';
 import { num, catTone } from './format.js';
 import { SF, ratingMeaning } from './labels.js';
 
@@ -211,7 +211,7 @@ export default function RulesView({ settings, ctx }) {
       <Sec id="subs" title="10. Подсекторы: группы, сырьё, продукция с добавленной стоимостью">
         <p className="small">Подсектор выбирается в профиле компании. Правило выбора (раздел А.2): основной подсектор — тот, на который приходится 60% выручки и больше; если ни один не даёт 60%, а два и больше дают по 15% — интегрированный агрохолдинг; иначе — подсектор с наибольшей долей. Для агрохолдинга программа проверяет это правило по введённым долям выручки.</p>
         <div className="tbl-wrap"><table className="tbl small"><thead><tr><th>Подсектор</th><th>Группа маржи</th><th>Ключевое сырьё</th><th>Засчитывается в 1.3.А</th><th>Не засчитывается</th></tr></thead>
-          <tbody>{cfg.subsector_order.map((c) => { const s = cfg.subsectors[c]; return <tr key={c} className={c === code ? 'hl' : ''}><td><b>{s.icon} {s.name}</b><div className="muted">{s.desc}</div></td><td>{s.group === 'MIX' ? 'смешанная' : s.group}{cfg.seasonal_subs.includes(c) ? '; сезонный долг' : ''}</td><td>{s.raw}</td><td>{s.va_yes}</td><td>{s.va_no}</td></tr>; })}</tbody></table></div>
+          <tbody>{cfg.subsector_order.map((c) => { const s = cfg.subsectors[c]; return <tr key={c} className={c === code ? 'hl' : ''}><td><b style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><SubIcon code={c} size={16} tile={false} />{s.name}</b><div className="muted">{s.desc}</div></td><td>{s.group === 'MIX' ? 'смешанная' : s.group}{cfg.seasonal_subs.includes(c) ? '; сезонный долг' : ''}</td><td>{s.raw}</td><td>{s.va_yes}</td><td>{s.va_no}</td></tr>; })}</tbody></table></div>
       </Sec>
 
       <Sec id="garden" title="11. Многолетние насаждения: нормативы и фазы">
@@ -226,8 +226,8 @@ export default function RulesView({ settings, ctx }) {
           <tbody>
             <tr><td>1. Системная</td><td>Решение или рекомендация НБКР или Правительства; режим ЧС; после неё нет просрочки более 30 дней</td><td>Не учитывается</td></tr>
             <tr><td>2. Техническая</td><td>Перенос под сезон, пролонгация или рефинансирование на рыночных условиях без списаний и снижения ставки</td><td>Не учитывается</td></tr>
-            <tr><td>3. Вынужденная</td><td>Трудности самой компании без уменьшения стоимости требований кредитора; первая за 36 месяцев</td><td>6.1 не лучше 10,5 и −1 ступень на 36 месяцев</td></tr>
-            <tr><td>4. Приравненная к дефолту</td><td>Списание, капитализация процентов без процентов на них, ставка ниже рыночной (ниже прежней более чем на 3 п.п. и ниже средней ставки НБКР, кроме госсубсидии), вторая вынужденная за 36 месяцев, просрочка более 30 дней после реструктуризации</td><td>Дефолт: 6.1 = 20, −2 ступени, итог не лучше B1, 6.3 не лучше 18 на 5 лет</td></tr>
+            <tr><td>3. Вынужденная</td><td>Трудности самой компании без уменьшения стоимости требований кредитора; первая за 36 месяцев</td><td>6.1 не лучше 10,5 на 36 месяцев (отдельной корректировки нет)</td></tr>
+            <tr><td>4. Приравненная к дефолту</td><td>Списание, капитализация процентов без процентов на них, ставка ниже рыночной (ниже прежней более чем на 3 п.п. и ниже средней ставки НБКР, кроме госсубсидии), вторая вынужденная за 36 месяцев, просрочка более 30 дней после реструктуризации</td><td>Дефолт: 6.1 = 20, −2 ступени, итог не лучше B1 на 5 лет</td></tr>
           </tbody></table>
         <p className="small">Без справки кредитора или документов о ЧС реструктуризация относится к виду 3. Несколько реструктуризаций — учитывается худший вид.</p>
       </Sec>
