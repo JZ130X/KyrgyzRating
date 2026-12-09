@@ -1,0 +1,12 @@
+node_modules/
+web/dist/
+__pycache__/
+*.pyc
+tools/cases.json
+tools/js_out.json
+tools/process_cases.json
+kg_agro_rating_archive.json
+kyrgyz_rating_archive.json
+kyrgyz_rating_settings.json
+kyrgyz_rating_files/
+.DS_Store

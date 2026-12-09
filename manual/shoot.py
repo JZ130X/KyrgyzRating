@@ -512,8 +512,15 @@ async def main():
             await unmark(pg)
         if want('adj'):
             await top(pg, L(pg, '#card-adj'), 100)
-            await mark(pg, [{'loc': L(pg, '#f_state_share'), 'n': 1}, {'loc': L(pg, '#f_fx_debt'), 'n': 2}, {'loc': L(pg, '#card-adj .calcline'), 'n': 3}])
-            await shot(pg, 'adj', L(pg, '#card-adj'), pad=8)
+            await pg.select_option('#f_q_keyman', 'm1'); await pg.wait_for_timeout(200)
+            await pg.fill('#f_q_keyman_why', 'Директор-учредитель ведёт все переговоры с банками и покупателями; заместителя с доверенностью нет (устав, приказы 2025 г.)'); await pg.wait_for_timeout(250)
+            await pg.mouse.move(5, 5); await pg.locator('#f_q_keyman_why').blur(); await pg.wait_for_timeout(200)
+            await mark(pg, [{'loc': L(pg, '#f_q_keyman'), 'n': 1}, {'loc': L(pg, '#f_q_keyman_why'), 'n': 2}, {'loc': L(pg, '#card-adj .calcline'), 'n': 3}])
+            await pg.evaluate("document.querySelectorAll('.topbar, .toolbar-sticky, .inp-toolbar').forEach(e => e.style.visibility = 'hidden')")
+            await shot(pg, 'adj', [L(pg, '.field:has(#f_ind_level)'), L(pg, '#card-adj .calcline')], pad=12)
+            await pg.evaluate("document.querySelectorAll('.topbar, .toolbar-sticky, .inp-toolbar').forEach(e => e.style.visibility = '')")
+            await unmark(pg)
+            await pg.select_option('#f_q_keyman', ''); await pg.wait_for_timeout(250)
             await unmark(pg)
         if want('result'):
             await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(200)
@@ -576,7 +583,7 @@ async def main():
         await tab(pg, 'Прогноз и стресс')
         if want('fc_inputs'):
             await mark(pg, [{'loc': L(pg, '#f_bp_none'), 'n': 1}, {'loc': L(pg, '#f_bp_growth'), 'n': 2}, {'loc': L(pg, '#f_new_loans'), 'n': 3},
-                            {'loc': L(pg, '#f_v_share'), 'n': 4}, {'loc': L(pg, '#f_seg_raw_DAI'), 'n': 5}, {'loc': L(pg, '#f_f_event'), 'n': 6}])
+                            {'loc': L(pg, '#f_v_share'), 'n': 4}, {'loc': L(pg, '#f_seg_raw_DAI'), 'n': 5}, {'loc': L(pg, '#f_f_event'), 'n': 6}, {'loc': L(pg, '#f_newcap_yes'), 'n': 7}])
             await shot(pg, 'fc_inputs', L(pg, '.work-main .card').first, pad=8, extra_h=0)
             await unmark(pg)
         if want('fc_table'):
@@ -609,7 +616,7 @@ async def main():
 
         # Недостаточно данных
         if want('insufficient'):
-            await pg.click('#btn-new'); await pg.wait_for_timeout(200); await dismiss(pg)
+            await pg.click('#btn-actions'); await pg.click('#btn-new'); await pg.wait_for_timeout(200); await dismiss(pg)
             await tab(pg, 'Ввод данных')
             await pg.fill('#f_company', 'ОсОО «Новая компания»'); await pg.select_option('#f_subsector', 'FED'); await pg.wait_for_timeout(200)
             await pg.click('button:has-text("Раскрыть всё")'); await pg.wait_for_timeout(200)
@@ -623,20 +630,27 @@ async def main():
         await demo(pg, 'Ала-Тоо')
         if want('report'):
             await tab(pg, 'Отчёт')
-            await mark(pg, [{'loc': L(pg, 'button:has-text("Печать / PDF")'), 'n': 1}, {'loc': L(pg, 'button:has-text("Скачать отчёт")'), 'n': 2},
-                            {'loc': L(pg, '.report .rep-marking'), 'n': 3}, {'loc': L(pg, '.report .rep-result'), 'n': 4}, {'loc': L(pg, '.report .rep-kv'), 'n': 5},
-                            {'loc': L(pg, '#btn-dossier'), 'n': 6}])
+            await mark(pg, [{'loc': L(pg, '.doc-actions button:has-text("Печать")'), 'n': 1}, {'loc': L(pg, '#btn-report-pdf'), 'n': 2}, {'loc': L(pg, '#btn-report-more'), 'n': 3},
+                            {'loc': L(pg, '.report .rep-marking'), 'n': 4}, {'loc': L(pg, '.report .rep-result'), 'n': 5}, {'loc': L(pg, '.report .rep-kv'), 'n': 6}])
             await shot(pg, 'report', L(pg, '.content'), pad=0, extra_h=0)
             await unmark(pg)
+        if want('lang_en'):
+            await tab(pg, 'Отчёт')
+            await pg.click('#lang-en'); await pg.wait_for_timeout(500)
+            await mark(pg, [{'loc': L(pg, '.lang-toggle'), 'n': 1}, {'loc': L(pg, '#btn-report-pdf'), 'n': 2}])
+            await shot(pg, 'lang_en', [L(pg, '.topbar'), L(pg, '.report .rep-kv')], pad=0)
+            await unmark(pg)
+            await pg.click('#lang-ru'); await pg.wait_for_timeout(400)
         if want('memo'):
             await tab(pg, 'Аналитическая записка')
             await pg.wait_for_timeout(300)
             await shot(pg, 'memo', L(pg, '.content'), pad=0, extra_h=0)
         if want('anketa'):
             await tab(pg, 'Ввод данных')
-            await pg.click('button:has-text("Анкета")'); await pg.wait_for_timeout(250)
-            await mark(pg, [{'loc': L(pg, '#btn-anketa-load'), 'n': 1, 'at': 'l'}, {'loc': L(pg, '#btn-anketa-xlsx'), 'n': 2, 'at': 'l'}, {'loc': L(pg, '#btn-anketa-docx'), 'n': 3, 'at': 'l'}])
-            await shot(pg, 'anketa', [L(pg, 'button:has-text("Анкета")'), L(pg, '#btn-anketa-docx')], pad=16, extra_w=60)
+            await pg.click('#btn-actions'); await pg.wait_for_timeout(250)
+            await mark(pg, [{'loc': L(pg, '#btn-new'), 'at': 'l', 'n': 1}, {'loc': L(pg, '#btn-open'), 'at': 'l', 'n': 2}, {'loc': L(pg, '#btn-save-json'), 'at': 'l', 'n': 3}, {'loc': L(pg, '#btn-dossier-top'), 'at': 'l', 'n': 4}, {'loc': L(pg, '#btn-archive-csv'), 'at': 'l', 'n': 5},
+                            {'loc': L(pg, '#btn-anketa-load'), 'at': 'l', 'n': 6}, {'loc': L(pg, '#btn-anketa-xlsx'), 'at': 'l', 'n': 7}, {'loc': L(pg, '#btn-anketa-docx'), 'at': 'l', 'n': 8}, {'loc': L(pg, '#btn-anketa-docs'), 'at': 'l', 'n': 9}, {'loc': L(pg, '#btn-anketa-shr'), 'at': 'l', 'n': 10}])
+            await shot(pg, 'anketa', [L(pg, '#btn-actions'), L(pg, '.menu-pop')], pad=16, extra_w=60)
             await unmark(pg)
             await pg.keyboard.press('Escape'); await pg.mouse.click(5, 5); await pg.wait_for_timeout(150)
         if want('save'):
