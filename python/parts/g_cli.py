@@ -830,6 +830,8 @@ def serve(port=8765, html_path=None, archive_path=None):
     files_path = files_dir(archive_path)
     max_bytes = DOCS_CFG["max_mb"] * 1024 * 1024
     lock = threading.Lock()
+    allowed_hosts = {"127.0.0.1:%d" % port, "localhost:%d" % port}
+    allowed_origins = {"http://" + h for h in allowed_hosts}
 
     class H(BaseHTTPRequestHandler):
         def _send(self, code, body, ctype="application/json; charset=utf-8"):
@@ -837,9 +839,9 @@ def serve(port=8765, html_path=None, archive_path=None):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(data)))
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Id")
-            self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(data)
@@ -847,8 +849,32 @@ def serve(port=8765, html_path=None, archive_path=None):
         def _json(self, code, obj):
             self._send(code, json.dumps(obj, ensure_ascii=False))
 
+        # Сервер отвечает только самой программе: интерфейс загружается с этого же адреса,
+        # запросы других сайтов (CORS) не разрешаются.
+        def _host_ok(self):
+            host = (self.headers.get("Host") or "").strip().lower()
+            return host in allowed_hosts
+
+        def _origin_ok(self):
+            origin = (self.headers.get("Origin") or "").strip().lower()
+            return not origin or origin in allowed_origins
+
+        def _guard(self, write=False):
+            if not self._host_ok():
+                self._json(403, {"error": "запрос не к адресу программы"})
+                return False
+            if write:
+                if not self._origin_ok():
+                    self._json(403, {"error": "запрос с другого сайта отклонён"})
+                    return False
+                ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if ctype not in ("application/json", "application/octet-stream"):
+                    self._json(415, {"error": "неверный тип данных запроса"})
+                    return False
+            return True
+
         def do_OPTIONS(self):
-            self._send(204, b"")
+            self._json(403, {"error": "запросы с других сайтов не разрешены"})
 
         def _file(self, u):
             fid = u.path[len("/api/files/"):]
@@ -874,6 +900,8 @@ def serve(port=8765, html_path=None, archive_path=None):
             self.wfile.write(data)
 
         def do_GET(self):
+            if not self._guard():
+                return
             u = urlparse(self.path)
             if u.path.startswith("/api/files/"):
                 return self._file(u)
@@ -907,6 +935,8 @@ def serve(port=8765, html_path=None, archive_path=None):
                 self._json(404, {"error": "not found"})
 
         def do_DELETE(self):
+            if not self._host_ok() or not self._origin_ok():
+                return self._json(403, {"error": "запрос с другого сайта отклонён"})
             u = urlparse(self.path)
             if u.path != "/api/archive":
                 return self._json(404, {"error": "not found"})
@@ -919,7 +949,14 @@ def serve(port=8765, html_path=None, archive_path=None):
                 self._json(400, {"error": str(ex)})
 
         def do_POST(self):
-            n = int(self.headers.get("Content-Length", "0"))
+            if not self._guard(write=True):
+                return
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                return self._json(400, {"error": "неверная длина запроса"})
+            if n < 0:
+                return self._json(400, {"error": "неверная длина запроса"})
             if self.path.split("?")[0] == "/api/files":
                 if n > max_bytes:
                     left = n
