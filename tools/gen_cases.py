@@ -103,7 +103,7 @@ for i in range(n):
                                  "subsidy": random.random() < 0.2})
                 elif t == "gardens":
                     rows.append({"kind": random.choice([g["key"] for g in K.GARDEN_KINDS]), "year": random.randint(1980, 2026), "area": random.choice([5, 12.5, 40]),
-                                 "trees": random.choice([0, 500, 12000]), "lost": random.randint(0, 300), "sick": random.randint(0, 100),
+                                 "trees": random.choice([0, 500, 12000, 4000, 7500, 4500, 20000]), "lost": random.randint(0, 300), "sick": random.randint(0, 100),
                                  "land": random.choice(["own", "lease", "none"]), "lease_end": random.randint(2025, 2045), "drip": random.random() < 0.5,
                                  "net": random.random() < 0.5, "frost": random.random() < 0.3, "cert": random.random() < 0.5})
                 elif t == "equip":

@@ -84,6 +84,9 @@ export function runChecks() {
   chk('Бюллетень НБКР: животноводство за 2025 год → «сельское хозяйство» 17,35%', rn.b4.int.market_src === 'nbkr' && Math.abs(rn.b4.int.market - 0.1735) < 1e-12);
   const [sn2] = normalizeSettings({ nbkr: nbs, subsectors: { PRM: { market_rate: 19 } } });
   chk('Своя ставка подсектора важнее бюллетеня', compute(pz, sn2).b4.int.market_src === 'sub');
+  const [sn4] = normalizeSettings({ nbkr: { title: 'Бюллетень НБКР', new: { years: { 2025: { ind: [15.95, 5114], total: [16.8, 90000] } }, months: {} } } });
+  const rt = compute(pz, sn4);
+  chk('Нет ставки отрасли в бюллетене → ставка НБКР по всем кредитам в сомах 16,8%', rt.b4.int.market_src === 'nbkr_total' && Math.abs(rt.b4.int.market - 0.168) < 1e-12);
   const mon = {};
   for (let m = 1; m <= 12; m++) mon['2025-' + String(m).padStart(2, '0')] = { agri: [16 + m * 0.1, 10 * m] };
   const [sn3] = normalizeSettings({ nbkr: { title: 'Бюллетень НБКР', new: { years: {}, months: mon } } });

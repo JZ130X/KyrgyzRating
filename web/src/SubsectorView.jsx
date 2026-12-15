@@ -55,11 +55,11 @@ export function subsectorRows(code, settings, ctx) {
     const lyRate = nb && ly && p.nbkr_sector && nb.new.years[ly][p.nbkr_sector] ? nb.new.years[ly][p.nbkr_sector][0] : null;
     let txt;
     if (p.changed.market) txt = `${fmtPct(cur ? cur.market_rate : p.market_rate)}% — ставка подсектора, изменена в «Настройках» (важнее бюллетеня НБКР)`;
-    else if (cur && cur.market_src === 'nbkr') txt = `${fmtPct(cur.market_rate)}% — ${cur.market_note}`;
+    else if (cur && (cur.market_src === 'nbkr' || cur.market_src === 'nbkr_total')) txt = `${fmtPct(cur.market_rate)}% — ${cur.market_note}`;
     else if (cur && cur.market_src === 'segments') txt = `${fmtPct(cur.market_rate)}% — по долям сегментов: ${cur.market_note}`;
     else if (nb && p.nbkr_sector && !cur) txt = `${nb.title}: отрасль «${NBKR_SECTOR_NAMES[p.nbkr_sector]}», ставка за отчётный год компании` + (lyRate !== null ? ` (${ly} г. — ${fmtPct(lyRate)}%)` : '');
     else if (nb && code === 'INT' && !cur) txt = 'по долям сегментов: у каждого сегмента — ставка его подсектора из бюллетеня НБКР';
-    else txt = `${fmtPct(cur ? cur.market_rate : p.market_rate)}% — ` + (nb && cur ? 'в бюллетене НБКР нет ставки за отчётный период, общая ставка из «Настроек»' : p.market_glob === 16 ? 'по методологии (общая для всех подсекторов)' : 'общая ставка из «Настроек»');
+    else txt = `${fmtPct(cur ? cur.market_rate : p.market_rate)}% — ` + (nb && cur ? 'в бюллетене НБКР нет ставки за отчётный период, резервная ставка из «Настроек»' : p.market_glob === 16 ? 'резервная ставка по методологии (бюллетень НБКР не загружен)' : 'резервная ставка из «Настроек»');
     const own = cur && ctx.raw ? parseNum(ctx.raw.mkt_rate) : null;
     const ownOk = own !== null && own >= 0.1 && own <= 100 && String(ctx.raw.s_mkt_rate || '').trim() !== '';
     const LL = cur && ctx.raw ? loansRate({ ...ctx, warnings: [] }) : null;

@@ -1074,23 +1074,46 @@ export function gardenPhase(kind, age) {
   if (age <= g.end) return ['decline', 0.7];
   return ['old', 0.4];
 }
+export function gardenType(kind, trees, area) {
+  const g = GARDEN[kind];
+  const fam = g.family;
+  const dens = isNum(trees) && trees > 0 && isNum(area) && area > 0 ? trees / area : null;
+  if (!fam || dens === null) return [kind, g.yield, dens];
+  const types = C.garden_kinds.filter((x) => x.family === fam).sort((a, b) => a.dmin - b.dmin);
+  let eff = types[0];
+  for (const x of types) if (dens >= x.dmin) eff = x;
+  let norm = eff.yield;
+  for (let i = 1; i < types.length; i++) {
+    const b = types[i].dmin;
+    const lo = b * (1 - C.garden_zone), hi = b * (1 + C.garden_zone);
+    if (lo <= dens && dens <= hi) {
+      const n1 = types[i - 1].yield, n2 = types[i].yield;
+      norm = n1 + ((n2 - n1) * (dens - lo)) / (hi - lo);
+    }
+  }
+  return [eff.key, norm, dens];
+}
 export function gardenRows(ctx) {
   const out = [];
   const hy = ctx.harvest_year;
   for (const r of gtable(ctx, 'gardens')) {
-    const kind = r.kind;
-    if (!(kind in GARDEN) || !isNum(r.year) || !isNum(r.area) || r.area <= 0 || hy === null) continue;
+    if (!(r.kind in GARDEN) || !isNum(r.year) || !isNum(r.area) || r.area <= 0 || hy === null) continue;
+    const [kind, nrm, dens] = gardenType(r.kind, r.trees, r.area);
     const g = GARDEN[kind];
     const age = hy - Math.trunc(r.year);
     const [ph, coef] = gardenPhase(kind, age);
     const d = { ...r };
+    d.eff_kind = kind;
+    d.density = dens;
+    d.norm_t = nrm;
+    d.kind_changed = kind !== r.kind;
     d.age = age;
     d.phase = ph;
     d.coef = coef;
     d.norm = [];
     for (let k = 0; k < 3; k++) {
       const a = age - k;
-      d.norm.push(a < 0 ? 0.0 : gardenPhase(kind, a)[1] * r.area * g.yield);
+      d.norm.push(a < 0 ? 0.0 : gardenPhase(kind, a)[1] * r.area * nrm);
     }
     d.nat_k = ph === 'full' ? (g.intensive ? 5 : 2) : 1;
     let remaining = g.end - age;
@@ -1107,6 +1130,9 @@ export function gardenRows(ctx) {
 }
 function gardenCalc(ctx) {
   const rows = gardenRows(ctx);
+  for (const r of rows) {
+    if (r.kind_changed) ctx.warnings.push('Квартал «' + (r.name || 'без названия') + '»: густота ' + fmtNum(r.density, 0) + ' деревьев на 1 га соответствует типу «' + GARDEN[r.eff_kind].name + '», а не выбранному «' + GARDEN[r.kind].name + '» — расчёт по густоте.');
+  }
   const ok = srcOk(ctx, 's21g');
   const res = { rows };
   let area = 0, aFull = 0, aLand = 0, lossA = 0, lossS = 0;
@@ -2019,7 +2045,7 @@ function warnOnce(ctx, msg) {
   if (!ctx.warnings.includes(msg)) ctx.warnings.push(msg);
 }
 export const MARKET_SRC = { loans: 'средневзвешенная ставка по кредитам компании', input: 'ставка аналитика для отрасли', sub: 'ставка подсектора из «Настроек»',
-  nbkr: 'ставка из бюллетеня НБКР', segments: 'по долям сегментов агрохолдинга', all: 'общая ставка из «Настроек»' };
+  nbkr: 'ставка из бюллетеня НБКР', nbkr_total: 'средневзвешенная ставка НБКР по всем кредитам в сомах', segments: 'по долям сегментов агрохолдинга', all: 'резервная ставка из «Настроек»' };
 export function fmtPct(x) {
   return fmtNum(x, 2).replace(/0+$/, '').replace(/,$/, '');
 }
@@ -2262,7 +2288,15 @@ function subMarket(st, ctx, c) {
   if (nb !== null && sec !== null) {
     const [r, lab] = nbkrRate(nb, sec, nbkrPeriod(ctx.raw));
     if (r !== null) return [q(r, 2), 'nbkr', nb.title + ', табл. IV.2.19: ' + C.nbkr_sector_names[sec] + ', ' + lab + ' — новые кредиты в сомах'];
-    const msg = 'Бюллетень НБКР (' + nb.title + '), отрасль «' + C.nbkr_sector_names[sec] + '»: ' + lab + ' — используется общая ставка из «Настроек» (' + fmtPct(st.market_rate) + '%).';
+    if (sec !== 'total') {
+      const [rt, labt] = nbkrRate(nb, 'total', nbkrPeriod(ctx.raw));
+      if (rt !== null) {
+        const mt = 'Бюллетень НБКР (' + nb.title + '), отрасль «' + C.nbkr_sector_names[sec] + '»: ' + lab + ' — используется средневзвешенная ставка по всем кредитам в сомах (' + fmtPct(q(rt, 2)) + '%).';
+        if (!ctx.warnings.includes(mt)) ctx.warnings.push(mt);
+        return [q(rt, 2), 'nbkr_total', nb.title + ', табл. IV.2.19: ' + C.nbkr_sector_names.total + ', ' + labt + ' — новые кредиты в сомах'];
+      }
+    }
+    const msg = 'Бюллетень НБКР (' + nb.title + '), отрасль «' + C.nbkr_sector_names[sec] + '»: ' + lab + ' — используется резервная ставка из «Настроек» (' + fmtPct(st.market_rate) + '%).';
     if (!ctx.warnings.includes(msg)) ctx.warnings.push(msg);
   }
   return [st.market_rate, 'all', null];
@@ -2352,9 +2386,9 @@ function forecastBase(ctx, series, m3) {
         let add = 0;
         for (const r of gardenRows(ctx)) {
           if (r.phase === 'young' || r.phase === 'entering') {
-            const nxt = gardenPhase(r.kind, r.age + 1)[1];
+            const nxt = gardenPhase(r.eff_kind, r.age + 1)[1];
             const inc = nxt - r.coef;
-            if (inc > 0) add += inc * r.area * GARDEN[r.kind].yield;
+            if (inc > 0) add += inc * r.area * r.norm_t;
           }
         }
         gadd = 0.5 * add * price;

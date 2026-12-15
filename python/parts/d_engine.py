@@ -224,7 +224,14 @@ def _sub_market(st, ctx, c):
         r, lab = nbkr_rate(nb, sec, period_info(ctx["raw"]))
         if r is not None:
             return q(r, 2), "nbkr", "%s, табл. IV.2.19: %s, %s — новые кредиты в сомах" % (nb["title"], NBKR_SECTOR_NAMES[sec], lab)
-        msg = "Бюллетень НБКР (%s), отрасль «%s»: %s — используется общая ставка из «Настроек» (%s%%)." % (nb["title"], NBKR_SECTOR_NAMES[sec], lab, fmt_pct(st["market_rate"]))
+        if sec != "total":
+            rt, labt = nbkr_rate(nb, "total", period_info(ctx["raw"]))
+            if rt is not None:
+                msg = "Бюллетень НБКР (%s), отрасль «%s»: %s — используется средневзвешенная ставка по всем кредитам в сомах (%s%%)." % (nb["title"], NBKR_SECTOR_NAMES[sec], lab, fmt_pct(q(rt, 2)))
+                if msg not in ctx["warnings"]:
+                    ctx["warnings"].append(msg)
+                return q(rt, 2), "nbkr_total", "%s, табл. IV.2.19: %s, %s — новые кредиты в сомах" % (nb["title"], NBKR_SECTOR_NAMES["total"], labt)
+        msg = "Бюллетень НБКР (%s), отрасль «%s»: %s — используется резервная ставка из «Настроек» (%s%%)." % (nb["title"], NBKR_SECTOR_NAMES[sec], lab, fmt_pct(st["market_rate"]))
         if msg not in ctx["warnings"]:
             ctx["warnings"].append(msg)
     return st["market_rate"], "all", None
@@ -1064,6 +1071,27 @@ def garden_phase(kind, age):
         return "decline", 0.7
     return "old", 0.4
 
+def garden_type(kind, trees, area):
+    """Тип сада по густоте и норматив урожайности с переходной зоной у границ типов (т/га)."""
+    g = GARDEN[kind]
+    fam = g.get("family")
+    dens = trees / area if is_num(trees) and trees > 0 and is_num(area) and area > 0 else None
+    if not fam or dens is None:
+        return kind, g["yield"], dens
+    types = sorted([x for x in GARDEN_KINDS if x.get("family") == fam], key=lambda x: x["dmin"])
+    eff = types[0]
+    for x in types:
+        if dens >= x["dmin"]:
+            eff = x
+    norm = eff["yield"]
+    for i in range(1, len(types)):
+        b = types[i]["dmin"]
+        lo, hi = b * (1 - GARDEN_ZONE), b * (1 + GARDEN_ZONE)
+        if lo <= dens <= hi:
+            n1, n2 = types[i - 1]["yield"], types[i]["yield"]
+            norm = n1 + (n2 - n1) * (dens - lo) / (hi - lo)
+    return eff["key"], norm, dens
+
 def garden_rows(ctx):
     out = []
     hy = ctx["harvest_year"]
@@ -1071,10 +1099,15 @@ def garden_rows(ctx):
         kind = r.get("kind")
         if kind not in GARDEN or not is_num(r.get("year")) or not is_num(r.get("area")) or r["area"] <= 0 or hy is None:
             continue
+        kind, nrm, dens = garden_type(kind, r.get("trees"), r["area"])
         g = GARDEN[kind]
         age = hy - int(r["year"])
         ph, coef = garden_phase(kind, age)
         d = dict(r)
+        d["eff_kind"] = kind
+        d["density"] = dens
+        d["norm_t"] = nrm
+        d["kind_changed"] = kind != r.get("kind")
         d["age"] = age
         d["phase"] = ph
         d["coef"] = coef
@@ -1084,7 +1117,7 @@ def garden_rows(ctx):
             if a < 0:
                 d["norm"].append(0.0)
             else:
-                d["norm"].append(garden_phase(kind, a)[1] * r["area"] * g["yield"])
+                d["norm"].append(garden_phase(kind, a)[1] * r["area"] * nrm)
         # фактор приведённой площади (1.6)
         if ph == "full":
             d["nat_k"] = 5 if g["intensive"] else 2
@@ -1111,6 +1144,10 @@ def garden_rows(ctx):
 
 def garden_calc(ctx):
     rows = garden_rows(ctx)
+    for r in rows:
+        if r["kind_changed"]:
+            ctx["warnings"].append("Квартал «%s»: густота %s деревьев на 1 га соответствует типу «%s», а не выбранному «%s» — расчёт по густоте." % (
+                r.get("name") or "без названия", fmt_num(r["density"], 0), GARDEN[r["eff_kind"]]["name"], GARDEN[r["kind"]]["name"]))
     ok = src_ok(ctx, "s21g")
     res = {"rows": rows}
     area = 0

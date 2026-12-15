@@ -6,7 +6,7 @@
 # Эталонные хэши результатов обучающих примеров: любое изменение формул меняет хэш
 GOLDEN = {
     "dairy": "5857f2a374303ddee685cda07741f56acdc037365313d7232ca99a8b3673d5fe",
-    "garden": "feecf84d8d344fe90cb682f594cc0f7542e96be6ba17663d5af5b625962f93c1",
+    "garden": "56d2e8d2456ced76bb0c1ee092d7856734b073e444b6e84d68231c2f13818978",
     "mill": "96d24d430748c673a0142e94d12ee30cfc5f9172a85b7d6bb246cf5e9de46caf",
     "holding": "5715bd44a6c60addbd04bd005f59e5651d6c685db617b9f0b35e25af229a5106",
     "problem": "52b3ea1e563edfdd2abaa17b85bdfe7b97f9c3821d40aed378f1ee96562ecead",
@@ -37,7 +37,9 @@ def selftest(verbose=False):
     chk("2.1.7: балл 2.1 = 8,00", g["sf"]["2.1"]["score"] == 8.0, g["sf"]["2.1"]["score"])
     chk("2.1.7: приведённая площадь 390 га → 13,62", g["sf"]["1.6"]["value"] == 390 and g["sf"]["1.6"]["score"] == 13.62, g["sf"]["1.6"]["score"])
     gc = parts[1]["garden"]
-    chk("2.1.7: нормативный сбор 2 200 + 2 050 + 1 840 т", [q(x, 6) for x in gc["norms"]] == [2200, 2050, 1840], gc["norms"])
+    chk("2.1.7: нормативный сбор 2 871 + 2 655 + 2 385 т", [q(x, 6) for x in gc["norms"]] == [2871, 2655, 2385], gc["norms"])
+    chk("Сад: густота 800 → полуинтенсивная, норматив 14,5 т/га (переходная зона)", garden_type("apple_int", 8000, 10)[:2] == ("apple_semi", 14.5))
+    chk("Сад: густота 2 400 → интенсивная, 45 т/га; 1 000 → 20 т/га; 500 → 9 т/га", garden_type("apple_trad", 24000, 10)[:2] == ("apple_int", 45.0) and garden_type("apple_int", 10000, 10)[1] == 20 and garden_type("apple_int", 5000, 10)[1] == 9)
     b = _base()
     b.update({"r61_report": "yes", "i61_max36": 12})
     r = compute(b)
@@ -568,6 +570,9 @@ def selftest(verbose=False):
     chk("Нет ставки за отчётный год → общая ставка и предупреждение", r24["b4"]["int"]["market_src"] == "all" and any("нет годовой ставки за 2024 год" in w for w in r24["warnings"]))
     so2, _n2 = normalize_settings({"nbkr": nbs, "subsectors": {"PRM": {"market_rate": 19}}})
     chk("Своя ставка подсектора важнее бюллетеня", compute(pz2, so2)["b4"]["int"]["market_src"] == "sub")
+    s_t, _n = normalize_settings({"nbkr": {"title": "Бюллетень НБКР", "new": {"years": {"2025": {"ind": [15.95, 5114.0], "total": [16.8, 90000.0]}}, "months": {}}}})
+    r_t = compute(pz2, s_t)
+    chk("Нет ставки отрасли в бюллетене → ставка НБКР по всем кредитам в сомах 16,8%", r_t["b4"]["int"]["market_src"] == "nbkr_total" and abs(r_t["b4"]["int"]["market"] - 0.168) < 1e-12, r_t["b4"]["int"]["market_src"])
     chk("Ставка аналитика с источником важнее бюллетеня", compute(dict(pz2, mkt_rate=14, s_mkt_rate="справка банка"), sb)["b4"]["int"]["market_src"] == "input")
     so3, _n3 = normalize_settings({"nbkr": nbs, "subsectors": {"PRM": {"nbkr_sector": "ind"}}})
     chk("Отрасль бюллетеня для подсектора меняется в настройках: животноводство → промышленность 15,95%", abs(compute(pz2, so3)["b4"]["int"]["market"] - 0.1595) < 1e-12)

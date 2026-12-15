@@ -105,6 +105,8 @@ async def main():
         exp24 = K.q(py['new']['years']['2024']['agri'][0], 2)
         ok('Профиль: ставка бюллетеня за 2024 год (%.2f%%) взята автоматически' % exp24, r['b4']['int']['market_src'] == 'nbkr' and abs(r['b4']['int']['market'] * 100 - exp24) < 1e-9, (r['b4']['int'].get('market'), r['b4']['int'].get('market_src')))
         ok('В профиле показано, какую ставку взяла программа', ('%.2f' % exp24).replace('.', ',') in await pg.locator('#nbkr-profile').inner_text())
+        _pt = await pg.locator('#nbkr-profile').inner_text(); print('   ', _pt[:260])
+        ok('В профиле напоминание: бюллетень обновляется ежемесячно до 25-го числа', 'не позднее 25-го числа' in _pt and 'последний месяц в данных:' in _pt)
         await pg.click('.nav-btn:has-text("Самопроверка")'); await pg.wait_for_timeout(1500)
         ok('Самопроверка в браузере: все пройдены', await pg.locator('text=Все проверки пройдены').count() > 0)
         ok('Ошибок JavaScript нет', not errs, errs[:3])

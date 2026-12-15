@@ -141,7 +141,7 @@ def _warn_once(ctx, msg):
         ctx["warnings"].append(msg)
 
 MARKET_SRC = {"loans": "средневзвешенная ставка по кредитам компании", "input": "ставка аналитика для отрасли", "sub": "ставка подсектора из «Настроек»",
-              "nbkr": "ставка из бюллетеня НБКР", "segments": "по долям сегментов агрохолдинга", "all": "общая ставка из «Настроек»"}
+              "nbkr": "ставка из бюллетеня НБКР", "nbkr_total": "средневзвешенная ставка НБКР по всем кредитам в сомах", "segments": "по долям сегментов агрохолдинга", "all": "резервная ставка из «Настроек»"}
 
 def fmt_pct(x):
     return fmt_num(x, 2).rstrip("0").rstrip(",")
@@ -332,10 +332,10 @@ def forecast_base(ctx, series, m3):
                 add = 0
                 for r in garden_rows(ctx):
                     if r["phase"] in ("young", "entering"):
-                        nxt = garden_phase(r["kind"], r["age"] + 1)[1]
+                        nxt = garden_phase(r["eff_kind"], r["age"] + 1)[1]
                         inc = nxt - r["coef"]
                         if inc > 0:
-                            add += inc * r["area"] * GARDEN[r["kind"]]["yield"]
+                            add += inc * r["area"] * r["norm_t"]
                 gadd = 0.5 * add * price
     fc["g"] = g
     fc["newcap"] = newcap

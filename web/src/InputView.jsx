@@ -208,6 +208,14 @@ export function FieldList({ fields, form, set, search, wide, start = 1 }) {
 const FIELD_BY_KEY = Object.fromEntries(cfg.fields.map((x) => [x.key, x]));
 const isBlank = (v) => v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
 // Пересчёт объёма в единицу шкалы (если выбрана другая единица); строка есть всегда — поля не сдвигаются
+const RU_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+function nbLastMonth(nb) {
+  const ks = Object.keys((nb && nb.new && nb.new.months) || {}).filter((k) => /^\d{4}-\d{2}$/.test(k)).sort();
+  if (!ks.length) return '';
+  const k = ks[ks.length - 1];
+  return RU_MONTHS[Number(k.slice(5, 7)) - 1] + ' ' + k.slice(0, 4);
+}
+
 function UnitConv({ f, form }) {
   const u = rawStr(form[f.key + '_u']);
   const x = (f.units || []).find((y) => y.value === u);
@@ -832,7 +840,7 @@ function BulletinBox({ settings, ctx, onLoadBulletin }) {
     <div className="calcline" id="nbkr-profile">
       <input ref={ref} type="file" id="nbkr-file-profile" accept=".xls,.xlsx" style={{ display: 'none' }} onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) pick(f); e.target.value = ''; }} />
       {nb
-        ? <>Бюллетень НБКР: <b>{nb.title}</b>. {st && st.market_src === 'nbkr' ? <>За отчётный период компании программа сама взяла ставку <b>{fmtPct(st.market_rate)}%</b> ({st.market_note}).</> : st ? <>Сейчас действует {MARKET_SRC[st.market_src]} — {fmtPct(st.market_rate)}%{st.market_src === 'all' ? ' (в бюллетене нет ставки за отчётный период или не выбран подсектор)' : ''}.</> : null}{' '}</>
+        ? <>Бюллетень НБКР: <b>{nb.title}</b>{nbLastMonth(nb) ? <> (последний месяц в данных: {nbLastMonth(nb)})</> : null}. Новый бюллетень загружается ежемесячно, не позднее 25-го числа. {st && (st.market_src === 'nbkr' || st.market_src === 'nbkr_total') ? <>За отчётный период компании программа сама взяла ставку <b>{fmtPct(st.market_rate)}%</b> ({st.market_note}).</> : st ? <>Сейчас действует {MARKET_SRC[st.market_src]} — {fmtPct(st.market_rate)}%{st.market_src === 'all' ? ' (в бюллетене нет ставки за отчётный период или не выбран подсектор)' : ''}.</> : null}{' '}</>
         : <>Бюллетень НБКР не загружен — действует ставка из «Настроек» ({st ? fmtPct(st.market_rate) : '16'}%). Загрузите файл бюллетеня с сайта НБКР: программа сама найдёт ставку по новым кредитам в сомах для отрасли компании за её отчётный период.{' '}</>}
       <button type="button" className="btn sm" id="btn-nbkr-profile" onClick={() => ref.current && ref.current.click()} disabled={busy || !onLoadBulletin}>{busy ? 'Читаю файл…' : nb ? 'Загрузить другой бюллетень' : 'Загрузить бюллетень НБКР'}</button>
       {err && <div className="callout warn small" style={{ marginTop: 8 }}>✕ {err}</div>}
