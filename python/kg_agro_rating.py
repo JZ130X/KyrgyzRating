@@ -32,7 +32,7 @@ import os
 import re
 import sys
 
-MODEL_VERSION = "KR-AGRO/2026-12-08"  # внутренний идентификатор правил расчёта (в интерфейсе не показывается)
+MODEL_VERSION = "KR-AGRO/2026-12-25"  # внутренний идентификатор правил расчёта (в интерфейсе не показывается)
 MODEL_TITLE = "Скоркард АПК Кыргызстана"
 MARKING = "Предварительная индикативная оценка. Не является кредитным рейтингом"
 
@@ -621,8 +621,8 @@ ADJUSTMENT_RULES = [
     {"id": "event", "name": "Событийный риск", "text": "Не менее 30% выручки зависит от одного разрешения или одного регулятора → −1; такое ограничение действует на дату оценки → −2, если оно ещё не ограничило подфактор 2.2 («Карантин или запрет»); если ограничило — −1", "range": "0…−2"},
     {"id": "pledges", "name": "Залоги за владельцев и вывод активов", "text": "Активы в залоге по обязательствам владельцев и связанных лиц: более 25% капитала → −1; более 50% → −2. Залоги есть, а собственный капитал не больше нуля → −2. Сделки со связанными сторонами по нерыночным ценам более 10% активов за 3 года → −3. Всего не более −3", "range": "0…−3"},
     {"id": "crisis", "name": "Кризисная ликвидность", "text": "(Деньги + неиспользованные подтверждённые линии + FFO на 6 месяцев) / (погашения долга за 6 месяцев + 0,5 × капзатраты на 12 месяцев + дивиденды за 6 месяцев): менее 1,0 → −1; менее 0,7 → −2; менее 0,5 → −3", "range": "0…−3"},
-    {"id": "aml", "name": "ПФПД/ЛПД и санкции", "text": "Санкции США, ЕС или Великобритании → итог не выше B1; уголовное дело о легализации (отмывании) преступных доходов или финансировании преступной деятельности → −1", "range": "0…−1; ограничение"},
-    {"id": "credit", "name": "События кредитной истории", "text": "Дефолт (включая реструктуризацию, приравненную к дефолту), списание или взыскание за 5 лет → −2 и итог не лучше B1 (сознательное усиление: подфактор 6.1 весит 5% и один не отражает тяжесть дефолта); отказ в согласии на запрос бюро → −1 (6.1 при этом = 12, как без данных); вынужденная реструктуризация отдельной корректировки не даёт — она учтена в 6.1 (не лучше 10,5); системная и техническая → 0", "range": "как указано"},
+    {"id": "aml", "name": "ПФПД/ЛПД и санкции", "text": "Санкции США, ЕС или Великобритании → итог не выше B1; уголовное дело о легализации (отмывании) преступных доходов или финансировании преступной деятельности → −1; санкции и уголовное дело вместе — действуют оба правила: −1 ступень и итог не выше B1 (5.3 = 20)", "range": "0…−1; ограничение"},
+    {"id": "credit", "name": "События кредитной истории", "text": "Дефолт (включая реструктуризацию, приравненную к дефолту), списание или взыскание за 5 лет → −2 и итог не лучше B1 (сознательное усиление: подфактор 6.1 весит 5% и один не отражает тяжесть дефолта); отказ в согласии на запрос бюро → −1 (6.1 при этом = 12, как без данных); дефолт и отказ вместе складываются → −3 ступени (6.1 = 20); вынужденная реструктуризация отдельной корректировки не даёт — она учтена в 6.1 (не лучше 10,5); системная и техническая → 0", "range": "как указано"},
 ]
 
 # ── Качественные корректировки: аналитик выбирает уровень по признаку и пишет обоснование.
@@ -882,7 +882,7 @@ DATA_SOURCES = {
  ],
  '5.2': [
   ('Стандарт отчётности, аудитор, мнение аудитора, число лет с аудитом', '5.2 = категория по таблице решений', 'Аудиторское заключение; договор с аудитором; свидетельство аудиторской организации'),
-  ('Результаты 4 тестов на согласованность отчётности', 'Число проваленных тестов в 5.2', 'Баланс, отчёт о прибылях и убытках, отчёт о движении денежных средств'),
+  ('Результаты 7 тестов целостности отчётности', 'Число проваленных тестов в 5.2', 'Баланс, отчёт о прибылях и убытках, отчёт о движении денежных средств'),
  ],
  '5.3': [
   ('Бенефициары, санкционный статус, наличные поступления, операции со странами перечня ГСФР', '5.3.А = сумма баллов по перечню', 'Выписка из регистрирующего органа; документы о бенефициарах; санкционные перечни США, ЕС и Великобритании; перечни ГСФР; банковские выписки и кассовая книга'),
@@ -2544,9 +2544,14 @@ def rating_group_key(national):
     s = national[2:].replace("+", "").replace("−", "")
     return s
 
+def snap(v):
+    """Убирает двоичный «хвост» деления (4,8 / 24 = 0,19999999999999998 → 0,2) перед сравнением с порогом."""
+    return round(v, 9)
+
 def rule_category(value, rules, other):
+    value = snap(value)
     for r in rules:
-        cat, op, th = r[0], r[1], r[2]
+        cat, op, th = r[0], r[1], snap(r[2])
         if op == ">=" and value >= th:
             return cat
         if op == "<=" and value <= th:
@@ -2836,7 +2841,7 @@ def _shares(r):
         tot += v
     norm = {}
     for c in SEGMENT_SUBS:
-        norm[c] = shares[c] * 100.0 / tot if tot > 0 else 0
+        norm[c] = snap(shares[c] * 100.0 / tot) if tot > 0 else 0
     return norm, tot
 
 def _set_segments(ctx, main, norm):
@@ -2946,7 +2951,7 @@ def classify(ctx):
     sea = 0
     for c in SEASONAL_SUBS:
         sea += norm[c]
-    ctx["seasonal"] = ctx["main"] in SEASONAL_SUBS or (ctx["is_int"] and sea >= 30)
+    ctx["seasonal"] = ctx["main"] in SEASONAL_SUBS or (ctx["is_int"] and snap(sea) >= 30)
     p = parse_num(r.get("crp_perennial_share"))
     if p is None:
         p = 0
@@ -3260,7 +3265,7 @@ def sf_15(ctx, series):
         best = None
         for s in segs:
             s["share"] = s["rev"] / tot * 100
-            s["key_seg"] = s["share"] >= 10 and s["gp"] > 0
+            s["key_seg"] = snap(s["share"]) >= 10 and s["gp"] > 0
             if s["key_seg"]:
                 nkey += 1
             if best is None or s["gp"] > best["gp"]:
@@ -3914,7 +3919,7 @@ def sf_23(ctx):
     res["equip_main"] = len(chosen)
     res["down_plan"] = pl
     res["down_plan_auto"] = pl_auto
-    if wear is not None and ren is not None and src_ok(ctx, "s23A") and wear > 70 and ren < 50:
+    if wear is not None and ren is not None and src_ok(ctx, "s23A") and snap(wear) > 70 and snap(ren) < 50:
         apply_cap(res, 15, "Изношенное оборудование без обновления", "Износ более 70% и обновление менее 50% амортизации — не лучше B (15)")
     return res
 
@@ -4323,6 +4328,8 @@ def sf_62(ctx):
     if gbool(ctx, "f62_noaging"):
         res = quant_result("6.2", "payables", None, b, "lower")
         res["note"] = "Аналитики по срокам нет — 12 баллов (правило информационного дефицита)"
+        if gbool(ctx, "f62_tax90"):
+            apply_cap(res, 13.5, "Налоги просрочены более 90 дней", "Налоги или взносы просрочены более 90 дней — не лучше 13,5")
         return res
     tot = None
     for k in ["p62_sup", "p62_tax", "p62_soc", "p62_wage", "p62_oth"]:
@@ -4819,7 +4826,7 @@ def adjustments(ctx, A, ev):
     lt = gnum(ctx, "liab_total")
     ou = gnum(ctx, "oth_undisclosed")
     if lt is not None and lt > 0 and ou is not None:
-        r = ou / lt * 100
+        r = snap(ou / lt * 100)
         n = -2 if r > 20 else (-1 if r > 10 else 0)
         items.append({"id": "undisclosed", "notches": n, "value": r, "unit": "%"})
     fxd = A["fx_debt"]
@@ -4827,7 +4834,7 @@ def adjustments(ctx, A, ev):
     if (fxd > 0 or fxr > 0) and not A.get("debt_none"):
         ds = fxd / A["debt"] * 100 if A["debt"] > 0 else 0
         rs = fxr / A["rev"] * 100 if A["rev"] > 0 else 0
-        gap = ds - rs
+        gap = snap(ds - rs)
         n = -2 if gap > 60 else (-1 if gap > 30 else 0)
         items.append({"id": "fx", "notches": n, "value": gap, "unit": "п.п.", "debt_share": ds, "rev_share": rs})
     ss = parse_num(ctx["raw"].get("state_share"))
@@ -4854,7 +4861,7 @@ def adjustments(ctx, A, ev):
         if eq is None or eq <= 0:
             n -= 2
         else:
-            pv = pl / eq * 100
+            pv = snap(pl / eq * 100)
             if pv > 50:
                 n -= 2
             elif pv > 25:
@@ -4862,7 +4869,7 @@ def adjustments(ctx, A, ev):
     if nm is not None and nm > 0:
         ae = gnum(ctx, "assets_end")
         if ae is not None and ae > 0:
-            nv = nm / ae * 100
+            nv = snap(nm / ae * 100)
             if nv > 10:
                 n -= 3
     if n < -3:
@@ -4883,18 +4890,22 @@ def adjustments(ctx, A, ev):
             how = "seasonal"
     if den > 0 and A["ffo"] is not None:
         ffo6 = A["ffo"] * share
-        ratio = (A["cash"] + A["undrawn"] + ffo6) / den
+        ratio = snap((A["cash"] + A["undrawn"] + ffo6) / den)
         n = -3 if ratio < 0.5 else (-2 if ratio < 0.7 else (-1 if ratio < 1.0 else 0))
         items.append({"id": "crisis", "notches": n, "value": ratio, "unit": "x", "ffo6": ffo6, "share6": share, "how": how})
     # ПФПД/ЛПД
     if gbool(ctx, "f53_sanct"):
-        items.append({"id": "aml", "notches": 0, "value": None, "cap": True, "what": "sanctions"})
+        # решение комитета 25.12.2026: санкции (ограничение) и уголовное дело (−1) действуют вместе
+        cr = gbool(ctx, "f53_crim")
+        items.append({"id": "aml", "notches": -1 if cr else 0, "value": None, "cap": True, "what": "sanctions_criminal" if cr else "sanctions"})
         caps.append("Санкции США, ЕС или Великобритании — итоговая оценка не выше B1")
     elif gbool(ctx, "f53_crim"):
         items.append({"id": "aml", "notches": -1, "value": None, "what": "criminal"})
     # кредитная история
     if ev["default"]:
-        items.append({"id": "credit", "notches": -2, "value": None, "cap": True, "what": "default"})
+        # решение комитета 25.12.2026: дефолт (−2) и отказ в согласии (−1) складываются
+        rf = ev["refused"]
+        items.append({"id": "credit", "notches": -3 if rf else -2, "value": None, "cap": True, "what": "default_refused" if rf else "default"})
         caps.append("Дефолт за 5 лет — итоговая оценка не лучше B1")
     else:
         n = 0
@@ -6717,6 +6728,10 @@ def selftest(verbose=False):
     b["f62_tax90"] = True
     r = compute(b)
     chk("6.2: налоги просрочены > 90 дней → 13,5", r["sf"]["6.2"]["score"] == 13.5, r["sf"]["6.2"]["score"])
+    b["f62_noaging"] = True
+    r = compute(b)
+    chk("6.2: аналитики по срокам нет, но налоги просрочены > 90 дней → 13,5", r["sf"]["6.2"]["score"] == 13.5, r["sf"]["6.2"]["score"])
+    chk("Значение ровно на границе: 4,8 / 24 = 0,2 → Caa (1.2.Б)", rule_category(4.8 / 24, IND["1.2.Б"]["rules"], IND["1.2.Б"]["else"]) == "Caa")
     b = _base()
     b.update({"p62_sup": 300, "i62_overdue": 1.5})
     r = compute(b)
@@ -6746,6 +6761,16 @@ def selftest(verbose=False):
         {"date": "01.02.2024", "reason": "distress", "docs": True},
         {"date": "01.03.2025", "reason": "distress", "docs": True}]})
     r = compute(b)
+    _bs = _base()
+    _bs.update({"f53_sanct": True, "f53_crim": True})
+    _rs = compute(_bs)
+    _it = [x for x in _rs["adj"]["items"] if x["id"] == "aml"]
+    chk("Санкции и уголовное дело вместе → −1 ступень и итог не выше B1, 5.3 = 20", len(_it) == 1 and _it[0]["notches"] == -1 and _rs["adj"]["cap_b1"] and _rs["sf"]["5.3"]["score"] == 20, _it)
+    _bc = _base()
+    _bc.update({"r61_report": "refused", "f61_writeoff": True})
+    _rc = compute(_bc)
+    _it = [x for x in _rc["adj"]["items"] if x["id"] == "credit"]
+    chk("Дефолт и отказ в согласии вместе → −3 ступени, 6.1 = 20", len(_it) == 1 and _it[0]["notches"] == -3 and _rc["sf"]["6.1"]["score"] == 20 and _rc["adj"]["cap_b1"], _it)
     chk("Вторая вынужденная реструктуризация за 36 месяцев → вид 4", r["restr"][1]["type"] == 4 and r["credit"]["default"])
     chk("Дефолт: 6.1 = 20, итог не лучше B1", r["sf"]["6.1"]["score"] == 20 and r["index"] >= CAP_B1_INDEX)
     b["restr"] = [{"date": "01.03.2025", "reason": "system", "docs": True}]

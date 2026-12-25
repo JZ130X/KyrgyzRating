@@ -51,6 +51,10 @@ def selftest(verbose=False):
     b["f62_tax90"] = True
     r = compute(b)
     chk("6.2: налоги просрочены > 90 дней → 13,5", r["sf"]["6.2"]["score"] == 13.5, r["sf"]["6.2"]["score"])
+    b["f62_noaging"] = True
+    r = compute(b)
+    chk("6.2: аналитики по срокам нет, но налоги просрочены > 90 дней → 13,5", r["sf"]["6.2"]["score"] == 13.5, r["sf"]["6.2"]["score"])
+    chk("Значение ровно на границе: 4,8 / 24 = 0,2 → Caa (1.2.Б)", rule_category(4.8 / 24, IND["1.2.Б"]["rules"], IND["1.2.Б"]["else"]) == "Caa")
     b = _base()
     b.update({"p62_sup": 300, "i62_overdue": 1.5})
     r = compute(b)
@@ -80,6 +84,16 @@ def selftest(verbose=False):
         {"date": "01.02.2024", "reason": "distress", "docs": True},
         {"date": "01.03.2025", "reason": "distress", "docs": True}]})
     r = compute(b)
+    _bs = _base()
+    _bs.update({"f53_sanct": True, "f53_crim": True})
+    _rs = compute(_bs)
+    _it = [x for x in _rs["adj"]["items"] if x["id"] == "aml"]
+    chk("Санкции и уголовное дело вместе → −1 ступень и итог не выше B1, 5.3 = 20", len(_it) == 1 and _it[0]["notches"] == -1 and _rs["adj"]["cap_b1"] and _rs["sf"]["5.3"]["score"] == 20, _it)
+    _bc = _base()
+    _bc.update({"r61_report": "refused", "f61_writeoff": True})
+    _rc = compute(_bc)
+    _it = [x for x in _rc["adj"]["items"] if x["id"] == "credit"]
+    chk("Дефолт и отказ в согласии вместе → −3 ступени, 6.1 = 20", len(_it) == 1 and _it[0]["notches"] == -3 and _rc["sf"]["6.1"]["score"] == 20 and _rc["adj"]["cap_b1"], _it)
     chk("Вторая вынужденная реструктуризация за 36 месяцев → вид 4", r["restr"][1]["type"] == 4 and r["credit"]["default"])
     chk("Дефолт: 6.1 = 20, итог не лучше B1", r["sf"]["6.1"]["score"] == 20 and r["index"] >= CAP_B1_INDEX)
     b["restr"] = [{"date": "01.03.2025", "reason": "system", "docs": True}]

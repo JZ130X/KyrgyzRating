@@ -463,7 +463,7 @@ def adjustments(ctx, A, ev):
     lt = gnum(ctx, "liab_total")
     ou = gnum(ctx, "oth_undisclosed")
     if lt is not None and lt > 0 and ou is not None:
-        r = ou / lt * 100
+        r = snap(ou / lt * 100)
         n = -2 if r > 20 else (-1 if r > 10 else 0)
         items.append({"id": "undisclosed", "notches": n, "value": r, "unit": "%"})
     fxd = A["fx_debt"]
@@ -471,7 +471,7 @@ def adjustments(ctx, A, ev):
     if (fxd > 0 or fxr > 0) and not A.get("debt_none"):
         ds = fxd / A["debt"] * 100 if A["debt"] > 0 else 0
         rs = fxr / A["rev"] * 100 if A["rev"] > 0 else 0
-        gap = ds - rs
+        gap = snap(ds - rs)
         n = -2 if gap > 60 else (-1 if gap > 30 else 0)
         items.append({"id": "fx", "notches": n, "value": gap, "unit": "п.п.", "debt_share": ds, "rev_share": rs})
     ss = parse_num(ctx["raw"].get("state_share"))
@@ -498,7 +498,7 @@ def adjustments(ctx, A, ev):
         if eq is None or eq <= 0:
             n -= 2
         else:
-            pv = pl / eq * 100
+            pv = snap(pl / eq * 100)
             if pv > 50:
                 n -= 2
             elif pv > 25:
@@ -506,7 +506,7 @@ def adjustments(ctx, A, ev):
     if nm is not None and nm > 0:
         ae = gnum(ctx, "assets_end")
         if ae is not None and ae > 0:
-            nv = nm / ae * 100
+            nv = snap(nm / ae * 100)
             if nv > 10:
                 n -= 3
     if n < -3:
@@ -527,18 +527,22 @@ def adjustments(ctx, A, ev):
             how = "seasonal"
     if den > 0 and A["ffo"] is not None:
         ffo6 = A["ffo"] * share
-        ratio = (A["cash"] + A["undrawn"] + ffo6) / den
+        ratio = snap((A["cash"] + A["undrawn"] + ffo6) / den)
         n = -3 if ratio < 0.5 else (-2 if ratio < 0.7 else (-1 if ratio < 1.0 else 0))
         items.append({"id": "crisis", "notches": n, "value": ratio, "unit": "x", "ffo6": ffo6, "share6": share, "how": how})
     # ПФПД/ЛПД
     if gbool(ctx, "f53_sanct"):
-        items.append({"id": "aml", "notches": 0, "value": None, "cap": True, "what": "sanctions"})
+        # решение комитета 25.12.2026: санкции (ограничение) и уголовное дело (−1) действуют вместе
+        cr = gbool(ctx, "f53_crim")
+        items.append({"id": "aml", "notches": -1 if cr else 0, "value": None, "cap": True, "what": "sanctions_criminal" if cr else "sanctions"})
         caps.append("Санкции США, ЕС или Великобритании — итоговая оценка не выше B1")
     elif gbool(ctx, "f53_crim"):
         items.append({"id": "aml", "notches": -1, "value": None, "what": "criminal"})
     # кредитная история
     if ev["default"]:
-        items.append({"id": "credit", "notches": -2, "value": None, "cap": True, "what": "default"})
+        # решение комитета 25.12.2026: дефолт (−2) и отказ в согласии (−1) складываются
+        rf = ev["refused"]
+        items.append({"id": "credit", "notches": -3 if rf else -2, "value": None, "cap": True, "what": "default_refused" if rf else "default"})
         caps.append("Дефолт за 5 лет — итоговая оценка не лучше B1")
     else:
         n = 0

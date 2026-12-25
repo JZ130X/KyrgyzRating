@@ -1675,9 +1675,10 @@
 "Деньги, которые компания получила (или должна получить) за проданную продукцию и услуги за год, без НДС и акцизов.": "Money the company received (or is due to receive) for products and services sold during the year, excluding VAT and excise.",
 "Деревьев по схеме": "Trees per planting scheme",
 "Дефолт": "Default",
-"Дефолт (включая реструктуризацию, приравненную к дефолту), списание или взыскание за {#} лет → −{#} и итог не лучше B{#} (сознательное усиление: подфактор {#} весит {#}% и один не отражает тяжесть дефолта); отказ в согласии на запрос бюро → −{#} ({#} при этом = {#}, как без данных); вынужденная реструктуризация отдельной корректировки не даёт — она учтена в {#} (не лучше {#}); системная и техническая → {#}": "Default (including restructuring equivalent to default), write-off or recovery within {#} years → −{#} and result not better than B{#} (deliberate reinforcement: subfactor {#} weighs {#}% and alone does not reflect the severity of a default); refusal to consent to a bureau enquiry → −{#} ({#} is then {#}, as without data); forced restructuring gives no separate adjustment — it is reflected in {#} (not better than {#}); systemic and technical → {#}",
+"Дефолт (включая реструктуризацию, приравненную к дефолту), списание или взыскание за {#} лет → −{#} и итог не лучше B{#} (сознательное усиление: подфактор {#} весит {#}% и один не отражает тяжесть дефолта); отказ в согласии на запрос бюро → −{#} ({#} при этом = {#}, как без данных); дефолт и отказ вместе складываются → −{#} ступени ({#} = {#}); вынужденная реструктуризация отдельной корректировки не даёт — она учтена в {#} (не лучше {#}); системная и техническая → {#}": "Default (including restructuring equivalent to default), write-off or recovery within {#} years → −{#} and result not better than B{#} (deliberate reinforcement: subfactor {#} weighs {#}% and alone does not reflect the severity of a default); refusal to consent to a bureau enquiry → −{#} ({#} is then {#}, as without data); default and refusal together add up → −{#} notches ({#} = {#}); forced restructuring gives no separate adjustment — it is reflected in {#} (not better than {#}); systemic and technical → {#}",
 "Дефолт вероятен или близок; ожидается частичное восстановление.": "Default is likely or imminent; partial recovery is expected.",
 "дефолт за {#} лет — итог не лучше B{#}": "default within {#} years — result not better than B{#}",
+"дефолт за {#} лет и отказ в согласии на запрос бюро — итог не лучше B{#}": "default within {#} years and refusal of consent to the bureau enquiry — result not better than B{#}",
 "Дефолт за {#} лет — итоговая оценка не лучше B{#}": "Default within {#} years — final rating not better than B{#}",
 "Дефолт за {#} лет (": "Default within {#} years (",
 "Дефолт за {#} лет (взыскание долга по решению суда; процедура банкротства, санации или ликвидации) — {#} = {#}, −{#} ступени, итог не лучше B{#}": "Default within {#} years (debt recovery under a court decision; bankruptcy, rehabilitation or liquidation proceedings) — {#} = {#}, −{#} notches, result not better than B{#}",
@@ -3457,7 +3458,6 @@
 "Пересчёт процентов по рыночной ставке ({#}–{#}): действует рыночная ставка": "Interest recalculation at the market rate ({#}–{#}): the market rate applies",
 "Пересчёт процентов по рыночной ставке ({#}–{#}): если эффективная ставка (проценты / средний долг) ниже": "Interest recalculation at the market rate ({#}–{#}): if the effective rate (interest / average debt) is below",
 "Пересчёт процентов по рыночной ставке ({#}–{#}): если эффективная ставка (проценты / средний долг) ниже {#}% ключевой ставки НБКР или проценты не начислены при наличии долга, проценты считаются по рыночной ставке — для этого подсектора {#}%; если аналитик указал в профиле ставку для отрасли с источником, берётся она.": "Interest recalculation at the market rate ({#}–{#}): if the effective rate (interest / average debt) is below {#}% of the NBKR key rate or no interest is accrued while there is debt, interest is calculated at the market rate — for this subsector {#}%; if the analyst entered an industry rate with a source in the profile, that rate is used.",
-"Пересчёт процентов по рыночной ставке (прежнее название — нормализация)": "Interest recalculation at the market rate (previously called normalisation)",
 "Пересчёт процентов по ставке аналитика для отрасли ({#}%, с источником)": "Interest recalculation at the analyst's industry rate ({#}%, with a source)",
 "пересчитаны": "recalculated",
 "пересчитаны по рыночной ставке": "recalculated at the market rate",
@@ -4215,8 +4215,9 @@
 "Самопроверка": "Self-check",
 "Самый тяжёлый стресс — С{#} (дефицит и рост цены молока):": "The most severe stress is C{#} (milk shortage and price rise):",
 "санкции США, ЕС или Великобритании — итог не выше B{#}": "US, EU or UK sanctions — result not above B{#}",
+"санкции США, ЕС или Великобритании и уголовное дело о легализации доходов — итог не выше B{#}": "US, EU or UK sanctions and a criminal case on money laundering — result not above B{#}",
 "Санкции США, ЕС или Великобритании — итоговая оценка не выше B{#}": "US, EU or UK sanctions — final rating not above B{#}",
-"Санкции США, ЕС или Великобритании → итог не выше B{#}; уголовное дело о легализации (отмывании) преступных доходов или финансировании преступной деятельности → −{#}": "US, EU or UK sanctions → result not above B{#}; criminal case on legalisation (laundering) of criminal proceeds or financing of criminal activity → −{#}",
+"Санкции США, ЕС или Великобритании → итог не выше B{#}; уголовное дело о легализации (отмывании) преступных доходов или финансировании преступной деятельности → −{#}; санкции и уголовное дело вместе — действуют оба правила: −{#} ступень и итог не выше B{#} ({#} = {#})": "US, EU or UK sanctions → result not above B{#}; criminal case on legalisation (laundering) of criminal proceeds or financing of criminal activity → −{#}; sanctions and a criminal case together — both rules apply: −{#} notch and result not above B{#} ({#} = {#})",
 "Санкции США, ЕС, Великобритании": "US, EU, UK sanctions",
 "Сахар (включая жом и мелассу)": "Sugar (including pulp and molasses)",
 "Сахар (включая жом и мелассу);": "Sugar (including pulp and molasses);",
@@ -5754,5 +5755,6 @@
 "{#}% (методология: {#}%; действует, если в бюллетене НБКР нет ни ставки отрасли, ни ставки по всем кредитам в сомах).": "{#}% (methodology: {#}%; applies if the NBKR bulletin has neither an industry rate nor a rate on all som loans).",
 "Бюллетень НБКР обновляется ежемесячно: аналитик загружает новый бюллетень не позднее {#}-го числа каждого месяца.": "The NBKR bulletin is updated monthly: the analyst loads the new bulletin no later than the {#}th of each month.",
 "(последний месяц в данных:": "(latest month in the data:",
-"Новый бюллетень загружается ежемесячно, не позднее {#}-го числа.": "A new bulletin is loaded monthly, no later than the {#}th."
+"Новый бюллетень загружается ежемесячно, не позднее {#}-го числа.": "A new bulletin is loaded monthly, no later than the {#}th.",
+"Пересчёт процентов по рыночной ставке": "Interest recalculation at the market rate"
 }

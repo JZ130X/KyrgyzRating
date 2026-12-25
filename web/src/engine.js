@@ -404,8 +404,14 @@ export function ratingInfo(idx, total = null) {
 export function ratingGroupKey(national) {
   return national.slice(2).replace(/\+/g, '').replace(/−/g, '');
 }
-export function ruleCategory(value, rules, other) {
-  for (const [cat, op, th] of rules) {
+// Убирает двоичный «хвост» деления (4,8 / 24 = 0,19999999999999998 → 0,2) перед сравнением с порогом.
+export function snap(v) {
+  return Math.round(v * 1e9) / 1e9;
+}
+export function ruleCategory(value0, rules, other) {
+  const value = snap(value0);
+  for (const [cat, op, th0] of rules) {
+    const th = snap(th0);
     if (op === '>=' && value >= th) return cat;
     if (op === '<=' && value <= th) return cat;
     if (op === '>' && value > th) return cat;
@@ -661,7 +667,7 @@ function sharesOf(r) {
     tot += v;
   }
   const norm = {};
-  for (const c of SEGMENT_SUBS) norm[c] = tot > 0 ? (shares[c] * 100.0) / tot : 0;
+  for (const c of SEGMENT_SUBS) norm[c] = tot > 0 ? snap((shares[c] * 100.0) / tot) : 0;
   return [norm, tot];
 }
 function setSegments(ctx, main, norm) {
@@ -749,7 +755,7 @@ function classify(ctx) {
   else { ctx.group = subGroup(ctx, ctx.main); ctx.g3 = ctx.group === 'III' ? 1 : 0; }
   let sea = 0;
   for (const c of C.seasonal_subs) sea += norm[c];
-  ctx.seasonal = C.seasonal_subs.includes(ctx.main) || (ctx.is_int && sea >= 30);
+  ctx.seasonal = C.seasonal_subs.includes(ctx.main) || (ctx.is_int && snap(sea) >= 30);
   let p = parseNum(r.crp_perennial_share);
   if (p === null) p = 0;
   p = Math.max(0, Math.min(100, p));
@@ -1040,7 +1046,7 @@ function sf15(ctx, series) {
     let best = null;
     for (const s of segs) {
       s.share = (s.rev / tot) * 100;
-      s.key_seg = s.share >= 10 && s.gp > 0;
+      s.key_seg = snap(s.share) >= 10 && s.gp > 0;
       if (s.key_seg) nkey += 1;
       if (best === null || s.gp > best.gp) best = s;
     }
@@ -1577,7 +1583,7 @@ function sf23(ctx) {
   res.equip_main = chosen.length;
   res.down_plan = pl;
   res.down_plan_auto = plAuto;
-  if (wear !== null && ren !== null && srcOk(ctx, 's23A') && wear > 70 && ren < 50)
+  if (wear !== null && ren !== null && srcOk(ctx, 's23A') && snap(wear) > 70 && snap(ren) < 50)
     applyCap(res, 15, 'Изношенное оборудование без обновления', 'Износ более 70% и обновление менее 50% амортизации — не лучше B (15)');
   return res;
 }
@@ -1905,6 +1911,7 @@ function sf62(ctx) {
   if (gbool(ctx, 'f62_noaging')) {
     const res = quantResult('6.2', 'payables', null, b, 'lower');
     res.note = 'Аналитики по срокам нет — 12 баллов (правило информационного дефицита)';
+    if (gbool(ctx, 'f62_tax90')) applyCap(res, 13.5, 'Налоги просрочены более 90 дней', 'Налоги или взносы просрочены более 90 дней — не лучше 13,5');
     return res;
   }
   let tot = null;
@@ -2498,14 +2505,14 @@ function adjustments(ctx, A, ev) {
   const caps = [];
   const lt = gnum(ctx, 'liab_total'), ou = gnum(ctx, 'oth_undisclosed');
   if (lt !== null && lt > 0 && ou !== null) {
-    const r = (ou / lt) * 100;
+    const r = snap((ou / lt) * 100);
     items.push({ id: 'undisclosed', notches: r > 20 ? -2 : r > 10 ? -1 : 0, value: r, unit: '%' });
   }
   const fxd = A.fx_debt, fxr = A.fx_rev;
   if ((fxd > 0 || fxr > 0) && !A.debt_none) {
     const ds = A.debt > 0 ? (fxd / A.debt) * 100 : 0;
     const rs = A.rev > 0 ? (fxr / A.rev) * 100 : 0;
-    const gap = ds - rs;
+    const gap = snap(ds - rs);
     items.push({ id: 'fx', notches: gap > 60 ? -2 : gap > 30 ? -1 : 0, value: gap, unit: 'п.п.', debt_share: ds, rev_share: rs });
   }
   const ss = parseNum(ctx.raw.state_share), rg = parseNum(ctx.raw.regulated_share);
@@ -2524,7 +2531,7 @@ function adjustments(ctx, A, ev) {
     const eq = A.equity;
     if (eq === null || eq <= 0) n -= 2;
     else {
-      pv = (pl / eq) * 100;
+      pv = snap((pl / eq) * 100);
       if (pv > 50) n -= 2;
       else if (pv > 25) n -= 1;
     }
@@ -2532,7 +2539,7 @@ function adjustments(ctx, A, ev) {
   if (nm !== null && nm > 0) {
     const ae = gnum(ctx, 'assets_end');
     if (ae !== null && ae > 0) {
-      nv = (nm / ae) * 100;
+      nv = snap((nm / ae) * 100);
       if (nv > 10) n -= 3;
     }
   }
@@ -2547,15 +2554,16 @@ function adjustments(ctx, A, ev) {
   }
   if (den > 0 && A.ffo !== null) {
     const ffo6 = A.ffo * share;
-    const ratio = (A.cash + A.undrawn + ffo6) / den;
+    const ratio = snap((A.cash + A.undrawn + ffo6) / den);
     items.push({ id: 'crisis', notches: ratio < 0.5 ? -3 : ratio < 0.7 ? -2 : ratio < 1.0 ? -1 : 0, value: ratio, unit: 'x', ffo6, share6: share, how });
   }
   if (gbool(ctx, 'f53_sanct')) {
-    items.push({ id: 'aml', notches: 0, value: null, cap: true, what: 'sanctions' });
+    const cr = gbool(ctx, 'f53_crim');
+    items.push({ id: 'aml', notches: cr ? -1 : 0, value: null, cap: true, what: cr ? 'sanctions_criminal' : 'sanctions' });
     caps.push('Санкции США, ЕС или Великобритании — итоговая оценка не выше B1');
   } else if (gbool(ctx, 'f53_crim')) items.push({ id: 'aml', notches: -1, value: null, what: 'criminal' });
   if (ev.default) {
-    items.push({ id: 'credit', notches: -2, value: null, cap: true, what: 'default' });
+    items.push({ id: 'credit', notches: ev.refused ? -3 : -2, value: null, cap: true, what: ev.refused ? 'default_refused' : 'default' });
     caps.push('Дефолт за 5 лет — итоговая оценка не лучше B1');
   } else {
     let n2 = 0;

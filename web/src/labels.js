@@ -109,7 +109,7 @@ export function adjText(it) {
   else if (it.id === 'event') v = `от одного разрешения зависит ${num(it.value, 1)}% выручки` + (it.in22 ? '; действующее ограничение уже учтено в 2.2 («Карантин или запрет»), поэтому −1, а не −2' : '');
   else if (it.id === 'pledges') v = [isN(it.value) ? `залоги за владельцев ${num(it.value, 1)}% капитала` : 'залоги за владельцев при капитале ≤ 0', isN(it.nonmarket) ? `нерыночные сделки ${num(it.nonmarket, 1)}% активов` : ''].filter(Boolean).join('; ');
   else if (it.id === 'crisis') v = `коэффициент на 6 месяцев ${num(it.value, 2)}×`;
-  else if (it.id === 'aml') v = it.what === 'sanctions' ? 'санкции США, ЕС или Великобритании — итог не выше B1' : 'уголовное дело о легализации доходов';
+  else if (it.id === 'aml') v = it.what === 'sanctions' ? 'санкции США, ЕС или Великобритании — итог не выше B1' : it.what === 'sanctions_criminal' ? 'санкции США, ЕС или Великобритании и уголовное дело о легализации доходов — итог не выше B1' : 'уголовное дело о легализации доходов';
   else if (it.id === 'ind') v = it.skip ? `${it.level} — НЕ ПРИМЕНЕНА: ${it.skip === 'no_what' ? 'не названо обстоятельство' : it.skip === 'no_check' ? 'не подтверждено, что обстоятельства нет в скоркарде' : `обоснование короче ${cfg.ind_adj.min_why} знаков`}`
     : `${it.level}. Обстоятельство: ${it.what}. Обоснование: ${it.why}`;
   else if (it.id === 'ind_limit') v = `корректировки по суждению вместе дали ${num(it.sum, 0)} ступ. — ограничено лимитом (не больше −${cfg.ind_adj.down} и +${cfg.ind_adj.up})`;
@@ -117,7 +117,7 @@ export function adjText(it) {
   else if (it.qual) v = it.skip === 'no_why' ? `${it.level} — НЕ ПРИМЕНЕНА: нет обоснования (нужно не меньше ${cfg.qual_limit.min_why} знаков)`
     : it.skip === 'dup' ? `${it.level} — не применена: то же обстоятельство уже учтено в количественной корректировке`
     : `${it.level}. Обоснование: ${it.why}`;
-  else if (it.id === 'credit') v = it.what === 'default' ? 'дефолт за 5 лет — итог не лучше B1' : [it.what.includes('type3') ? 'вынужденная реструктуризация за 36 месяцев' : '', it.what.includes('refused') ? 'отказ в согласии на запрос бюро' : ''].filter(Boolean).join('; ');
+  else if (it.id === 'credit') v = it.what === 'default' ? 'дефолт за 5 лет — итог не лучше B1' : it.what === 'default_refused' ? 'дефолт за 5 лет и отказ в согласии на запрос бюро — итог не лучше B1' : [it.what.includes('type3') ? 'вынужденная реструктуризация за 36 месяцев' : '', it.what.includes('refused') ? 'отказ в согласии на запрос бюро' : ''].filter(Boolean).join('; ');
   return { name: a ? a.name : it.id, value: v };
 }
 

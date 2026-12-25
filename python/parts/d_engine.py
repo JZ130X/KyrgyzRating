@@ -311,9 +311,14 @@ def rating_group_key(national):
     s = national[2:].replace("+", "").replace("−", "")
     return s
 
+def snap(v):
+    """Убирает двоичный «хвост» деления (4,8 / 24 = 0,19999999999999998 → 0,2) перед сравнением с порогом."""
+    return round(v, 9)
+
 def rule_category(value, rules, other):
+    value = snap(value)
     for r in rules:
-        cat, op, th = r[0], r[1], r[2]
+        cat, op, th = r[0], r[1], snap(r[2])
         if op == ">=" and value >= th:
             return cat
         if op == "<=" and value <= th:
@@ -603,7 +608,7 @@ def _shares(r):
         tot += v
     norm = {}
     for c in SEGMENT_SUBS:
-        norm[c] = shares[c] * 100.0 / tot if tot > 0 else 0
+        norm[c] = snap(shares[c] * 100.0 / tot) if tot > 0 else 0
     return norm, tot
 
 def _set_segments(ctx, main, norm):
@@ -713,7 +718,7 @@ def classify(ctx):
     sea = 0
     for c in SEASONAL_SUBS:
         sea += norm[c]
-    ctx["seasonal"] = ctx["main"] in SEASONAL_SUBS or (ctx["is_int"] and sea >= 30)
+    ctx["seasonal"] = ctx["main"] in SEASONAL_SUBS or (ctx["is_int"] and snap(sea) >= 30)
     p = parse_num(r.get("crp_perennial_share"))
     if p is None:
         p = 0
@@ -1027,7 +1032,7 @@ def sf_15(ctx, series):
         best = None
         for s in segs:
             s["share"] = s["rev"] / tot * 100
-            s["key_seg"] = s["share"] >= 10 and s["gp"] > 0
+            s["key_seg"] = snap(s["share"]) >= 10 and s["gp"] > 0
             if s["key_seg"]:
                 nkey += 1
             if best is None or s["gp"] > best["gp"]:
@@ -1681,7 +1686,7 @@ def sf_23(ctx):
     res["equip_main"] = len(chosen)
     res["down_plan"] = pl
     res["down_plan_auto"] = pl_auto
-    if wear is not None and ren is not None and src_ok(ctx, "s23A") and wear > 70 and ren < 50:
+    if wear is not None and ren is not None and src_ok(ctx, "s23A") and snap(wear) > 70 and snap(ren) < 50:
         apply_cap(res, 15, "Изношенное оборудование без обновления", "Износ более 70% и обновление менее 50% амортизации — не лучше B (15)")
     return res
 
@@ -2090,6 +2095,8 @@ def sf_62(ctx):
     if gbool(ctx, "f62_noaging"):
         res = quant_result("6.2", "payables", None, b, "lower")
         res["note"] = "Аналитики по срокам нет — 12 баллов (правило информационного дефицита)"
+        if gbool(ctx, "f62_tax90"):
+            apply_cap(res, 13.5, "Налоги просрочены более 90 дней", "Налоги или взносы просрочены более 90 дней — не лучше 13,5")
         return res
     tot = None
     for k in ["p62_sup", "p62_tax", "p62_soc", "p62_wage", "p62_oth"]:
